@@ -1,11 +1,12 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getCurrentSynHack, synhackEditions } from '../../data/synhack';
+import { synhackProblemStatements } from '../../data/synhackProblems';
 import SynHackDoodle from '../../components/illustrations/SynHackDoodle.astro';
 import ScrollReveal from '../../components/motion/ScrollReveal.astro';
 
 const currentEdition = getCurrentSynHack();
-const pastEditions = synhackEditions.filter((e) => !e.isCurrent);
+const synhack25 = synhackEditions.find((edition) => edition.year === '2025');
 ---
 
 <BaseLayout
@@ -137,7 +138,7 @@ const pastEditions = synhackEditions.filter((e) => !e.isCurrent);
     </section>
   )}
 
-  <!-- HACKATHON TRACKS -->
+  <!-- HACKATHON PROBLEM TRACKS -->
   <section class="section">
     <div class="container">
       <ScrollReveal animation="fade-up">
@@ -145,36 +146,35 @@ const pastEditions = synhackEditions.filter((e) => !e.isCurrent);
           <span class="section-label">INNOVATION DOMAINS</span>
           <h2 class="text-3xl md:text-5xl font-serif font-bold text-white mt-1">SynHack '25 Problem Tracks</h2>
           <p class="mt-3 text-base text-[var(--color-ink-secondary)]">
-            Four multidisciplinary challenge tracks designed to push algorithmic execution, system resilience, and product polish.
+            Explore the first four challenges. Each one focuses on solving a practical problem through technology.
           </p>
         </div>
       </ScrollReveal>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-        {currentEdition.tracks.map((track, idx) => (
+        {synhackProblemStatements.slice(0, 4).map((problem, idx) => (
           <ScrollReveal animation="fade-up" delay={idx * 100}>
             <div class="card p-8 bg-[#0E131F]/70 border border-white/10 rounded-2xl backdrop-blur-xl flex flex-col justify-between hover:border-[#2ED3FE]/50 transition-all duration-300 shadow-xl hover:shadow-[0_0_25px_rgba(46,211,254,0.15)] h-full group">
               <div>
                 <span class="font-mono text-xs uppercase font-bold text-[#2ED3FE] tracking-wider">
-                  TRACK 0{idx + 1}
+                  PROBLEM {String(problem.number).padStart(2, '0')}
                 </span>
                 <h3 class="text-2xl font-serif font-bold text-white mt-1.5 group-hover:text-[#2ED3FE] transition-colors">
-                  {track.title}
+                  {problem.title}
                 </h3>
                 <p class="mt-3 text-sm text-[var(--color-ink-secondary)] leading-relaxed">
-                  {track.description}
+                  {problem.description}
                 </p>
               </div>
-
-              {track.bounties && (
-                <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between text-xs font-mono">
-                  <span class="text-[var(--color-ink-tertiary)]">Special Bounty:</span>
-                  <span class="badge bg-purple-500/15 text-purple-300 border border-purple-500/30">{track.bounties}</span>
-                </div>
-              )}
             </div>
           </ScrollReveal>
         ))}
+      </div>
+
+      <div class="mt-10 flex justify-center">
+        <a href="/synhack/problems" class="btn btn-secondary font-mono text-xs py-2.5 px-6">
+          See All Problem Statements →
+        </a>
       </div>
     </div>
   </section>
@@ -252,7 +252,7 @@ const pastEditions = synhackEditions.filter((e) => !e.isCurrent);
     </section>
   )}
 
-  <!-- PAST EDITIONS ARCHIVE -->
+  <!-- SYNHACK '25 ARCHIVE -->
   <section class="section border-t border-white/10 bg-[#0B0F19]/50">
     <div class="container">
       <ScrollReveal animation="fade-up">
@@ -261,39 +261,43 @@ const pastEditions = synhackEditions.filter((e) => !e.isCurrent);
             <span class="section-label">THE LEGACY</span>
             <h2 class="text-3xl md:text-4xl font-serif font-bold text-white mt-1">Past SynHack Editions</h2>
             <p class="mt-2 text-sm text-[var(--color-ink-secondary)]">
-              Explore results, archived winning solutions, and metrics from previous years.
+              Revisit the teams, moments, and highlights from SynHack '25.
             </p>
           </div>
         </div>
       </ScrollReveal>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-        {pastEditions.map((edition, idx) => (
-          <ScrollReveal animation="fade-up" delay={idx * 100}>
+      {synhack25 && (
+        <div class="max-w-3xl">
+          <ScrollReveal animation="fade-up" delay={100}>
             <div class="card p-6 md:p-8 bg-[#0E131F]/70 border border-white/10 rounded-2xl backdrop-blur-xl hover:border-[#2ED3FE]/40 transition-all shadow-xl h-full flex flex-col justify-between">
               <div>
-                <span class="badge text-xs font-mono bg-white/5 border border-white/10 text-[#2ED3FE]">{edition.dates}</span>
-                <h3 class="text-2xl font-serif font-bold text-white mt-3">{edition.edition}</h3>
+                <span class="badge text-xs font-mono bg-white/5 border border-white/10 text-[#2ED3FE]">
+                  {synhack25.dates}
+                </span>
+                <h3 class="text-2xl md:text-3xl font-serif font-bold text-white mt-3">
+                  {synhack25.edition}
+                </h3>
                 <p class="font-serif italic text-sm text-purple-300 mt-1">
-                  "{edition.theme}"
+                  {synhack25.theme}
                 </p>
                 <p class="text-sm text-[var(--color-ink-secondary)] mt-3 leading-relaxed">
-                  {edition.overview}
+                  {synhack25.overview}
                 </p>
               </div>
 
-              <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between">
+              <div class="mt-6 pt-4 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <span class="text-xs font-mono font-bold text-stone-300">
-                  {edition.expectedHackerCount}+ Hackers · {edition.prizePool}
+                  {synhack25.expectedHackerCount} Participants · {synhack25.prizePool} Prize Pool
                 </span>
-                <a href={`/synhack/${edition.year}`} class="btn btn-secondary text-xs font-mono py-1.5 px-4">
+                <a href={`/synhack/${synhack25.year}`} class="btn btn-secondary text-xs font-mono py-1.5 px-4 self-start sm:self-auto">
                   View Archive →
                 </a>
               </div>
             </div>
           </ScrollReveal>
-        ))}
-      </div>
+        </div>
+      )}
     </div>
   </section>
 </BaseLayout>
