@@ -1,0 +1,72 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { synhackProblemStatements } from '../../data/synhackProblems';
+import ScrollReveal from '../../components/motion/ScrollReveal.astro';
+---
+
+<BaseLayout
+  title="SynHack '25 Problem Statements | SyntaX VNIT"
+  description="Explore all seven SynHack problem statements, from campus-focused platforms to open innovation and profile matching."
+>
+  <section class="section pt-12 pb-16 relative overflow-hidden">
+    <div class="absolute top-10 right-10 w-96 h-96 bg-[#2ED3FE]/10 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute bottom-10 left-10 w-96 h-96 bg-[#8B5CF6]/15 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="container max-w-6xl relative z-10">
+      <ScrollReveal animation="fade-up" delay={50}>
+        <nav class="mb-6 font-mono text-xs text-[var(--color-ink-tertiary)] flex items-center gap-2" aria-label="Breadcrumb">
+          <a href="/" class="hover:text-white transition-colors">Home</a>
+          <span>/</span>
+          <a href="/synhack" class="hover:text-white transition-colors">SynHack</a>
+          <span>/</span>
+          <span class="text-[#2ED3FE] font-bold">Problem Statements</span>
+        </nav>
+      </ScrollReveal>
+
+      <ScrollReveal animation="fade-up" delay={120}>
+        <div class="section-header max-w-3xl mb-12">
+          <span class="section-label">INNOVATION DOMAINS</span>
+          <h1 class="text-3xl md:text-5xl font-serif font-bold text-white mt-1">SynHack '25 Problem Statements</h1>
+          <p class="mt-3 text-base text-[var(--color-ink-secondary)] leading-relaxed">
+            Explore all seven challenges. Each summary gives you a quick idea of the problem and the solution participants are expected to build.
+          </p>
+        </div>
+      </ScrollReveal>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        {synhackProblemStatements.map((problem, idx) => (
+          <ScrollReveal animation="fade-up" delay={(idx % 2) * 100}>
+            <article class="card p-8 bg-[#0E131F]/70 border border-white/10 rounded-2xl backdrop-blur-xl flex flex-col justify-between hover:border-[#2ED3FE]/50 transition-all duration-300 shadow-xl hover:shadow-[0_0_25px_rgba(46,211,254,0.15)] h-full group">
+              <div>
+                <span class="font-mono text-xs uppercase font-bold text-[#2ED3FE] tracking-wider">
+                  PROBLEM {String(problem.number).padStart(2, '0')}
+                </span>
+                <h2 class="text-2xl font-serif font-bold text-white mt-1.5 group-hover:text-[#2ED3FE] transition-colors">
+                  {problem.title}
+                </h2>
+                <p class="mt-3 text-sm text-[var(--color-ink-secondary)] leading-relaxed">
+                  {problem.description}
+                </p>
+              </div>
+
+              {problem.sponsor && (
+                <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between gap-3 text-xs font-mono">
+                  <span class="text-[var(--color-ink-tertiary)]">Problem sponsored by:</span>
+                  <span class="badge bg-purple-500/15 text-purple-300 border border-purple-500/30">{problem.sponsor}</span>
+                </div>
+              )}
+            </article>
+          </ScrollReveal>
+        ))}
+      </div>
+
+      <ScrollReveal animation="fade-up" delay={150}>
+        <div class="mt-12 text-center">
+          <a href="/synhack" class="btn btn-secondary font-mono text-xs py-2.5 px-6">
+            ← Back to SynHack Overview
+          </a>
+        </div>
+      </ScrollReveal>
+    </div>
+  </section>
+</BaseLayout>

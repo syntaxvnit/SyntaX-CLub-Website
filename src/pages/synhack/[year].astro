@@ -4,10 +4,12 @@ import { synhackEditions, type SynHackEdition } from '../../data/synhack';
 import ScrollReveal from '../../components/motion/ScrollReveal.astro';
 
 export function getStaticPaths() {
-  return synhackEditions.map((edition) => ({
-    params: { year: edition.year },
-    props: { edition },
-  }));
+  return synhackEditions
+    .filter((edition) => !edition.isCurrent)
+    .map((edition) => ({
+      params: { year: edition.year },
+      props: { edition },
+    }));
 }
 
 interface Props {
@@ -15,14 +17,16 @@ interface Props {
 }
 
 const { edition } = Astro.props;
+const galleryImages = edition.galleryImages ?? [];
+const winnerGroups = edition.winnerGroups ?? [];
 ---
 
 <BaseLayout
   title={`${edition.edition} Archive | SyntaX VNIT`}
-  description={`Official archive of ${edition.edition} at VNIT Nagpur — results, highlights, and winning prototypes.`}
+  description={edition.overview}
 >
   <article class="section pt-8 pb-16">
-    <div class="container max-w-4xl">
+    <div class="container max-w-5xl">
       <!-- Breadcrumb -->
       <ScrollReveal animation="fade-up" delay={50}>
         <nav class="mb-6 font-mono text-xs text-[var(--color-ink-tertiary)] flex items-center gap-2" aria-label="Breadcrumb">
@@ -66,7 +70,7 @@ const { edition } = Astro.props;
             </div>
             <div class="p-3.5 bg-white/[0.03] rounded-xl border border-white/5">
               <div class="text-xs text-[var(--color-ink-tertiary)]">Participation</div>
-              <div class="text-lg font-bold text-white mt-1">{edition.expectedHackerCount}+</div>
+              <div class="text-lg font-bold text-white mt-1">{edition.expectedHackerCount.toLocaleString('en-IN')}</div>
             </div>
             <div class="p-3.5 bg-white/[0.03] rounded-xl border border-white/5">
               <div class="text-xs text-[var(--color-ink-tertiary)]">Prize Pool</div>
@@ -74,14 +78,129 @@ const { edition } = Astro.props;
             </div>
             <div class="p-3.5 bg-white/[0.03] rounded-xl border border-white/5">
               <div class="text-xs text-[var(--color-ink-tertiary)]">Venue</div>
-              <div class="text-xs font-bold text-white mt-2">VNIT Nagpur</div>
+              <div class="text-xs font-bold text-white mt-2">{edition.venueShort ?? 'VNIT Nagpur'}</div>
             </div>
           </div>
         </div>
       </ScrollReveal>
 
-      <!-- Winning Teams & Results Archive (if completed) -->
-      {edition.winners && edition.winners.length > 0 && (
+      <!-- Moving Photo Gallery -->
+      {galleryImages.length > 0 && (
+        <section class="mt-12">
+          <ScrollReveal animation="fade-up">
+            <div class="mb-6">
+              <span class="section-label">MOMENTS FROM THE HACKATHON</span>
+              <h2 class="text-3xl font-serif font-bold text-white mt-1">SynHack '25 in Frames</h2>
+              <p class="mt-2 text-sm text-[var(--color-ink-secondary)]">
+                A look back at the people, ideas, and energy from the VNIT campus.
+              </p>
+            </div>
+          </ScrollReveal>
+
+          <div class="synhack-gallery-viewport" aria-label="SynHack photo gallery">
+            <div class="synhack-gallery-track">
+              {[0, 1].map((copy) => (
+                <div class="synhack-gallery-group" aria-hidden={copy === 1 ? 'true' : undefined}>
+                  {galleryImages.map((image, idx) => (
+                    <figure class="synhack-gallery-card">
+                      <img
+                        src={image}
+                        alt={copy === 0 ? `SynHack '25 event photo ${idx + 1}` : ''}
+                        loading="lazy"
+                        decoding="async"
+                      />
+                      <figcaption class="synhack-gallery-caption">
+                        <span>SYNTAX · VNIT NAGPUR</span>
+                        <span>{String(idx + 1).padStart(2, '0')} / {String(galleryImages.length).padStart(2, '0')}</span>
+                      </figcaption>
+                    </figure>
+                  ))}
+                </div>
+              ))}
+            </div>
+          </div>
+          <p class="mt-3 text-[10px] font-mono text-[var(--color-ink-tertiary)] text-right">
+            SCROLLING THROUGH SYNHACK '25
+          </p>
+        </section>
+      )}
+
+      <!-- Winners grouped by category -->
+      {winnerGroups.length > 0 && (
+        <section class="mt-14">
+          <ScrollReveal animation="fade-up">
+            <div class="mb-8">
+              <span class="section-label">PODIUM FINISHERS</span>
+              <h2 class="text-3xl md:text-4xl font-serif font-bold text-white mt-1">Winning Teams & Problem Statements</h2>
+              <p class="mt-3 text-sm text-[var(--color-ink-secondary)] max-w-3xl">
+                Meet the teams recognised at SynHack '25 and the challenges they worked on.
+              </p>
+            </div>
+          </ScrollReveal>
+
+          <div class="space-y-12">
+            {winnerGroups.map((group, groupIdx) => (
+              <section>
+                <ScrollReveal animation="fade-up" delay={groupIdx * 80}>
+                  <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-5">
+                    <h3 class="text-2xl font-serif font-bold text-white">{group.title}</h3>
+                    <span class="font-mono text-[10px] uppercase tracking-wider text-[var(--color-ink-tertiary)]">
+                      {group.winners.length} TEAMS
+                    </span>
+                  </div>
+                  {group.note && (
+                    <p class="text-xs text-[var(--color-ink-secondary)] mb-5 leading-relaxed">{group.note}</p>
+                  )}
+                </ScrollReveal>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  {group.winners.map((winner, idx) => (
+                    <ScrollReveal animation="fade-up" delay={idx * 70}>
+                      <div class="card p-6 md:p-7 bg-[#0E131F]/70 border border-white/10 rounded-2xl backdrop-blur-xl hover:border-[#2ED3FE]/50 transition-all duration-300 shadow-xl h-full">
+                        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                          <span class="badge badge-brand shadow-[0_0_10px_rgba(46,211,254,0.2)]">{winner.rank}</span>
+                          <span class="text-[10px] font-mono uppercase tracking-wider text-[var(--color-ink-tertiary)]">SYNHACK '25</span>
+                        </div>
+
+                        <h4 class="text-2xl font-serif font-bold text-white">{winner.teamName}</h4>
+                        <div class="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm">
+                          <span class="text-[var(--color-ink-tertiary)]">Team Leader</span>
+                          <span class="font-semibold text-stone-200">{winner.teamLeader}</span>
+                        </div>
+
+                        <div class="mt-5 pt-4 border-t border-white/10">
+                          <span class="text-[10px] font-mono uppercase tracking-wider text-[#2ED3FE]">Problem Statement</span>
+                          {winner.problemStatement ? (
+                            <>
+                              <h5 class="text-lg font-bold text-white mt-1">{winner.problemStatement}</h5>
+                              {winner.problemDescription && (
+                                <p class="mt-2 text-sm text-[var(--color-ink-secondary)] leading-relaxed">
+                                  {winner.problemDescription}
+                                </p>
+                              )}
+                            </>
+                          ) : (
+                            <p class="mt-2 text-sm text-[var(--color-ink-secondary)] leading-relaxed">
+                              Problem statement details not available for this team.
+                            </p>
+                          )}
+                        </div>
+                      </div>
+                    </ScrollReveal>
+                  ))}
+                </div>
+              </section>
+            ))}
+          </div>
+
+          <p class="mt-8 text-xs text-[var(--color-ink-tertiary)] leading-relaxed border-l-2 border-[#2ED3FE]/40 pl-4">
+            
+          </p>
+        </section>
+      )}
+
+      <!-- Legacy winner layout for editions that use the older data format -->
+      {winnerGroups.length === 0 && edition.winners && edition.winners.length > 0 && (
         <section class="mt-12">
           <ScrollReveal animation="fade-up">
             <span class="section-label">PODIUM FINISHERS</span>
@@ -101,9 +220,7 @@ const { edition } = Astro.props;
                     {win.projectTitle}
                   </h3>
 
-                  <p class="mt-2 text-sm text-[var(--color-ink-secondary)] leading-relaxed">
-                    {win.description}
-                  </p>
+                  <p class="mt-2 text-sm text-[var(--color-ink-secondary)] leading-relaxed">{win.description}</p>
 
                   <div class="mt-4 pt-3 border-t border-white/10 text-xs font-mono text-[var(--color-ink-secondary)] flex items-center gap-2">
                     <span class="text-[var(--color-ink-tertiary)]">Engineers:</span>
@@ -116,26 +233,6 @@ const { edition } = Astro.props;
         </section>
       )}
 
-      <!-- Tracks in this edition -->
-      <section class="mt-12">
-        <ScrollReveal animation="fade-up">
-          <span class="section-label">CHALLENGE DOMAINS</span>
-          <h2 class="text-2xl font-serif font-bold mb-6 text-white">Edition Tracks</h2>
-        </ScrollReveal>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {edition.tracks.map((t, idx) => (
-            <ScrollReveal animation="fade-up" delay={idx * 60}>
-              <div class="card p-6 bg-[#0E131F]/60 border border-white/10 rounded-2xl backdrop-blur-xl h-full">
-                <h3 class="font-bold text-lg font-serif text-white">{t.title}</h3>
-                <p class="mt-2 text-xs text-[var(--color-ink-secondary)] leading-relaxed">
-                  {t.description}
-                </p>
-              </div>
-            </ScrollReveal>
-          ))}
-        </div>
-      </section>
-
       <ScrollReveal animation="fade-up" delay={200}>
         <div class="mt-12 text-center">
           <a href="/synhack" class="btn btn-secondary font-mono text-xs py-2.5 px-6">
@@ -146,3 +243,82 @@ const { edition } = Astro.props;
     </div>
   </article>
 </BaseLayout>
+
+<style>
+  .synhack-gallery-viewport {
+    position: relative;
+    overflow: hidden;
+    padding: 0.5rem 0 1rem;
+    mask-image: linear-gradient(to right, transparent 0%, #000 5%, #000 95%, transparent 100%);
+  }
+
+  .synhack-gallery-track {
+    display: flex;
+    width: max-content;
+    animation: synhack-gallery-scroll 65s linear infinite;
+    will-change: transform;
+  }
+
+  .synhack-gallery-group {
+    display: flex;
+    flex: 0 0 auto;
+    gap: 1.25rem;
+    padding-right: 1.25rem;
+  }
+
+  .synhack-gallery-card {
+    position: relative;
+    flex: 0 0 auto;
+    width: clamp(250px, 31vw, 390px);
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 1.25rem;
+    background: linear-gradient(135deg, rgba(46, 211, 254, 0.12), rgba(139, 92, 246, 0.16)), #0E131F;
+    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.25);
+  }
+
+  .synhack-gallery-card img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 500ms ease;
+  }
+
+  .synhack-gallery-card:hover img {
+    transform: scale(1.06);
+  }
+
+  .synhack-gallery-caption {
+    position: absolute;
+    inset: auto 0 0;
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.5rem 1rem 0.8rem;
+    color: rgba(255, 255, 255, 0.9);
+    background: linear-gradient(transparent, rgba(5, 10, 20, 0.85));
+    font: 600 0.62rem/1.2 ui-monospace, SFMono-Regular, Menlo, monospace;
+    letter-spacing: 0.08em;
+  }
+
+  .synhack-gallery-viewport:hover .synhack-gallery-track {
+    animation-play-state: paused;
+  }
+
+  @keyframes synhack-gallery-scroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  @media (max-width: 640px) {
+    .synhack-gallery-group { gap: 0.85rem; padding-right: 0.85rem; }
+    .synhack-gallery-card { width: min(78vw, 310px); border-radius: 1rem; }
+    .synhack-gallery-track { animation-duration: 52s; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .synhack-gallery-track { animation: none; }
+  }
+</style>
