@@ -53,12 +53,12 @@ function isActive(href: string): boolean {
       </ul>
     </nav>
 
-    <!-- Action & Mobile Toggle -->
+    <!-- SynHack CTA and Mobile Menu Toggle -->
     <div class="nav-actions">
       <a
         href={siteConfig.synhackCta.href}
         class="cta-button"
-        aria-label="Participate in SynHack 2025 hackathon"
+        aria-label={`${siteConfig.synhackCta.label} - SynHack`}
       >
         <span class="cta-label">{siteConfig.synhackCta.label}</span>
         <svg class="cta-arrow" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
@@ -70,42 +70,59 @@ function isActive(href: string): boolean {
         id="mobile-nav-toggle"
         class="mobile-toggle"
         type="button"
-        aria-label="Toggle navigation menu"
+        aria-label="Open navigation menu"
         aria-expanded="false"
         aria-controls="mobile-nav-panel"
       >
-        <span class="toggle-bar bar-top"></span>
-        <span class="toggle-bar bar-bottom"></span>
+        <span class="toggle-icon" aria-hidden="true">
+          <span class="toggle-bar bar-top"></span>
+          <span class="toggle-bar bar-bottom"></span>
+        </span>
+        <span class="toggle-label">Menu</span>
       </button>
     </div>
   </div>
 
-  <!-- Mobile Navigation Sheet / Drawer -->
-  <div id="mobile-nav-panel" class="mobile-nav-panel" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Mobile Navigation Menu">
+  <!-- Mobile Navigation Drawer -->
+  <div
+    id="mobile-nav-panel"
+    class="mobile-nav-panel"
+    aria-hidden="true"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Main navigation menu"
+  >
     <div class="mobile-nav-inner">
-      <ul class="mobile-nav-list" role="list">
-        {siteConfig.navigation.map((item) => {
-          const active = isActive(item.href);
-          return (
-            <li>
-              <a
-                href={item.href}
-                class={`mobile-nav-link ${active ? 'is-active' : ''}`}
-                aria-current={active ? 'page' : undefined}
-              >
-                <span class="mobile-link-text">{item.label}</span>
-                {item.badge ? (
-                  <span class="nav-badge">{item.badge}</span>
-                ) : (
-                  <svg class="mobile-chevron" width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-                    <path d="M7.5 5L12.5 10L7.5 15" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
-                  </svg>
-                )}
-              </a>
-            </li>
-          );
-        })}
-      </ul>
+      <div class="mobile-nav-heading">
+        <span class="section-label">EXPLORE SYNTAX</span>
+        <span class="mobile-nav-subtitle">Choose a section to visit</span>
+      </div>
+
+      <nav aria-label="Mobile Main Navigation">
+        <ul class="mobile-nav-list" role="list">
+          {siteConfig.navigation.map((item) => {
+            const active = isActive(item.href);
+            return (
+              <li>
+                <a
+                  href={item.href}
+                  class={`mobile-nav-link ${active ? 'is-active' : ''}`}
+                  aria-current={active ? 'page' : undefined}
+                >
+                  <span class="mobile-link-text">{item.label}</span>
+                  {item.badge ? (
+                    <span class="nav-badge">{item.badge}</span>
+                  ) : (
+                    <svg class="mobile-chevron" width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                      <path d="M7.5 5L12.5 10L7.5 15" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  )}
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+      </nav>
 
       <div class="mobile-nav-footer">
         <a href={siteConfig.synhackCta.href} class="mobile-cta-btn">
@@ -138,6 +155,7 @@ function isActive(href: string): boolean {
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 1.25rem;
     max-width: 1240px;
     margin-left: auto;
     margin-right: auto;
@@ -151,6 +169,7 @@ function isActive(href: string): boolean {
     display: flex;
     align-items: center;
     gap: 0.75rem;
+    flex-shrink: 0;
     text-decoration: none;
     color: inherit;
   }
@@ -191,15 +210,19 @@ function isActive(href: string): boolean {
     color: var(--color-ink-secondary);
   }
 
-  /* Desktop Nav */
+  /* Desktop Navigation */
   .nav-desktop {
     display: flex;
     align-items: center;
+    justify-content: center;
+    flex: 1;
+    min-width: 0;
   }
 
   .nav-links {
     display: flex;
     align-items: center;
+    justify-content: center;
     gap: 0.25rem;
     list-style: none;
     margin: 0;
@@ -211,12 +234,13 @@ function isActive(href: string): boolean {
     display: inline-flex;
     align-items: center;
     gap: 0.375rem;
-    padding: 0.45rem 0.75rem;
+    padding: 0.45rem 0.65rem;
     font-family: var(--font-sans);
     font-size: 0.875rem;
     font-weight: 500;
     color: var(--color-ink-secondary);
     text-decoration: none;
+    white-space: nowrap;
     border-radius: 6px;
     transition: color 150ms ease, background-color 150ms ease;
   }
@@ -245,11 +269,12 @@ function isActive(href: string): boolean {
     color: #38BDF8;
   }
 
-  /* Nav Actions */
+  /* CTA and Mobile Toggle */
   .nav-actions {
     display: flex;
     align-items: center;
     gap: 0.75rem;
+    flex-shrink: 0;
   }
 
   .cta-button {
@@ -264,6 +289,7 @@ function isActive(href: string): boolean {
     background-color: #1E75E8;
     border-radius: 8px;
     text-decoration: none;
+    white-space: nowrap;
     transition: background-color 150ms ease, transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
   }
 
@@ -285,29 +311,43 @@ function isActive(href: string): boolean {
     transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
   }
 
-  /* Mobile Toggle */
   .mobile-toggle {
     display: none;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0.4rem 0.65rem;
+    color: #FFFFFF;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 150ms ease, border-color 150ms ease, transform 100ms ease-out;
+  }
+
+  .mobile-toggle:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(46, 211, 254, 0.35);
+  }
+
+  .mobile-toggle:active {
+    transform: scale(0.96);
+  }
+
+  .toggle-icon {
+    display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
     gap: 5px;
-    width: 40px;
-    height: 40px;
-    padding: 0;
-    background: transparent;
-    border: 0;
-    border-radius: 8px;
-    cursor: pointer;
-    color: #FFFFFF;
-    transition: background-color 150ms ease, transform 100ms ease-out;
-  }
-
-  .mobile-toggle:active {
-    transform: scale(0.95);
+    width: 20px;
+    height: 20px;
   }
 
   .toggle-bar {
+    display: block;
     width: 20px;
     height: 2px;
     background-color: currentColor;
@@ -323,36 +363,50 @@ function isActive(href: string): boolean {
     transform: translateY(-3.5px) rotate(-45deg);
   }
 
-  /* Mobile Nav Panel */
+  .toggle-label {
+    font-family: var(--font-sans);
+    font-size: 0.8125rem;
+    font-weight: 600;
+  }
+
+  /* Mobile Navigation Drawer */
   .mobile-nav-panel {
     display: none;
   }
 
-  @media (max-width: 900px) {
-    .nav-desktop {
-      display: none;
-    }
-
-    .mobile-toggle {
-      display: flex;
-    }
-
+  /* Switch to the drawer before the desktop navigation becomes crowded. */
+  @media (max-width: 1100px) {
+    .nav-desktop,
     .cta-button {
       display: none;
     }
 
+    .mobile-toggle {
+      display: inline-flex;
+    }
+
     .mobile-nav-panel {
       display: block;
-      position: fixed;
+      /*
+       * This drawer is inside .site-header, which uses backdrop-filter.
+       * backdrop-filter can establish a containing block for fixed children,
+       * causing a fixed drawer here to collapse to the header's 64px box.
+       * Absolute positioning keeps it anchored below the sticky header.
+       */
+      position: absolute;
       top: 64px;
       left: 0;
       right: 0;
-      bottom: 0;
-      background-color: rgba(7, 9, 14, 0.96);
+      height: calc(100vh - 64px);
+      height: calc(100dvh - 64px);
+      z-index: 60;
+      box-sizing: border-box;
+      background-color: rgba(7, 9, 14, 0.97);
       backdrop-filter: blur(20px);
       -webkit-backdrop-filter: blur(20px);
       border-top: 1px solid rgba(255, 255, 255, 0.08); /* taste-skill-ignore */
       overflow-y: auto;
+      overscroll-behavior: contain;
       opacity: 0;
       visibility: hidden;
       transform: translateY(-8px);
@@ -370,8 +424,31 @@ function isActive(href: string): boolean {
     .mobile-nav-inner {
       display: flex;
       flex-direction: column;
-      min-height: calc(100vh - 64px);
+      min-height: 100%;
       padding: 1.25rem 1.5rem 2.5rem;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .mobile-nav-heading {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      padding: 0.25rem 1rem 1rem;
+    }
+
+    .mobile-nav-heading .section-label {
+      font-family: var(--font-sans);
+      font-size: 0.6875rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: #2ED3FE;
+    }
+
+    .mobile-nav-subtitle {
+      font-family: var(--font-sans);
+      font-size: 0.8125rem;
+      color: var(--color-ink-tertiary);
     }
 
     .mobile-nav-list {
@@ -395,8 +472,9 @@ function isActive(href: string): boolean {
       font-weight: 500;
       color: var(--color-ink-primary);
       text-decoration: none;
+      border: 1px solid transparent;
       border-radius: 8px;
-      transition: background-color 150ms ease, color 150ms ease;
+      transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
     }
 
     .mobile-nav-link:hover,
@@ -408,7 +486,8 @@ function isActive(href: string): boolean {
     .mobile-nav-link.is-active {
       font-weight: 600;
       color: #FFFFFF;
-      background-color: rgba(255, 255, 255, 0.08);
+      background-color: rgba(46, 211, 254, 0.09);
+      border-color: rgba(46, 211, 254, 0.2);
     }
 
     .mobile-chevron {
@@ -439,6 +518,10 @@ function isActive(href: string): boolean {
       transition: background-color 150ms ease, transform 100ms ease-out;
     }
 
+    .mobile-cta-btn:hover {
+      background-color: #1664CA;
+    }
+
     .mobile-cta-btn:active {
       transform: scale(0.98);
       background-color: #1664CA;
@@ -450,6 +533,26 @@ function isActive(href: string): boolean {
       font-family: var(--font-sans);
       font-size: 0.75rem;
       color: var(--color-ink-tertiary);
+    }
+  }
+
+  @media (max-width: 480px) {
+    .header-container {
+      padding-left: 1rem;
+      padding-right: 1rem;
+    }
+
+    .brand-link {
+      gap: 0.55rem;
+    }
+
+    .brand-name {
+      font-size: 0.98rem;
+    }
+
+    .mobile-nav-inner {
+      padding-left: 1rem;
+      padding-right: 1rem;
     }
   }
 
@@ -475,20 +578,32 @@ function isActive(href: string): boolean {
     const toggle = document.getElementById('mobile-nav-toggle');
     const panel = document.getElementById('mobile-nav-panel');
 
-    if (!toggle || !panel) return;
+    if (!toggle || !panel || toggle.dataset.initialized === 'true') return;
+    toggle.dataset.initialized = 'true';
+
+    const mobileLinks = panel.querySelectorAll<HTMLAnchorElement>('a');
+    const desktopBreakpoint = window.matchMedia('(min-width: 1101px)');
+    const previousBodyOverflow = document.body.style.overflow;
 
     function openMenu() {
       panel.classList.add('is-open');
       panel.setAttribute('aria-hidden', 'false');
       toggle.setAttribute('aria-expanded', 'true');
+      toggle.setAttribute('aria-label', 'Close navigation menu');
       document.body.style.overflow = 'hidden';
+
+      const firstLink = panel.querySelector<HTMLAnchorElement>('a');
+      firstLink?.focus();
     }
 
-    function closeMenu() {
+    function closeMenu(restoreFocus = false) {
       panel.classList.remove('is-open');
       panel.setAttribute('aria-hidden', 'true');
       toggle.setAttribute('aria-expanded', 'false');
-      document.body.style.overflow = '';
+      toggle.setAttribute('aria-label', 'Open navigation menu');
+      document.body.style.overflow = previousBodyOverflow;
+
+      if (restoreFocus) toggle.focus();
     }
 
     toggle.addEventListener('click', () => {
@@ -500,32 +615,52 @@ function isActive(href: string): boolean {
       }
     });
 
-    // Close when clicking any nav link inside mobile panel
-    const mobileLinks = panel.querySelectorAll('a');
+    // Close the drawer after a visitor chooses any section or the SynHack CTA.
     mobileLinks.forEach((link) => {
-      link.addEventListener('click', () => {
-        closeMenu();
-      });
+      link.addEventListener('click', () => closeMenu());
     });
 
-    // Close on Escape key
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && panel.classList.contains('is-open')) {
-        closeMenu();
-        toggle.focus();
+    // Close when the visitor clicks the drawer backdrop.
+    panel.addEventListener('click', (event) => {
+      if (event.target === panel) closeMenu();
+    });
+
+    // Escape closes the drawer and returns keyboard focus to the menu button.
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && panel.classList.contains('is-open')) {
+        closeMenu(true);
+      }
+
+      // Keep keyboard focus inside the open navigation drawer.
+      if (event.key === 'Tab' && panel.classList.contains('is-open')) {
+        const focusable = Array.from(
+          panel.querySelectorAll<HTMLElement>('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'),
+        );
+        if (focusable.length === 0) return;
+
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
       }
     });
 
-    // Close if window resized to desktop viewport
-    window.addEventListener('resize', () => {
-      if (window.innerWidth > 900 && panel.classList.contains('is-open')) {
+    // If the viewport returns to desktop size, reset the mobile drawer state.
+    desktopBreakpoint.addEventListener('change', (event) => {
+      if (event.matches && panel.classList.contains('is-open')) {
         closeMenu();
       }
     });
   }
 
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', setupNavbar);
+    document.addEventListener('DOMContentLoaded', setupNavbar, { once: true });
   } else {
     setupNavbar();
   }
