@@ -14,6 +14,18 @@ export interface SynHackWinnerGroup {
   winners: SynHackWinner[];
 }
 
+export interface SynHackPrizeAward {
+  rank: string;
+  amount: string;
+  additionalRewards?: string[];
+}
+
+export interface SynHackPrizeCategory {
+  title: string;
+  total: string;
+  awards: SynHackPrizeAward[];
+}
+
 export interface SynHackEdition {
   year: string;
   edition: string;
@@ -27,6 +39,7 @@ export interface SynHackEdition {
   durationHours: number;
   expectedHackerCount: number;
   prizePool: string;
+  prizeCategories?: SynHackPrizeCategory[];
   registrationUrl?: string;
   registrationDeadline?: string;
   isCurrent: boolean;
@@ -73,7 +86,7 @@ export const synhackEditions: SynHackEdition[] = [
     year: '2027',
     edition: "SynHack '27",
     theme: 'Autonomous Agents, Resilient Infrastructure & Open Web',
-    tagline: '36 hours of relentless engineering at VNIT Nagpur.',
+    tagline: '30 hours of relentless engineering at VNIT Nagpur.',
     status: 'open',
     dates: 'January 2027 (Dates Announced Shortly)',
     venue: 'Department of Computer Science & Engineering, VNIT Nagpur',
@@ -81,7 +94,7 @@ export const synhackEditions: SynHackEdition[] = [
     mode: 'In-person (VNIT Campus)',
     durationHours: 36,
     expectedHackerCount: 500,
-    prizePool: '₹1,50,000+ in Cash & Cloud Credits',
+    prizePool: '₹75,000',
     registrationUrl: '/register',
     registrationDeadline: 'TBA with official announcement',
     isCurrent: true,
@@ -126,17 +139,40 @@ export const synhackEditions: SynHackEdition[] = [
       { day: 'Day 3', time: '10:00 AM', title: 'Live Demos & Expo', description: 'Top 15 finalist live demonstrations in front of grand jury panel.' },
       { day: 'Day 3', time: '02:00 PM', title: 'Award Ceremony', description: 'Prize distribution, trophy handover, and closing remarks.' },
     ],
-    prizes: [
-      { rank: 'Overall Winner (1st Place)', reward: '₹60,000 Cash', perks: 'Trophy + VC Mentorship Fast-track + Cloud credits' },
-      { rank: '1st Runner Up (2nd Place)', reward: '₹40,000 Cash', perks: 'Runner-up Trophy + Premium dev tool licenses' },
-      { rank: '2nd Runner Up (3rd Place)', reward: '₹25,000 Cash', perks: 'Trophy + Goodies bundle' },
-      { rank: 'Best All-Women Team', reward: '₹15,000 Cash', perks: 'Special citation + Diversity in Tech fellowship' },
-      { rank: 'Best Freshers Team', reward: '₹10,000 Cash', perks: 'Junior builder starter grants' },
+    prizes: [],
+    prizeCategories: [
+      {
+        title: 'Software Track',
+        total: '₹40,000',
+        awards: [
+          { rank: 'First Prize', amount: '₹20,000', additionalRewards: [] },
+          { rank: 'Second Prize', amount: '₹12,500', additionalRewards: [] },
+          { rank: 'Third Prize', amount: '₹7,500', additionalRewards: [] },
+        ],
+      },
+      {
+        title: 'Hardware Track',
+        total: '₹20,000',
+        awards: [
+          { rank: 'First Prize', amount: '₹10,000', additionalRewards: [] },
+          { rank: 'Second Prize', amount: '₹6,000', additionalRewards: [] },
+          { rank: 'Third Prize', amount: '₹4,000', additionalRewards: [] },
+        ],
+      },
+      {
+        title: 'First-Year Special Category',
+        total: '₹15,000',
+        awards: [
+          { rank: 'First Prize', amount: '₹7,500', additionalRewards: [] },
+          { rank: 'Second Prize', amount: '₹5,000', additionalRewards: [] },
+          { rank: 'Third Prize', amount: '₹2,500', additionalRewards: [] },
+        ],
+      },
     ],
     highlights: [
       { metric: '36 hrs', label: 'Hacking Duration' },
       { metric: '500+', label: 'Expected Hackers' },
-      { metric: '₹1.5L+', label: 'Prize Pool' },
+      { metric: '₹75k', label: 'Prize Pool' },
       { metric: '10+', label: 'Industry Mentors' },
     ],
   },
@@ -166,7 +202,7 @@ export const synhackEditions: SynHackEdition[] = [
       { metric: '30 hrs', label: 'Hackathon Duration' },
     ],
     galleryImages: [
-      '/images/synhack/2025/gallery-01.jpg',
+      '/images/synhack/2025/gallery-11.jpg',
       '/images/synhack/2025/gallery-02.jpg',
       '/images/synhack/2025/gallery-03.jpg',
       '/images/synhack/2025/gallery-04.jpg',
