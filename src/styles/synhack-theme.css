@@ -1340,3 +1340,1205 @@ body:has(.synhack-page) .site-footer .footer-bottom {
     transform: none !important;
   }
 }
+
+
+/* ==========================================================================
+   SUBPAGE EXTENSIONS (/register, /synhack/[year], /synhack/problems)
+   ========================================================================== */
+
+.synhack-page [hidden] {
+  display: none !important;
+}
+
+.synhack-page .sh-subpage-glow {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(1200px, 100%);
+  height: 520px;
+  pointer-events: none;
+  z-index: 0;
+  background: radial-gradient(
+    ellipse 60% 45% at 50% 0%,
+    rgba(244, 63, 142, 0.22) 0%,
+    rgba(162, 28, 175, 0.12) 45%,
+    rgba(6, 4, 12, 0) 78%
+  );
+}
+
+.synhack-page .sh-subpage-inner {
+  position: relative;
+  z-index: 10;
+}
+
+.synhack-page .sh-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+  font-family: var(--sh-font-body);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  color: var(--sh-ink-muted);
+}
+
+.synhack-page .sh-breadcrumb a {
+  color: var(--sh-ink-muted);
+  text-decoration: none;
+  transition: color 150ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.synhack-page .sh-breadcrumb a:hover {
+  color: var(--sh-ink);
+}
+
+.synhack-page .sh-breadcrumb-current {
+  color: var(--sh-accent);
+  font-weight: 600;
+}
+
+.synhack-page .sh-pill-tag--neutral {
+  border-color: var(--sh-outline-variant);
+  background-color: var(--sh-surface);
+  color: var(--sh-ink-muted);
+}
+
+.synhack-page .sh-pill-tag--success {
+  border-color: rgba(45, 212, 191, 0.5);
+  background-color: var(--sh-surface);
+  color: var(--sh-success);
+}
+
+.synhack-page .sh-pill-tag--violet {
+  border-color: var(--sh-border-violet);
+  background-color: var(--sh-surface);
+  color: var(--sh-secondary-accent);
+}
+
+/* --------------------------------------------------------------------------
+   /register Page
+   -------------------------------------------------------------------------- */
+.synhack-page .sh-reg-section {
+  position: relative;
+  padding: 3rem 0 5rem;
+}
+
+@media (min-width: 768px) {
+  .synhack-page .sh-reg-section {
+    padding: 4rem 0 6rem;
+  }
+}
+
+.synhack-page .sh-reg-hero {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 3rem;
+}
+
+.synhack-page .sh-reg-eyebrow-dot {
+  width: 0.375rem;
+  height: 0.375rem;
+  border-radius: var(--sh-radius-pill);
+  background-color: var(--sh-accent);
+  box-shadow: 0 0 8px rgba(244, 63, 142, 0.8);
+}
+
+.synhack-page .sh-reg-h1 {
+  font-family: var(--sh-font-display);
+  font-size: 1.875rem;
+  line-height: 2.375rem;
+  letter-spacing: -0.25px;
+  font-weight: 700;
+  color: var(--sh-ink);
+  margin: 0;
+}
+
+@media (min-width: 768px) {
+  .synhack-page .sh-reg-h1 {
+    font-size: 3rem;
+    line-height: 3.625rem;
+    letter-spacing: -0.5px;
+  }
+}
+
+.synhack-page .sh-reg-subtitle {
+  max-width: 32rem;
+  font-size: 0.9375rem;
+  line-height: 1.5rem;
+  color: var(--sh-ink-muted);
+  margin: 0;
+}
+
+.synhack-page .sh-reg-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2rem;
+  align-items: start;
+}
+
+@media (min-width: 1024px) {
+  .synhack-page .sh-reg-layout {
+    grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+  }
+}
+
+.synhack-page .sh-reg-form-card {
+  padding: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .synhack-page .sh-reg-form-card {
+    padding: 2rem;
+  }
+}
+
+.synhack-page .sh-reg-topline {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid rgba(61, 29, 59, 0.65);
+  margin-bottom: 1.5rem;
+}
+
+.synhack-page .sh-step-caption {
+  display: block;
+  font-family: var(--sh-font-body);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--sh-accent);
+}
+
+.synhack-page .sh-step-caption--violet {
+  color: var(--sh-secondary-accent);
+}
+
+.synhack-page .sh-reg-form-title {
+  font-family: var(--sh-font-display);
+  font-size: 1.5rem;
+  line-height: 2rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--sh-ink);
+  margin: 0.25rem 0 0;
+}
+
+@media (min-width: 768px) {
+  .synhack-page .sh-reg-form-title {
+    font-size: 2.125rem;
+    line-height: 2.625rem;
+  }
+}
+
+.synhack-page .sh-required-note {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--sh-ink-muted);
+  white-space: nowrap;
+}
+
+.synhack-page .sh-required-note span {
+  color: var(--sh-accent);
+}
+
+.synhack-page .sh-reg-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.synhack-page .sh-member-block {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding-top: 0.25rem;
+}
+
+.synhack-page .sh-member-block--divided {
+  padding-top: 1.25rem;
+  border-top: 1px solid rgba(61, 29, 59, 0.5);
+}
+
+.synhack-page .sh-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  min-width: 0;
+}
+
+.synhack-page .sh-field label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.25rem;
+  color: var(--sh-ink);
+}
+
+.synhack-page .sh-field label > span {
+  color: var(--sh-accent);
+}
+
+.synhack-page .sh-input,
+.synhack-page .sh-select {
+  width: 100%;
+  min-height: 2.85rem;
+  border-radius: var(--sh-radius-sm);
+  background-color: var(--sh-surface-lowest);
+  border: 1px solid var(--sh-outline-variant);
+  color: var(--sh-ink);
+  font-family: var(--sh-font-body);
+  font-size: 0.9375rem;
+  line-height: 1.5rem;
+  padding: 0.625rem 0.875rem;
+  transition: border-color 150ms cubic-bezier(0.2, 0, 0, 1),
+    box-shadow 150ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.synhack-page .sh-input::placeholder {
+  color: rgba(185, 172, 201, 0.62);
+}
+
+.synhack-page .sh-select option {
+  background-color: var(--sh-surface-low);
+  color: var(--sh-ink);
+}
+
+.synhack-page .sh-input:focus,
+.synhack-page .sh-select:focus,
+.synhack-page .sh-input:focus-visible,
+.synhack-page .sh-select:focus-visible {
+  outline: none;
+  border-color: var(--sh-accent);
+  box-shadow: 0 0 0 2px rgba(244, 63, 142, 0.24), 0 0 16px -3px rgba(244, 63, 142, 0.35);
+}
+
+.synhack-page .sh-input:user-invalid,
+.synhack-page .sh-select:user-invalid {
+  border-color: var(--sh-danger);
+  box-shadow: 0 0 0 2px rgba(251, 113, 133, 0.2);
+}
+
+.synhack-page .sh-input:disabled,
+.synhack-page .sh-select:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.synhack-page .sh-field small {
+  font-size: 0.8125rem;
+  line-height: 1.25rem;
+  color: var(--sh-ink-muted);
+}
+
+.synhack-page .sh-prefix-group {
+  display: flex;
+  align-items: stretch;
+  border-radius: var(--sh-radius-sm);
+  background-color: var(--sh-surface-lowest);
+  border: 1px solid var(--sh-outline-variant);
+  overflow: hidden;
+  transition: border-color 150ms cubic-bezier(0.2, 0, 0, 1),
+    box-shadow 150ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.synhack-page .sh-prefix-group:focus-within {
+  border-color: var(--sh-accent);
+  box-shadow: 0 0 0 2px rgba(244, 63, 142, 0.24), 0 0 16px -3px rgba(244, 63, 142, 0.35);
+}
+
+.synhack-page .sh-prefix-group:has(:user-invalid) {
+  border-color: var(--sh-danger);
+  box-shadow: 0 0 0 2px rgba(251, 113, 133, 0.2);
+}
+
+.synhack-page .sh-prefix {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 0.875rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--sh-accent);
+  border-right: 1px solid rgba(61, 29, 59, 0.7);
+  flex-shrink: 0;
+}
+
+.synhack-page .sh-prefix-group .sh-input {
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  outline: none;
+}
+
+.synhack-page .sh-form-divider {
+  height: 1px;
+  background-color: rgba(61, 29, 59, 0.65);
+}
+
+.synhack-page .sh-subhead-title {
+  font-family: var(--sh-font-display);
+  font-size: 1.125rem;
+  line-height: 1.625rem;
+  font-weight: 600;
+  color: var(--sh-ink);
+  margin: 0.25rem 0 0;
+}
+
+.synhack-page .sh-subhead-desc {
+  font-size: 0.8125rem;
+  line-height: 1.25rem;
+  color: var(--sh-ink-muted);
+  margin: 0.25rem 0 0;
+}
+
+.synhack-page .sh-qr-box {
+  border-radius: var(--sh-radius-md);
+  background-color: rgba(22, 13, 36, 0.72);
+  border: 1px solid rgba(244, 63, 142, 0.5);
+  padding: 1.35rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .synhack-page .sh-qr-box {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+.synhack-page .sh-qr-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.synhack-page .sh-qr-title {
+  font-family: var(--sh-font-display);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--sh-ink);
+}
+
+.synhack-page .sh-qr-hint {
+  font-size: 0.8125rem;
+  color: var(--sh-ink-muted);
+}
+
+.synhack-page .sh-qr-note {
+  font-size: 0.75rem;
+  color: var(--sh-ink-muted);
+  margin: 0.5rem 0 0;
+}
+
+.synhack-page .sh-qr-frame {
+  width: 8rem;
+  height: 8rem;
+  border-radius: var(--sh-radius-sm);
+  background-color: #FFFFFF;
+  padding: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.synhack-page .sh-qr-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.synhack-page .sh-upload-zone {
+  position: relative;
+  cursor: pointer;
+  border-radius: var(--sh-radius-md);
+  border: 1px dashed var(--sh-border-accent);
+  background-color: rgba(4, 2, 8, 0.72);
+  padding: 2rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  text-align: center;
+  transition: background-color 150ms cubic-bezier(0.2, 0, 0, 1),
+    border-color 150ms cubic-bezier(0.2, 0, 0, 1),
+    box-shadow 150ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.synhack-page .sh-upload-zone:hover,
+.synhack-page .sh-upload-zone:focus-within {
+  background-color: rgba(22, 13, 36, 0.72);
+  border-color: var(--sh-accent);
+  box-shadow: 0 0 18px -4px rgba(244, 63, 142, 0.32);
+}
+
+.synhack-page .sh-upload-zone input[type="file"] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+.synhack-page .sh-upload-icon {
+  color: var(--sh-accent);
+  width: 1.85rem;
+  height: 1.85rem;
+}
+
+.synhack-page .sh-upload-main {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--sh-accent);
+}
+
+.synhack-page .sh-upload-sub {
+  font-size: 0.8125rem;
+  color: var(--sh-ink-muted);
+}
+
+.synhack-page .sh-screenshot-preview {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.75rem;
+  margin-top: 0.25rem;
+  border-radius: var(--sh-radius-sm);
+  border: 1px solid var(--sh-border-accent);
+  background-color: var(--sh-surface);
+}
+
+.synhack-page .sh-screenshot-preview img {
+  width: 3.25rem;
+  height: 3.25rem;
+  object-fit: cover;
+  border-radius: var(--sh-radius-sm);
+  flex-shrink: 0;
+}
+
+.synhack-page .sh-preview-meta {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.synhack-page .sh-preview-meta strong {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--sh-ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.synhack-page .sh-preview-meta span {
+  font-size: 0.75rem;
+  color: var(--sh-ink-muted);
+}
+
+.synhack-page .sh-remove-btn {
+  padding: 0.35rem 0.75rem;
+  border-radius: var(--sh-radius-pill);
+  border: 1px solid var(--sh-border-accent);
+  background-color: transparent;
+  color: var(--sh-accent);
+  font-size: 0.75rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 150ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.synhack-page .sh-remove-btn:hover {
+  background-color: var(--sh-pill-hover-bg);
+}
+
+.synhack-page .sh-consent-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  padding-top: 0.25rem;
+}
+
+.synhack-page .sh-consent-mark {
+  display: grid;
+  place-items: center;
+  flex: 0 0 1.2rem;
+  height: 1.2rem;
+  margin-top: 0.1rem;
+  border-radius: var(--sh-radius-sm);
+  background-color: var(--sh-primary);
+  border: 1px solid var(--sh-accent);
+  color: var(--sh-ink);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.synhack-page .sh-consent-row p {
+  margin: 0;
+  font-size: 0.8125rem;
+  line-height: 1.35rem;
+  color: var(--sh-ink-muted);
+}
+
+.synhack-page .sh-submit-btn {
+  width: 100%;
+  padding: 0.875rem 2rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.synhack-page .sh-submit-btn:disabled {
+  opacity: 0.62;
+  cursor: wait;
+  transform: none;
+  box-shadow: none;
+  border-color: var(--sh-outline);
+}
+
+.synhack-page .sh-form-message {
+  min-height: 1.25rem;
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.45;
+  color: var(--sh-ink-muted);
+  text-align: center;
+}
+
+.synhack-page .sh-form-message[data-state="success"] {
+  color: var(--sh-success);
+  padding: 0.7rem 0.95rem;
+  border-radius: var(--sh-radius-sm);
+  border: 1px solid rgba(45, 212, 191, 0.45);
+  background-color: rgba(45, 212, 191, 0.08);
+}
+
+.synhack-page .sh-form-message[data-state="error"] {
+  color: var(--sh-danger);
+  padding: 0.7rem 0.95rem;
+  border-radius: var(--sh-radius-sm);
+  border: 1px solid rgba(251, 113, 133, 0.45);
+  background-color: rgba(251, 113, 133, 0.08);
+}
+
+.synhack-page .sh-privacy-note {
+  margin: -0.4rem 0 0;
+  text-align: center;
+  font-size: 0.8125rem;
+  color: var(--sh-ink-muted);
+}
+
+.synhack-page .sh-reg-aside {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.synhack-page .sh-aside-card {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.synhack-page .sh-aside-title {
+  font-family: var(--sh-font-display);
+  font-size: 1.125rem;
+  line-height: 1.625rem;
+  font-weight: 600;
+  color: var(--sh-ink);
+  margin: 0.25rem 0 0;
+}
+
+.synhack-page .sh-aside-desc {
+  font-size: 0.8125rem;
+  line-height: 1.25rem;
+  color: var(--sh-ink-muted);
+  margin: 0.25rem 0 0;
+}
+
+.synhack-page .sh-check-list {
+  list-style: none;
+  margin: 0;
+  padding: 0.75rem 0 0;
+  border-top: 1px solid rgba(61, 29, 59, 0.55);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.synhack-page .sh-check-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+}
+
+.synhack-page .sh-check-num {
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: var(--sh-radius-sm);
+  background-color: var(--sh-surface);
+  border: 1px solid rgba(244, 63, 142, 0.5);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--sh-accent);
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+}
+
+.synhack-page .sh-check-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.synhack-page .sh-check-body strong {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--sh-ink);
+}
+
+.synhack-page .sh-check-body small {
+  font-size: 0.8125rem;
+  line-height: 1.25rem;
+  color: var(--sh-ink-muted);
+}
+
+.synhack-page .sh-verification-card {
+  padding: 1.5rem;
+  border-color: rgba(45, 212, 191, 0.42);
+  display: flex;
+  align-items: flex-start;
+  gap: 0.9rem;
+}
+
+.synhack-page .sh-verification-icon {
+  color: var(--sh-success);
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-top: 0.1rem;
+  flex-shrink: 0;
+}
+
+.synhack-page .sh-verification-card strong {
+  display: block;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--sh-ink);
+}
+
+.synhack-page .sh-verification-card p {
+  margin: 0.25rem 0 0;
+  font-size: 0.8125rem;
+  line-height: 1.25rem;
+  color: var(--sh-ink-muted);
+}
+
+.synhack-page .sh-aside-footer {
+  margin: 0;
+  padding: 0 0.25rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--sh-ink-muted);
+}
+
+.synhack-page .sh-submission-frame {
+  display: none;
+  width: 0;
+  height: 0;
+  border: 0;
+}
+
+/* --------------------------------------------------------------------------
+   /synhack/[year] Archive Page
+   -------------------------------------------------------------------------- */
+.synhack-page .sh-archive-section {
+  position: relative;
+  padding: 2.5rem 0 5rem;
+}
+
+@media (min-width: 768px) {
+  .synhack-page .sh-archive-section {
+    padding: 3rem 0 6rem;
+  }
+}
+
+.synhack-page .sh-archive-hero {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+  margin-bottom: 4rem;
+}
+
+@media (min-width: 768px) {
+  .synhack-page .sh-archive-hero {
+    padding: 2.5rem;
+  }
+}
+
+.synhack-page .sh-archive-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.synhack-page .sh-archive-title {
+  font-family: var(--sh-font-display);
+  font-size: 1.875rem;
+  line-height: 2.375rem;
+  letter-spacing: -0.25px;
+  font-weight: 700;
+  color: var(--sh-ink);
+  margin: 0;
+}
+
+@media (min-width: 768px) {
+  .synhack-page .sh-archive-title {
+    font-size: 3rem;
+    line-height: 3.625rem;
+    letter-spacing: -0.5px;
+  }
+}
+
+.synhack-page .sh-archive-quote {
+  font-size: 1.0625rem;
+  line-height: 1.625rem;
+  font-style: italic;
+  color: var(--sh-secondary-accent);
+  margin: 0;
+}
+
+.synhack-page .sh-archive-overview {
+  font-size: 0.9375rem;
+  line-height: 1.55rem;
+  color: var(--sh-ink-muted);
+  max-width: 48rem;
+  margin: 0;
+}
+
+.synhack-page .sh-archive-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  padding-top: 0.5rem;
+}
+
+@media (min-width: 1024px) {
+  .synhack-page .sh-archive-stats {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.synhack-page .sh-archive-stat-tile {
+  border-radius: var(--sh-radius-sm);
+  background-color: var(--sh-glass-inset);
+  border: 1px solid var(--sh-outline-variant);
+  padding: 1rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.synhack-page .sh-archive-stat-tile--prize {
+  border-color: rgba(244, 63, 142, 0.5);
+}
+
+.synhack-page .sh-archive-stat-label {
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  color: var(--sh-ink-muted);
+}
+
+.synhack-page .sh-archive-stat-value {
+  font-family: var(--sh-font-display);
+  font-size: 1.125rem;
+  line-height: 1.55rem;
+  font-weight: 600;
+  color: var(--sh-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.synhack-page .sh-archive-stat-value--sm {
+  font-size: 0.9375rem;
+  line-height: 1.4rem;
+}
+
+.synhack-page .sh-archive-stat-value--accent {
+  color: var(--sh-accent);
+}
+
+.synhack-page .sh-archive-block {
+  margin-bottom: 4rem;
+}
+
+.synhack-page .sh-gallery-viewport {
+  position: relative;
+  overflow: hidden;
+  padding: 0.5rem 0 1rem;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 5%, #000 95%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 5%, #000 95%, transparent 100%);
+}
+
+.synhack-page .sh-gallery-track {
+  display: flex;
+  width: max-content;
+  animation: shGalleryScroll 65s linear infinite;
+  will-change: transform;
+}
+
+.synhack-page .sh-gallery-viewport:hover .sh-gallery-track {
+  animation-play-state: paused;
+}
+
+.synhack-page .sh-gallery-group {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 1.25rem;
+  padding-right: 1.25rem;
+}
+
+.synhack-page .sh-gallery-card {
+  position: relative;
+  flex: 0 0 auto;
+  width: clamp(250px, 31vw, 390px);
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border: 1px solid rgba(244, 63, 142, 0.45);
+  border-radius: var(--sh-radius-md);
+  background: var(--sh-surface-low);
+  box-shadow: var(--sh-glow-card);
+  margin: 0;
+}
+
+.synhack-page .sh-gallery-card img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 500ms ease;
+}
+
+.synhack-page .sh-gallery-card:hover img {
+  transform: scale(1.06);
+}
+
+.synhack-page .sh-gallery-caption {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.5rem 1rem 0.8rem;
+  color: var(--sh-ink);
+  background: linear-gradient(transparent, rgba(4, 2, 8, 0.88));
+  font-family: var(--sh-font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+.synhack-page .sh-gallery-note {
+  margin: 0.5rem 0 0;
+  text-align: right;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  color: var(--sh-ink-muted);
+}
+
+@media (max-width: 640px) {
+  .synhack-page .sh-gallery-group {
+    gap: 0.85rem;
+    padding-right: 0.85rem;
+  }
+  .synhack-page .sh-gallery-card {
+    width: min(78vw, 310px);
+  }
+  .synhack-page .sh-gallery-track {
+    animation-duration: 52s;
+  }
+}
+
+.synhack-page .sh-winner-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+}
+
+.synhack-page .sh-winner-group-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.synhack-page .sh-winner-group-title {
+  font-family: var(--sh-font-display);
+  font-size: 1.125rem;
+  line-height: 1.625rem;
+  font-weight: 600;
+  color: var(--sh-ink);
+  margin: 0;
+}
+
+.synhack-page .sh-winner-group-count {
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--sh-accent);
+}
+
+.synhack-page .sh-winner-group-note {
+  font-size: 0.8125rem;
+  line-height: 1.35rem;
+  color: var(--sh-ink-muted);
+  margin: 0 0 1.25rem;
+}
+
+.synhack-page .sh-winners-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .synhack-page .sh-winners-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.synhack-page .sh-winner-card {
+  height: 100%;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.synhack-page .sh-winner-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.synhack-page .sh-winner-edition {
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--sh-ink-muted);
+}
+
+.synhack-page .sh-winner-team {
+  font-family: var(--sh-font-display);
+  font-size: 1.125rem;
+  line-height: 1.625rem;
+  font-weight: 600;
+  color: var(--sh-ink);
+  margin: 0.5rem 0 0;
+}
+
+.synhack-page .sh-winner-leader {
+  margin-top: 0.35rem;
+  font-size: 0.8125rem;
+  color: var(--sh-ink-muted);
+}
+
+.synhack-page .sh-winner-leader strong {
+  color: var(--sh-ink);
+  font-weight: 600;
+}
+
+.synhack-page .sh-winner-problem {
+  padding-top: 1rem;
+  border-top: 1px solid rgba(61, 29, 59, 0.65);
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.synhack-page .sh-winner-problem-title {
+  font-family: var(--sh-font-display);
+  font-size: 1rem;
+  line-height: 1.45rem;
+  font-weight: 600;
+  color: var(--sh-ink);
+  margin: 0;
+}
+
+.synhack-page .sh-winner-problem-desc {
+  font-size: 0.8125rem;
+  line-height: 1.3rem;
+  color: var(--sh-ink-muted);
+  margin: 0;
+}
+
+.synhack-page .sh-legacy-winners {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.synhack-page .sh-legacy-winner-card {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.synhack-page .sh-legacy-engineers {
+  padding-top: 0.75rem;
+  border-top: 1px solid rgba(61, 29, 59, 0.65);
+  font-size: 0.8125rem;
+  color: var(--sh-ink-muted);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.synhack-page .sh-legacy-engineers strong {
+  color: var(--sh-ink);
+}
+
+.synhack-page .sh-back-row {
+  margin-top: 3rem;
+  display: flex;
+  justify-content: center;
+}
+
+/* --------------------------------------------------------------------------
+   /synhack/problems Page
+   -------------------------------------------------------------------------- */
+.synhack-page .sh-problems-section {
+  position: relative;
+  padding: 2.5rem 0 5rem;
+}
+
+@media (min-width: 768px) {
+  .synhack-page .sh-problems-section {
+    padding: 3rem 0 6rem;
+  }
+}
+
+.synhack-page .sh-problems-header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.85rem;
+  max-width: 48rem;
+  margin-bottom: 3rem;
+}
+
+.synhack-page .sh-problems-title {
+  font-family: var(--sh-font-display);
+  font-size: 1.875rem;
+  line-height: 2.375rem;
+  letter-spacing: -0.25px;
+  font-weight: 700;
+  color: var(--sh-ink);
+  margin: 0;
+}
+
+@media (min-width: 768px) {
+  .synhack-page .sh-problems-title {
+    font-size: 3rem;
+    line-height: 3.625rem;
+    letter-spacing: -0.5px;
+  }
+}
+
+.synhack-page .sh-problems-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+  margin-bottom: 3rem;
+}
+
+@media (min-width: 768px) {
+  .synhack-page .sh-problems-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.synhack-page .sh-problem-card {
+  height: 100%;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.synhack-page .sh-problem-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.synhack-page .sh-problem-card:hover .sh-track-title {
+  color: var(--sh-accent);
+}
+
+.synhack-page .sh-problem-footer {
+  padding-top: 0.75rem;
+  border-top: 1px solid rgba(61, 29, 59, 0.65);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.8125rem;
+  color: var(--sh-ink-muted);
+}
+
+@keyframes shGalleryScroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .synhack-page .sh-gallery-track {
+    animation: none !important;
+  }
+  .synhack-page .sh-gallery-card img,
+  .synhack-page .sh-input,
+  .synhack-page .sh-select,
+  .synhack-page .sh-prefix-group,
+  .synhack-page .sh-upload-zone,
+  .synhack-page .sh-remove-btn {
+    transition-duration: 0.01ms !important;
+  }
+}
