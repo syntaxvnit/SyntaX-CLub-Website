@@ -160,18 +160,6 @@ export const people: Person[] = [
         title: "Campus Ambassador Website (AXIS VNIT Collaboration)",
         description: " ",
       },
-      {
-        title: "Campus Ambassador Website (AXIS VNIT Collaboration)",
-        description: " ",
-      },
-      {
-        title: "Gemini AI Frontend Clone",
-        description: " ",
-      },
-      {
-        title: "Developer Portfolio",
-        description: " ",
-      },
     ],
     achievements: [
     ],
@@ -500,6 +488,89 @@ export const people: Person[] = [
     skills: ["C++", "C", "Python", "JavaScript", "TypeScript", "Dart", "MATLAB", "Flutter", "React.js", "Next.js", "Node.js", "Express.js"],
     achievements: [
       
+    ],
+  },
+  {
+    slug: "Dinkar-kumar",
+    name: "Dinkar Kumar",
+    department: "Electronics and Communication Engineering",
+    batch: "2027",
+    roleCurrent: "Mentor (2025-2026)",
+    bio: "Interested in software development, AI/ML, embedded systems, and intelligent hardware. Passionate about building impactful intelligent systems to solve real-world problems.",
+    socials: {
+      github: "https://github.com/dinkar018",
+      linkedin: "/https://www.linkedin.com/in/dinkar-kumar-16425b280",
+    },
+    skills: ["React.js", "Node.js", "Python", "PyTorch", "Lang chain", "MongoDB", "Git/GitHub"],
+    projects: [
+      {
+        title: "MIMO Radar Imaging System for Hidden Object Volume Estimation",
+        description: "Developed a 3D imaging pipeline using FMCW MIMO radar, Range Migration Algorithm (RMA), and compressed sensing for hidden-object reconstruction and volume estimation.",
+      },
+      {
+        title: "Two-Way Indian Sign Language Communication System",
+        description: "Built an integrated ISL-to-Text and Text-to-ISL platform using MediaPipe, BiGRU, and NLP for real-time sign language communication.",
+      },
+      {
+        title: "Career Assessment Platform",
+        description: "Developed an AI-powered platform integrating backend services and LLM-based capabilities to provide personalized career assessment and recommendations.",
+      },
+    ],
+    achievements: [
+      
+    ],
+  },
+  {
+    slug: "Akash-Chincholkar",
+    name: "Akash Chincholkar",
+    department: "Electronics and Communication Engineering",
+    batch: "2027",
+    roleCurrent: "Treasurer (2025-2026)",
+    bio: "Spearheaded transparent financial operations as Treasurer, end-to-end managing budgets for a flagship 200+ participant VNIT hackathon with complete financial accountability.",
+    socials: {
+      github: "https://github.com/Akash-chincholkar",
+      linkedin: "https://www.linkedin.com/in/akash-chincholkar-275a04209",
+    },
+    skills: ["Python", "JavaScript", "Next.js", "Node.js", "Express.js", "FastAPI", "REST APIs", "WebSockets", "Data Structures and algorithms"],
+    achievements: [
+      
+    ],
+  },
+  {
+    slug: "Luv-Neekhra",
+    name: "Luv Neekhra",
+    department: "Civil Engineering",
+    batch: "2027",
+    roleCurrent: "Vice President (2025-2026)",
+    bio: "As Vice President of SyntaX, I focused on building a stronger developer culture at VNIT, particularly encouraging students from core branches to explore technology. I spearheaded technical initiatives, organized hands-on workshops across App Development, Web Development and Machine Learning, and helped deliver VNIT’s first 30-hour hackathon with 250+ participants. From building projects like CRC Manager to mentoring juniors and driving peer-to-peer learning, my goal was to create an ecosystem where students could learn, build, collaborate and innovate beyond their academic domains.",
+    socials: {
+      github: "https://github.com/luv-neekhra",
+      linkedin: "https://www.linkedin.com/in/luv-neekhra/ ",
+    },
+    skills: ["Python", "C++", "Dart", "Flutter", "Firebase", "HTML", "CSS", "JavaScript", "Machine Learning", "Git & GitHub", "SQL"],
+    projects: [
+      {
+        title: "CRC Manager",
+        description: "Developed a classroom booking and resource management application using Flutter, enabling streamlined scheduling and classroom allocation for 50+ users. ",
+      },
+      {
+        title: "VirtualBeats",
+        description: "Developed a wearable-integrated health monitoring application using Flutter and Firebase, enabling health-data synchronization and monitoring.",
+      },
+      {
+        title: "MarketMind AI",
+        description: "Built an AI-powered market research platform using Python, Streamlit and Gemini API, generating SWOT analysis, competitor insights and strategic recommendations.",
+      },
+      {
+        title: "Portfolio Risk Profiler ",
+        description: "Developed a Python-based financial analytics tool to assess portfolio risk, asset allocation, returns and diversification using quantitative metrics and visualizations.",
+      },
+    ],
+    achievements: [
+      "Led technical initiatives and helped organize VNIT's first 30-hour hackathon with 250+ participants.",
+      "Recognized for contributing to technology-driven initiatives and strengthening the coding culture at VNIT.",
+      "Participated in several national-level hackathons and innovation competitions.",
+      "Contributed to software solutions adopted by many users at VNIT."
     ],
   },
 ];
