@@ -1,0 +1,109 @@
+---
+/**
+ * Decorative hero portrait and floating glass UI widgets for the /synhack overview page.
+ * Use `part="portrait"` for the full-bleed right-side hero backdrop and `part="widgets"` for
+ * the foreground floating chips and event dashboard card.
+ * All widget labels are purely thematic/decorative and make no factual metric claims.
+ */
+interface Props {
+  part: 'portrait' | 'widgets';
+}
+
+const { part } = Astro.props;
+---
+
+{part === 'portrait' ? (
+  <div class="sh-hero-portrait">
+    <img
+      src="/synhack/hero.webp"
+      alt="Cyberpunk engineer portrait with neon magenta glow"
+      width="512"
+      height="512"
+      loading="eager"
+      fetchpriority="high"
+      decoding="async"
+      class="sh-portrait-img"
+    />
+  </div>
+) : (
+  <div class="sh-hero-visual">
+    <!-- Top Decorative Theme Chip -->
+    <div class="sh-chip" aria-hidden="true">
+      <svg class="sh-accent" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 4.5a2.5 2.5 0 0 0-4.96-.46 2.5 2.5 0 0 0-1.98 3 2.5 2.5 0 0 0-1.32 4.24 3 3 0 0 0 .34 5.58 2.5 2.5 0 0 0 2.96 3.08 2.5 2.5 0 0 0 4.91.05L12 20V4.5Z" />
+        <path d="M16 8V5c0-1.1.9-2 2-2" />
+        <path d="M12 13h4" />
+        <path d="M12 18h6a2 2 0 0 1 2 2v1" />
+        <path d="M12 8h8" />
+        <path d="M20.5 8a.5.5 0 1 1-1 0 .5.5 0 0 1 1 0Z" />
+        <path d="M16.5 13a.5.5 0 1 1-1 0 .5.5 0 0 1 1 0Z" />
+        <path d="M20.5 21a.5.5 0 1 1-1 0 .5.5 0 0 1 1 0Z" />
+        <path d="M18.5 3a.5.5 0 1 1-1 0 .5.5 0 0 1 1 0Z" />
+      </svg>
+      <span>AUTONOMOUS AGENTS</span>
+    </div>
+
+    <!-- Decorative Event Dashboard Glass Card -->
+    <div class="sh-dashboard-card" aria-hidden="true">
+      <div class="sh-dash-header">
+        <div class="sh-dash-dots">
+          <span class="sh-dash-dot sh-dash-dot--pink"></span>
+          <span class="sh-dash-dot sh-dash-dot--violet"></span>
+          <span class="sh-dash-dot sh-dash-dot--teal"></span>
+        </div>
+        <span class="sh-dash-title">EVENT DASHBOARD</span>
+      </div>
+
+      <div class="sh-dash-body">
+        <!-- Mini Agent Pipeline -->
+        <div class="sh-dash-pipeline">
+          <span class="sh-pipe-node">User Input</span>
+          <span class="sh-accent">↓</span>
+          <span class="sh-pipe-node sh-pipe-node--active">Agent Pipeline</span>
+          <div class="sh-pipe-subnodes">
+            <span class="sh-pipe-subnode">Analyze</span>
+            <span class="sh-pipe-subnode">Plan</span>
+          </div>
+        </div>
+
+        <!-- Decorative Track Progress Bars (no factual numbers) -->
+        <div class="sh-dash-bars">
+          <div>
+            <div class="sh-bar-meta">
+              <span>Perception</span>
+            </div>
+            <div class="sh-bar-track">
+              <div class="sh-bar-fill sh-bar-fill--teal"></div>
+            </div>
+          </div>
+          <div>
+            <div class="sh-bar-meta">
+              <span>Reasoning</span>
+            </div>
+            <div class="sh-bar-track">
+              <div class="sh-bar-fill sh-bar-fill--pink"></div>
+            </div>
+          </div>
+          <div>
+            <div class="sh-bar-meta">
+              <span>Execution</span>
+            </div>
+            <div class="sh-bar-track">
+              <div class="sh-bar-fill sh-bar-fill--violet"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Decorative Theme Chip -->
+    <div class="sh-chip" aria-hidden="true">
+      <svg class="sh-accent" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="12 2 2 7 12 12 22 7 12 2" />
+        <polyline points="2 17 12 22 22 17" />
+        <polyline points="2 12 12 17 22 12" />
+      </svg>
+      <span>OPEN WEB · AGENTS · INFRA</span>
+    </div>
+  </div>
+)}
