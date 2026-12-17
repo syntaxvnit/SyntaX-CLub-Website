@@ -1,0 +1,36 @@
+---
+import { journal } from '../data/blogs';
+import { pages } from '../data/issue';
+import '../styles/print.css';
+import PrintBrand from '../components/PrintBrand.astro';
+export function getStaticPaths(){
+ return [...Object.keys(pages),'/comming_soon'].map(path=>({params:{path:path.slice(1)||undefined}}));
+}
+const current=pages['/'+(Astro.params.path||'')]||pages['/alumni'];
+---
+<!doctype html>
+<html lang="en">
+<head>
+ <meta charset="utf-8"/>
+ <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+ <title>{current.title} | SyntaX VNIT</title>
+ <meta name="description" content={current.intro||'The student coding club at VNIT Nagpur. Explore projects, workshops, programming contests and the club journal.'}/>
+ <link rel="icon" href="/mark.png"/>
+ <link rel="preload" href="/print/news.woff2" as="font" type="font/woff2" crossorigin/>
+ <link rel="preload" href={'/print/'+current.art+'.webp'} as="image"/>
+</head>
+<body>
+ <script is:inline id="journal" type="application/json" set:html={JSON.stringify(journal).replaceAll("<", "\\u003c")} />
+ <div class="publication">
+ <template id="marks"><PrintBrand /></template>
+ <main id="book" aria-label="Magazine"><noscript>Enable JavaScript to turn the magazine pages.</noscript></main>
+ <footer>
+  <button id="prev" aria-label="Previous page"><svg viewBox="0 0 24 24"><path d="M15 5 8 12 15 19"/></svg><span></span></button>
+  <nav id="chapters" aria-label="Magazine chapters"></nav>
+  <button id="next" aria-label="Next page"><span></span><svg viewBox="0 0 24 24"><path d="M9 5 16 12 9 19"/></svg></button>
+ </footer>
+ <dialog id="notes"><form method="dialog"><button aria-label="Close reading panel">×</button></form><article></article></dialog>
+ </div>
+ <script>import '../scripts/print';</script>
+</body>
+</html>

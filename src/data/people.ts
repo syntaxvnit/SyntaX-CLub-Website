@@ -49,8 +49,10 @@ export const people: Person[] = [
       },
     ],
     achievements: [
-      "3-Star rating of 1600 on CodeChef; 1900+ Knight on LeetCode; 950+ questions solved on Codolio.",
-      "Flipkart GRID 7.0 semifinalist across India.",
+      "1600 CodeChef rating · 3 stars",
+      "1900+ LeetCode · Knight",
+      "950+ Questions solved on Codolio",
+      "Flipkart GRID 7.0 national semifinalist",
     ],
   },
   {
@@ -145,7 +147,7 @@ export const people: Person[] = [
     department: "Computer Science & Engineering",
     batch: "2028",
     roleCurrent: "AI/ML Head",
-    bio: "I am a third-year Computer Science and Engineering undergraduate at VNIT Nagpur and currently serve as the AI/ML Head at Syntax Club. My primary areas of interest include Machine Learning, Deep Learning, Computer Vision, and Generative AI, with a keen interest in exploring Large Language Models (LLMs) and Agentic AI. I enjoy understanding the underlying concepts of AI/ML and applying them to build practical, real-world solutions. My project experience includes developing hybrid recommendation systems, AI-powered applications, and computer vision-based solutions. I am also interested in backend engineering and scalable software systems, with experience in Python, Go, FastAPI, React, and SQL. I strongly believe in collaboration, knowledge sharing, and growing together through hands-on experiences. I see communities like Syntax as platforms where individuals can learn from one another, work on meaningful projects, and collectively develop their skills. I actively encourage collaborations and real-world project opportunities, including our collaboration through AXIS VNIT, where we worked on designing and developing a Campus Ambassador website. As AI/ML Head, I aim to foster an environment of collective learning, experimentation, and innovation.",
+    bio: "I am a third-year Computer Science and Engineering undergraduate at VNIT Nagpur and currently serve as the AI/ML Head at Syntax Club. My primary areas of interest include Machine Learning, Deep Learning, Computer Vision, and Generative AI, with a keen interest in exploring Large Language Models (LLMs) and Agentic AI. I enjoy understanding the underlying concepts of AI/ML and applying them to build practical, real-world solutions. I am also interested in backend engineering and scalable software systems, with experience in Python, Go, FastAPI, React, and SQL. I strongly believe in collaboration, knowledge sharing, and growing together through hands-on experiences. I see communities like Syntax as platforms where individuals can learn from one another and develop their skills together. As AI/ML Head, I aim to foster an environment of collective learning, experimentation, and innovation.",
     socials: {
       github: "https://github.com/adityasahu1109",
       linkedin: "https://www.linkedin.com/in/sahuaditya11",
@@ -499,7 +501,7 @@ export const people: Person[] = [
     bio: "Interested in software development, AI/ML, embedded systems, and intelligent hardware. Passionate about building impactful intelligent systems to solve real-world problems.",
     socials: {
       github: "https://github.com/dinkar018",
-      linkedin: "/https://www.linkedin.com/in/dinkar-kumar-16425b280",
+      linkedin: "https://www.linkedin.com/in/dinkar-kumar-16425b280",
     },
     skills: ["React.js", "Node.js", "Python", "PyTorch", "Lang chain", "MongoDB", "Git/GitHub"],
     projects: [
@@ -542,7 +544,7 @@ export const people: Person[] = [
     department: "Civil Engineering",
     batch: "2027",
     roleCurrent: "Vice President (2025-2026)",
-    bio: "As Vice President of SyntaX, I focused on building a stronger developer culture at VNIT, particularly encouraging students from core branches to explore technology. I spearheaded technical initiatives, organized hands-on workshops across App Development, Web Development and Machine Learning, and helped deliver VNIT’s first 30-hour hackathon with 250+ participants. From building projects like CRC Manager to mentoring juniors and driving peer-to-peer learning, my goal was to create an ecosystem where students could learn, build, collaborate and innovate beyond their academic domains.",
+    bio: "As Vice President of SyntaX, I focused on building a stronger developer culture at VNIT, particularly encouraging students from core branches to explore technology. I spearheaded technical initiatives, organized hands-on workshops across App Development, Web Development and Machine Learning, and helped deliver VNIT’s first 30-hour hackathon with 250+ participants. Through mentoring juniors and encouraging peer-to-peer learning, my goal was to create an ecosystem where students could learn, build, collaborate and innovate beyond their academic domains.",
     socials: {
       github: "https://github.com/luv-neekhra",
       linkedin: "https://www.linkedin.com/in/luv-neekhra/ ",

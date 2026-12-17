@@ -260,7 +260,7 @@ export function getCouncilByYear(year: string): CouncilYear | undefined {
 
 export interface EnrichedCouncilMember {
   role: string;
-  category: string;
+  category: CouncilRoleAssignment["category"];
   order: number;
   person: Person;
 }

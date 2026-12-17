@@ -15,11 +15,14 @@ export interface ClubEvent {
   summary: string;
   description: string;
   date: string;
+  startsAt?: string; // ISO date and time with timezone for the countdown and calendar.
+  endsAt?: string;
   year: number;
   venue: string;
   status: EventStatus;
   instagramUrl?: string;
   registrationUrl?: string;
+  featured?: boolean;
   speaker?: {
     name: string;
     role: string;
@@ -32,6 +35,20 @@ export interface ClubEvent {
 }
 
 export const events: ClubEvent[] = [
+  {
+    slug: 'synhack-2027',
+    title: 'SynHack 2027',
+    category: 'Hackathon',
+    summary: 'Build with autonomous agents, resilient infrastructure and the open web at SyntaX’s flagship hackathon.',
+    description: 'Join SyntaX at VNIT Nagpur for an in-person hackathon focused on autonomous agents, resilient infrastructure and the open web.',
+    date: 'January 2027 · Exact dates to be announced',
+    year: 2027,
+    venue: 'Department of Computer Science & Engineering, VNIT Nagpur',
+    status: 'open',
+    featured: true,
+    registrationUrl: '/register',
+    doodleType: 'hackathon',
+  },
   // ==================== 2026 ====================
 
 {
@@ -73,6 +90,7 @@ export const events: ClubEvent[] = [
     description:
       'SyntaX announced an AI-focused session in collaboration with the Google Gemini Campus Ambassador. The session was designed for first-year VNIT students and included interactive AI-based games and challenges.',
     date: '27 September 2026 · 10:00 AM',
+    startsAt: '2026-09-27T10:00:00+05:30',
     year: 2026,
     venue: 'CRC 3–4, VNIT Nagpur',
     status: 'completed',
@@ -93,6 +111,7 @@ export const events: ClubEvent[] = [
     description:
       'SyntaX conducted a beginner-friendly web development workshop for first-year students. Participants started with the fundamentals and built a Snake Game, with an introduction to the Smart Quiz App as the recruitment project.',
     date: '14 February 2026 · 9:30 AM',
+    startsAt: '2026-02-14T09:30:00+05:30',
     year: 2026,
     venue: 'CRC, VNIT Nagpur',
     status: 'completed',
@@ -115,6 +134,8 @@ export const events: ClubEvent[] = [
     description:
       'SynHack 2025 was a hackathon organized by SyntaX VNIT. Participants worked on real-world problem statements with opportunities for mentorship, collaboration and rewards.',
     date: '8–9 November 2025',
+    startsAt: '2025-11-08',
+    endsAt: '2025-11-10', // Exclusive end of the two-day event.
     year: 2025,
     venue: 'VNIT Nagpur',
     status: 'completed',
@@ -151,7 +172,7 @@ export const events: ClubEvent[] = [
 
 // Add verified 2024 events here when their details are available.
 
-export const eventYears = [2026, 2025, 2024] as const;
+export const eventYears = [2027, 2026, 2025, 2024] as const;
 
 export function getEventsByYear(year: number): ClubEvent[] {
   return events.filter((event) => event.year === year);

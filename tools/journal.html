@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SyntaX · Journal desk</title>
+  <style>
+    @font-face {
+      font-family: Pirata;
+      src: url(../public/print/PirataOne.ttf);
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      background: #f6f4ec;
+      color: #181712;
+      font: 16px system-ui;
+      margin: 4vw auto;
+      width: min(92%, 1080px);
+    }
+    header,
+    footer {
+      display: flex;
+      gap: 1em;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+    h1 {
+      font:
+        normal clamp(3em, 7vw, 6em)/1 Pirata,
+        serif;
+      margin: 0;
+      color: #286ad8;
+    }
+    h1 span {
+      color: #8432dd;
+    }
+    small,
+    output {
+      font: bold 0.8em system-ui;
+      letter-spacing: 0.05em;
+      color: #ae2c1b;
+    }
+    main {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 3vw;
+      border-block: 2px solid;
+      margin: 1.5em 0;
+      padding: 1.5em 0;
+    }
+    aside,
+    section {
+      display: flex;
+      flex-direction: column;
+      gap: 1em;
+      min-width: 0;
+    }
+    label {
+      font-weight: 650;
+      font-size: 0.9em;
+    }
+    input:not([type="checkbox"]),
+    textarea {
+      display: block;
+      font: normal 16px system-ui;
+      width: 100%;
+      border: 1px solid #918e83;
+      background: #fff9;
+      padding: 0.55em;
+      margin-top: 4px;
+      color: inherit;
+    }
+    textarea {
+      resize: vertical;
+    }
+    section label:last-child {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    #bodyText {
+      font: 16px/1.5 monospace;
+      min-height: 18em;
+      flex: 1;
+    }
+    button {
+      background: #181712;
+      color: white;
+      padding: 0.8em 1.5em;
+      border: 0;
+      border-radius: 2em;
+      font: bold 15px system-ui;
+      cursor: pointer;
+    }
+    p {
+      max-width: 70ch;
+      line-height: 1.5;
+    }
+    button:hover {
+      background: #286ad8;
+    }
+    @media (max-width: 680px) {
+      main {
+        grid-template-columns: 1fr;
+        gap: 1em;
+      }
+    }
+  </style>
+  <header>
+    <h1>Synta<span>X</span> Journal desk</h1>
+    <small>LOCAL DRAFT</small>
+  </header>
+  <form>
+    <main>
+      <aside>
+        <label>Author<input name="author" required /></label>
+        <label
+          >Role<input name="role" placeholder="SyntaX contributor"
+        /></label>
+        <label
+          >Publish date<input name="published" type="date" required
+        /></label>
+        <label>Topic<input name="category" placeholder="Algorithms" /></label>
+        <label
+          >Tags, separated by commas<input
+            name="tags"
+            placeholder="Trees, C++, Graphs"
+        /></label>
+        <label
+          >Cover filename in public/print<input
+            name="cover"
+            placeholder="ink4.webp"
+            pattern="[a-zA-Z0-9_\-]+\.webp"
+        /></label>
+        <label><input name="featured" type="checkbox" /> Editor’s pick</label>
+      </aside>
+      <section>
+        <label>Headline<input name="title" required maxlength="160" /></label>
+        <label
+          >URL slug<input
+            name="slug"
+            required
+            pattern="[a-z0-9]+(\-[a-z0-9]+)*"
+            placeholder="my-first-story"
+        /></label>
+        <label
+          >Short summary<textarea
+            name="summary"
+            rows="2"
+            maxlength="260"
+          ></textarea>
+        </label>
+        <label
+          >Article in Markdown<textarea
+            name="body"
+            id="bodyText"
+            placeholder="### Start with a question…"
+            required
+          ></textarea>
+        </label>
+      </section>
+    </main>
+    <footer><output></output><button>Export Markdown ↓</button></footer>
+  </form>
+  <p>
+    Save the exported file in <code>src/journal</code> using a unique slug. The
+    next site build includes the story. The date is a publication label and does
+    not schedule a release.
+  </p>
+  <script>
+    const form = document.querySelector("form");
+    const output = document.querySelector("output");
+    const fields = form.elements;
+    const key = "syntax:journal-draft";
+    fields.published.valueAsDate = new Date();
+    try {
+      const draft = JSON.parse(localStorage.getItem(key) || "{}");
+      for (const [name, value] of Object.entries(draft)) {
+        if (name === "featured") fields.featured.checked = true;
+        else if (fields.namedItem(name)) fields.namedItem(name).value = value;
+      }
+    } catch {}
+    function update() {
+      const words = fields.body.value.trim().match(/\S+/g)?.length || 0;
+      output.textContent =
+        words + " words · " + Math.ceil(words / 220) + " min read";
+      try {
+        localStorage.setItem(
+          key,
+          JSON.stringify(Object.fromEntries(new FormData(form))),
+        );
+        output.textContent += " · Draft saved locally";
+      } catch {
+        output.textContent += " · Export to save";
+      }
+    }
+    form.oninput = (e) => {
+      if (e.target === fields.title && !fields.slug.dataset.manual)
+        fields.slug.value = e.target.value
+          .toLowerCase()
+          .replace(/[^a-z0-9]+/g, "-")
+          .replace(/^-|-$/g, "");
+      if (e.target === fields.slug) fields.slug.dataset.manual = "true";
+      update();
+    };
+    update();
+    form.onsubmit = (e) => {
+      e.preventDefault();
+      const { body, slug, tags, featured, ...data } = Object.fromEntries(
+        new FormData(form),
+      );
+      if (!body.trim() || !data.title.trim() || !data.author.trim()) {
+        output.textContent =
+          "Add an author, headline and article before exporting.";
+        return;
+      }
+      const meta = Object.entries(data)
+        .filter(([, v]) => v.trim())
+        .map(([k, v]) => k + ": " + JSON.stringify(v.trim()));
+      meta.push(
+        "tags: " +
+          JSON.stringify(
+            tags
+              .split(",")
+              .map((t) => t.trim())
+              .filter(Boolean),
+          ),
+        "featured: " + Boolean(featured),
+      );
+      const link = document.createElement("a");
+      link.download = slug + ".md";
+      link.href = URL.createObjectURL(
+        new Blob(
+          ["---\n" + meta.join("\n") + "\n---\n\n" + body.trim() + "\n"],
+          { type: "text/markdown" },
+        ),
+      );
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+    };
+  </script>
+</html>

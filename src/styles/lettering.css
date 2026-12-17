@@ -1,0 +1,38 @@
+@font-face {
+  font-family: Pirata;
+  src: url(/print/PirataOne.ttf) format("truetype");
+  font-display: swap;
+}
+
+.publication :is(h1, h2, h3):not(.hackType *),
+.synhack-page .sh-reg-hero .sh-reg-h1 {
+  font-family: Pirata, News, Georgia, serif;
+  font-weight: 400;
+  letter-spacing: 0.005em;
+  text-transform: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :not(.turning *)[data-ink] {
+    position: relative;
+    -webkit-text-fill-color: transparent;
+  }
+  :not(.turning *)[data-ink]::before {
+    content: attr(data-ink) / "";
+    position: absolute;
+    inset-inline: 0;
+    text-align: center;
+    -webkit-text-fill-color: currentColor;
+    opacity: 0.65;
+    pointer-events: none;
+  }
+}
+
+/* Keep character spacing identical while the individual glyphs resolve. */
+@media (prefers-reduced-motion: no-preference) {
+  body :is(.publication, .synhack-page, header, footer, nav),
+  body :is(.publication, .synhack-page, header, footer, nav) * {
+    font-kerning: none;
+    font-variant-ligatures: none;
+  }
+}
