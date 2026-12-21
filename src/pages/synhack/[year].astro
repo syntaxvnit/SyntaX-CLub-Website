@@ -1,8 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { synhackEditions, type SynHackEdition } from '../../data/synhack';
-import ScrollReveal from '../../components/motion/ScrollReveal.astro';
-import '../../styles/synhack-theme.css';
+import CylinderCarousel from '../../components/ui/3d-cylinder-carousel';
 
 export function getStaticPaths() {
   return synhackEditions
@@ -20,6 +19,7 @@ interface Props {
 const { edition } = Astro.props;
 const galleryImages = edition.galleryImages ?? [];
 const winnerGroups = edition.winnerGroups ?? [];
+const archiveEditions = synhackEditions.filter((item) => !item.isCurrent);
 
 const themeAccentPhrase = 'On-Campus Hackathon';
 const hasThemeSplit = edition.theme.includes(themeAccentPhrase);
@@ -32,238 +32,805 @@ const [themeBefore, themeAfter] = hasThemeSplit
   title={`${edition.edition} Archive | SyntaX VNIT`}
   description={edition.overview}
 >
-  <div class="synhack-page">
-    <article class="sh-archive-section">
-      <div class="sh-subpage-glow" aria-hidden="true"></div>
+  <div class="synhack-page sh-v2-archive">
+    <!-- Light Editorial Header -->
+    <section class="sh-archive-hero-wrap">
+      <div class="sh-container">
+        <nav class="sh-breadcrumb" aria-label="Breadcrumb">
+          <a href="/">Home</a>
+          <span aria-hidden="true">/</span>
+          <a href="/synhack">SynHack</a>
+          <span aria-hidden="true">/</span>
+          <span class="sh-breadcrumb-current">{edition.edition}</span>
+        </nav>
 
-      <div class="sh-container sh-subpage-inner">
-        <!-- Breadcrumb -->
-        <ScrollReveal animation="fade-up" delay={50}>
-          <nav class="sh-breadcrumb" aria-label="Breadcrumb">
-            <a href="/">Home</a>
-            <span aria-hidden="true">/</span>
-            <a href="/synhack">SynHack</a>
-            <span aria-hidden="true">/</span>
-            <span class="sh-breadcrumb-current">{edition.edition}</span>
-          </nav>
-        </ScrollReveal>
-
-        <!-- Edition Header Card -->
-        <ScrollReveal animation="fade-up" delay={150}>
-          <section class="sh-card sh-card--highlight sh-archive-hero">
-            <div class="sh-archive-badges">
-              <span class="sh-pill-tag">{edition.edition}</span>
-              <span class="sh-pill-tag sh-pill-tag--neutral">{edition.dates}</span>
-              <span class="sh-pill-tag sh-pill-tag--success">
-                {edition.status.toUpperCase()}
-              </span>
-            </div>
-
-            <h1 class="sh-archive-title">
-              {edition.edition}:{' '}
-              {hasThemeSplit ? (
-                <>
-                  <span>{themeBefore}</span>
-                  <span class="sh-accent">{themeAccentPhrase}</span>
-                  <span>{themeAfter}</span>
-                </>
-              ) : (
-                <span class="sh-accent">{edition.theme}</span>
-              )}
-            </h1>
-
-            <p class="sh-archive-quote">
-              "{edition.tagline}"
-            </p>
-
-            <p class="sh-archive-overview">
-              {edition.overview}
-            </p>
-
-            <div class="sh-archive-stats">
-              <div class="sh-archive-stat-tile">
-                <span class="sh-archive-stat-label">Duration</span>
-                <span class="sh-archive-stat-value">{edition.durationHours} hrs</span>
-              </div>
-              <div class="sh-archive-stat-tile">
-                <span class="sh-archive-stat-label">Participation</span>
-                <span class="sh-archive-stat-value">{edition.expectedHackerCount.toLocaleString('en-IN')}</span>
-              </div>
-              <div class="sh-archive-stat-tile sh-archive-stat-tile--prize">
-                <span class="sh-archive-stat-label">Prize Pool</span>
-                <span class="sh-archive-stat-value sh-archive-stat-value--accent">{edition.prizePool.split(' ')[0]}</span>
-              </div>
-              <div class="sh-archive-stat-tile">
-                <span class="sh-archive-stat-label">Venue</span>
-                <span class="sh-archive-stat-value sh-archive-stat-value--sm">{edition.venueShort ?? 'VNIT Nagpur'}</span>
-              </div>
-            </div>
-          </section>
-        </ScrollReveal>
-
-        <!-- Moving Photo Gallery -->
-        {galleryImages.length > 0 && (
-          <section class="sh-archive-block">
-            <ScrollReveal animation="fade-up">
-              <div class="sh-section-header">
-                <span class="sh-step-caption">MOMENTS FROM THE HACKATHON</span>
-                <h2 class="sh-section-title">SynHack '25 in Frames</h2>
-                <p class="sh-section-desc">
-                  A look back at the people, ideas, and energy from the VNIT campus.
-                </p>
-              </div>
-            </ScrollReveal>
-
-            <div class="sh-gallery-viewport" aria-label="SynHack photo gallery">
-              <div class="sh-gallery-track">
-                {[0, 1].map((copy) => (
-                  <div class="sh-gallery-group" aria-hidden={copy === 1 ? 'true' : undefined}>
-                    {galleryImages.map((image, idx) => (
-                      <figure class="sh-gallery-card">
-                        <img
-                          src={image}
-                          alt={copy === 0 ? `SynHack '25 event photo ${idx + 1}` : ''}
-                          loading="lazy"
-                          decoding="async"
-                        />
-                        <figcaption class="sh-gallery-caption">
-                          <span>SYNTAX · VNIT NAGPUR</span>
-                          <span>{String(idx + 1).padStart(2, '0')} / {String(galleryImages.length).padStart(2, '0')}</span>
-                        </figcaption>
-                      </figure>
-                    ))}
-                  </div>
-                ))}
-              </div>
-            </div>
-            <p class="sh-gallery-note">
-              SCROLLING THROUGH SYNHACK '25
-            </p>
-          </section>
+        {archiveEditions.length > 1 && (
+          <div class="sh-archive-switcher">
+            {archiveEditions.map((item) => (
+              <a
+                href={`/synhack/${item.year}`}
+                class={`sh-archive-tab ${item.year === edition.year ? 'is-active' : ''}`}
+              >
+                {item.edition}
+              </a>
+            ))}
+          </div>
         )}
 
-        <!-- Winners grouped by category -->
-        {winnerGroups.length > 0 && (
-          <section class="sh-archive-block">
-            <ScrollReveal animation="fade-up">
-              <div class="sh-section-header">
-                <span class="sh-step-caption">PODIUM FINISHERS</span>
-                <h2 class="sh-section-title">Winning Teams &amp; Problem Statements</h2>
-                <p class="sh-section-desc">
-                  Meet the teams recognised at SynHack '25 and the challenges they worked on.
-                </p>
+        <section class="sh-archive-card">
+          <div class="sh-archive-badges">
+            <span class="sh-pill-tag">{edition.edition}</span>
+            <span class="sh-pill-tag sh-pill-tag--light">{edition.dates}</span>
+            <span class="sh-pill-tag sh-pill-tag--light">{edition.status.toUpperCase()}</span>
+          </div>
+
+          <h1 class="sh-archive-title">
+            {edition.edition}:{' '}
+            {hasThemeSplit ? (
+              <>
+                <span>{themeBefore}</span>
+                <span class="sh-accent-highlight">{themeAccentPhrase}</span>
+                <span>{themeAfter}</span>
+              </>
+            ) : (
+              <span class="sh-accent-highlight">{edition.theme}</span>
+            )}
+          </h1>
+
+          <p class="sh-archive-quote">"{edition.tagline}"</p>
+          <p class="sh-archive-overview">{edition.overview}</p>
+
+          <div class="sh-archive-stats">
+            <div class="sh-archive-stat-tile">
+              <span class="sh-archive-stat-label">Duration</span>
+              <span class="sh-archive-stat-value">{edition.durationHours} hrs</span>
+            </div>
+            <div class="sh-archive-stat-tile">
+              <span class="sh-archive-stat-label">Participation</span>
+              <span class="sh-archive-stat-value">
+                {edition.expectedHackerCount.toLocaleString('en-IN')}
+              </span>
+            </div>
+            <div class="sh-archive-stat-tile sh-archive-stat-tile--prize">
+              <span class="sh-archive-stat-label">Prize Pool</span>
+              <span class="sh-archive-stat-value">{edition.prizePool.split(' ')[0]}</span>
+            </div>
+            <div class="sh-archive-stat-tile">
+              <span class="sh-archive-stat-label">Venue</span>
+              <span class="sh-archive-stat-value sh-archive-stat-value--sm">
+                {edition.venueShort ?? 'VNIT Nagpur'}
+              </span>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- Dark Obsidian Archive Content -->
+    <div class="sh-dark-shell">
+      {galleryImages.length > 0 && (
+        <section class="sh-section">
+          <div class="sh-container">
+            <div class="sh-section-header sh-reveal">
+              <span class="sh-pill-tag sh-pill-tag--dark-lime">MOMENTS FROM THE HACKATHON</span>
+              <h2 class="sh-section-title">
+                {edition.edition} <span class="sh-lime-wipe">in Frames.</span>
+              </h2>
+              <p class="sh-section-desc">
+                A look back at the people, ideas, and energy from the VNIT campus.
+              </p>
+            </div>
+          </div>
+
+          {edition.year === '2025' ? (
+            <>
+              <CylinderCarousel
+                client:load
+                items={galleryImages.map((image, idx) => ({
+                  src: image,
+                  alt: `${edition.edition} event photo ${idx + 1}`,
+                  title: edition.edition,
+                  caption: `Photo ${String(idx + 1).padStart(2, '0')}`,
+                }))}
+                aspect={1.35}
+                interval={4}
+                className="sh-archive-cylinder"
+              />
+              <p class="sh-gallery-note">DRAG OR USE THE ARROW KEYS TO EXPLORE {edition.edition.toUpperCase()}</p>
+            </>
+          ) : (
+            <>
+              <div class="sh-gallery-viewport" aria-label="SynHack photo gallery">
+                <div class="sh-gallery-track">
+                  {[0, 1].map((copy) => (
+                    <div class="sh-gallery-group" aria-hidden={copy === 1 ? 'true' : undefined}>
+                      {galleryImages.map((image, idx) => (
+                        <figure class="sh-gallery-card">
+                          <img
+                            src={image}
+                            alt={copy === 0 ? `${edition.edition} event photo ${idx + 1}` : ''}
+                            loading="lazy"
+                            decoding="async"
+                          />
+                          <figcaption class="sh-gallery-caption">
+                            <span>SYNTAX · VNIT NAGPUR</span>
+                            <span>
+                              {String(idx + 1).padStart(2, '0')} / {String(galleryImages.length).padStart(2, '0')}
+                            </span>
+                          </figcaption>
+                        </figure>
+                      ))}
+                    </div>
+                  ))}
+                </div>
               </div>
-            </ScrollReveal>
+              <p class="sh-gallery-note">SCROLLING THROUGH {edition.edition.toUpperCase()}</p>
+            </>
+          )}
+        </section>
+      )}
+
+      {winnerGroups.length > 0 && (
+        <section class="sh-section sh-section--bordered">
+          <div class="sh-container">
+            <div class="sh-section-header sh-reveal">
+              <span class="sh-pill-tag sh-pill-tag--dark-lime">PODIUM FINISHERS</span>
+              <h2 class="sh-section-title">
+                Winning Teams &amp; <span class="sh-lime-wipe">Problem Statements.</span>
+              </h2>
+              <p class="sh-section-desc">
+                Meet the teams recognised at {edition.edition} and the challenges they worked on.
+              </p>
+            </div>
 
             <div class="sh-winner-groups">
               {winnerGroups.map((group, groupIdx) => (
-                <section>
-                  <ScrollReveal animation="fade-up" delay={groupIdx * 80}>
+                <section class="sh-winner-group">
+                  <div class="sh-reveal" style={`--delay: ${groupIdx * 70}ms`}>
                     <div class="sh-winner-group-head">
                       <h3 class="sh-winner-group-title">{group.title}</h3>
-                      <span class="sh-winner-group-count">
-                        {group.winners.length} TEAMS
-                      </span>
+                      <span class="sh-winner-group-count">{group.winners.length} TEAMS</span>
                     </div>
-                    {group.note && (
-                      <p class="sh-winner-group-note">{group.note}</p>
-                    )}
-                  </ScrollReveal>
+                    {group.note && <p class="sh-winner-group-note">{group.note}</p>}
+                  </div>
 
                   <div class="sh-winners-grid">
-                    {group.winners.map((winner, idx) => {
-                      const useVioletBadge = groupIdx > 0 || idx === 3;
-                      return (
-                        <ScrollReveal animation="fade-up" delay={idx * 70} class="h-full">
-                          <article class="sh-card sh-winner-card">
-                            <div>
-                              <div class="sh-winner-top">
-                                <span class={`sh-pill-tag ${useVioletBadge ? 'sh-pill-tag--violet' : ''}`}>
-                                  {winner.rank}
-                                </span>
-                                <span class="sh-winner-edition">SYNHACK '25</span>
-                              </div>
+                    {group.winners.map((winner, idx) => (
+                      <article class="sh-dark-card sh-reveal" style={`--delay: ${idx * 70}ms`}>
+                        <div>
+                          <div class="sh-winner-top">
+                            <span class="sh-pill-tag sh-pill-tag--dark-lime">{winner.rank}</span>
+                            <span class="sh-winner-edition">{edition.edition.toUpperCase()}</span>
+                          </div>
+                          <h4 class="sh-winner-team">{winner.teamName}</h4>
+                          <div class="sh-winner-leader">
+                            <span>Team Leader </span>
+                            <strong>{winner.teamLeader}</strong>
+                          </div>
+                        </div>
 
-                              <h4 class="sh-winner-team">{winner.teamName}</h4>
-                              <div class="sh-winner-leader">
-                                <span>Team Leader </span>
-                                <strong>{winner.teamLeader}</strong>
-                              </div>
-                            </div>
-
-                            <div class="sh-winner-problem">
-                              <span class="sh-step-caption">Problem Statement</span>
-                              {winner.problemStatement ? (
-                                <>
-                                  <h5 class="sh-winner-problem-title">{winner.problemStatement}</h5>
-                                  {winner.problemDescription && (
-                                    <p class="sh-winner-problem-desc">
-                                      {winner.problemDescription}
-                                    </p>
-                                  )}
-                                </>
-                              ) : (
-                                <p class="sh-winner-problem-desc">
-                                  Problem statement details not available for this team.
-                                </p>
+                        <div class="sh-winner-problem">
+                          <span class="sh-track-kicker">PROBLEM STATEMENT</span>
+                          {winner.problemStatement ? (
+                            <>
+                              <h5 class="sh-winner-problem-title">{winner.problemStatement}</h5>
+                              {winner.problemDescription && (
+                                <p class="sh-card-desc">{winner.problemDescription}</p>
                               )}
-                            </div>
-                          </article>
-                        </ScrollReveal>
-                      );
-                    })}
+                            </>
+                          ) : (
+                            <p class="sh-card-desc sh-mt-sm">
+                              Problem statement details not available for this team.
+                            </p>
+                          )}
+                        </div>
+                      </article>
+                    ))}
                   </div>
                 </section>
               ))}
             </div>
-          </section>
-        )}
-
-        <!-- Legacy winner layout for editions that use the older data format -->
-        {winnerGroups.length === 0 && edition.winners && edition.winners.length > 0 && (
-          <section class="sh-archive-block">
-            <ScrollReveal animation="fade-up">
-              <div class="sh-section-header">
-                <span class="sh-step-caption">PODIUM FINISHERS</span>
-                <h2 class="sh-section-title">Winning Solutions &amp; Teams</h2>
-              </div>
-            </ScrollReveal>
-
-            <div class="sh-legacy-winners">
-              {edition.winners.map((win, idx) => (
-                <ScrollReveal animation="fade-up" delay={idx * 80}>
-                  <article class="sh-card sh-legacy-winner-card">
-                    <div class="sh-winner-top">
-                      <span class={`sh-pill-tag ${idx % 2 === 1 ? 'sh-pill-tag--violet' : ''}`}>{win.track}</span>
-                      <span class="sh-winner-edition">Team: {win.teamName}</span>
-                    </div>
-
-                    <h3 class="sh-winner-team">
-                      {win.projectTitle}
-                    </h3>
-
-                    <p class="sh-winner-problem-desc">{win.description}</p>
-
-                    <div class="sh-legacy-engineers">
-                      <span>Engineers:</span>
-                      <strong>{win.members.join(', ')}</strong>
-                    </div>
-                  </article>
-                </ScrollReveal>
-              ))}
-            </div>
-          </section>
-        )}
-
-        <ScrollReveal animation="fade-up" delay={200}>
-          <div class="sh-back-row">
-            <a href="/synhack" class="sh-pill-btn">
-              <span class="sh-pill-btn-icon" aria-hidden="true">←</span>
-              <span>Back to SynHack Overview</span>
-            </a>
           </div>
-        </ScrollReveal>
-      </div>
-    </article>
+        </section>
+      )}
+
+      <section class="sh-section sh-section--bordered sh-back-section">
+        <div class="sh-container sh-center-cta sh-reveal">
+          <a href="/synhack" class="sh-pill-btn sh-pill-btn--lime">
+            <span aria-hidden="true">←</span>
+            <span>Back to SynHack Overview</span>
+          </a>
+        </div>
+      </section>
+    </div>
   </div>
 </BaseLayout>
+
+<script>
+  function initArchivePage() {
+    const root = document.querySelector<HTMLElement>('.synhack-page.sh-v2-archive');
+    if (!root || root.dataset.shInit === 'true') return;
+    root.dataset.shInit = 'true';
+
+    const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
+    const wipes = Array.from(document.querySelectorAll<HTMLElement>('.sh-v2-archive .sh-lime-wipe'));
+
+    const updateWipes = () => {
+      const vh = window.innerHeight || 800;
+      wipes.forEach((el) => {
+        const rect = el.getBoundingClientRect();
+        const progress = clamp01((vh * 0.88 - rect.top) / (vh * 0.34));
+        el.style.setProperty('--wipe', progress.toFixed(3));
+        el.classList.toggle('is-wiped', progress > 0.42);
+      });
+    };
+
+    window.addEventListener('scroll', updateWipes, { passive: true });
+    window.addEventListener('resize', updateWipes, { passive: true });
+    updateWipes();
+
+    // Repeatable scroll reveal for archive boxes
+    const revealEls = document.querySelectorAll<HTMLElement>('.sh-v2-archive .sh-reveal');
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+          } else {
+            entry.target.classList.remove('is-visible');
+          }
+        });
+      },
+      { threshold: 0.08, rootMargin: '0px 0px -36px 0px' }
+    );
+    revealEls.forEach((el) => observer.observe(el));
+  }
+
+  document.addEventListener('DOMContentLoaded', initArchivePage);
+  document.addEventListener('astro:page-load', initArchivePage);
+</script>
+
+<style is:global>
+    /* Match global site Navbar CTA & site Footer ONLY (excludes card footers like .sh-past-footer) */
+  body:has(.synhack-page) header a[href*="/synhack"],
+  body:has(.synhack-page) nav a[href*="/synhack"] {
+    background: #141414 !important;
+    border-color: #d8ff3e !important;
+    box-shadow: 0 0 18px rgba(216, 255, 62, 0.28) !important;
+    color: #d8ff3e !important;
+  }
+
+  body:has(.synhack-page) header a[href*="/synhack"] svg,
+  body:has(.synhack-page) header a[href*="/synhack"] span,
+  body:has(.synhack-page) nav a[href*="/synhack"] svg,
+  body:has(.synhack-page) nav a[href*="/synhack"] span {
+    color: #d8ff3e !important;
+  }
+
+  body:has(.synhack-page) footer:not(.sh-past-footer) {
+    background: #101010 !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.09) !important;
+  }
+
+  body:has(.synhack-page) footer:not(.sh-past-footer) a,
+  body:has(.synhack-page) footer:not(.sh-past-footer) button {
+    border-color: rgba(255, 255, 255, 0.12) !important;
+  }
+
+  body:has(.synhack-page) footer:not(.sh-past-footer) a:hover,
+  body:has(.synhack-page) footer:not(.sh-past-footer) button:hover {
+    border-color: rgba(216, 255, 62, 0.45) !important;
+    color: #d8ff3e !important;
+  }
+
+  body:has(.synhack-page) footer:not(.sh-past-footer) svg,
+  body:has(.synhack-page) footer:not(.sh-past-footer) [class*="pink"],
+  body:has(.synhack-page) footer:not(.sh-past-footer) [class*="rose"],
+  body:has(.synhack-page) footer:not(.sh-past-footer) [class*="accent"],
+  body:has(.synhack-page) footer:not(.sh-past-footer) a[href*="/synhack"] {
+    color: #d8ff3e !important;
+  }
+
+
+  .synhack-page.sh-v2-archive {
+    --bg-light: #f4f4f1;
+    --bg-light-elevated: #ffffff;
+    --ink-dark: #101010;
+    --ink-muted: #52524f;
+    --bg-obsidian: #141414;
+    --bg-card: #1d1d1d;
+    --bg-card-hover: #242424;
+    --line-dark: rgba(255, 255, 255, 0.1);
+    --ink-light: #f6f6f4;
+    --ink-light-muted: #9a9a96;
+    --lime: #d8ff3e;
+    --lime-soft: rgba(216, 255, 62, 0.12);
+    --lime-border: rgba(216, 255, 62, 0.35);
+    --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+    background: var(--bg-light);
+    color: var(--ink-dark);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    overflow-x: clip;
+  }
+
+  .sh-v2-archive .sh-container {
+    width: 100%;
+    max-width: none;
+    margin: 0 auto;
+    padding: 0 clamp(24px, 4.5vw, 76px);
+  }
+
+  .sh-v2-archive .sh-reveal {
+    opacity: 0;
+    transform: translateY(34px) scale(0.985);
+    transition:
+      opacity 0.68s var(--ease-out-expo) var(--delay, 0ms),
+      transform 0.72s var(--ease-out-expo) var(--delay, 0ms);
+    will-change: opacity, transform;
+  }
+
+  .sh-v2-archive .sh-reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  .sh-v2-archive .sh-archive-hero-wrap {
+    padding: 36px 0 64px;
+    background:
+      radial-gradient(circle at 86% 24%, rgba(216, 255, 62, 0.2), transparent 44%),
+      var(--bg-light);
+  }
+
+  .sh-v2-archive .sh-breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.86rem;
+    color: var(--ink-muted);
+    margin-bottom: 20px;
+  }
+
+  .sh-v2-archive .sh-breadcrumb a {
+    color: var(--ink-dark);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .sh-v2-archive .sh-breadcrumb-current {
+    color: var(--ink-dark) !important;
+    font-weight: 700;
+  }
+
+  .sh-v2-archive .sh-archive-switcher {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+  }
+
+  .sh-v2-archive .sh-archive-tab {
+    background: rgba(16, 16, 16, 0.06);
+    color: var(--ink-dark);
+    border: 1px solid rgba(16, 16, 16, 0.12);
+    border-radius: 999px;
+    padding: 7px 14px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .sh-v2-archive .sh-archive-tab.is-active {
+    background: var(--ink-dark);
+    color: var(--lime);
+    border-color: var(--ink-dark);
+  }
+
+  .sh-v2-archive .sh-archive-card {
+    background: var(--bg-light-elevated);
+    border: 1px solid rgba(16, 16, 16, 0.1);
+    border-radius: 28px;
+    padding: clamp(24px, 3.5vw, 44px);
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.05);
+  }
+
+  .sh-v2-archive .sh-archive-badges {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+  }
+
+  .sh-v2-archive .sh-pill-tag {
+    display: inline-flex;
+    align-items: center;
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 6px 13px;
+    border-radius: 999px;
+    background: var(--ink-dark);
+    color: var(--lime);
+  }
+
+  .sh-v2-archive .sh-pill-tag--light {
+    background: rgba(16, 16, 16, 0.06);
+    color: var(--ink-dark);
+    border: 1px solid rgba(16, 16, 16, 0.1);
+  }
+
+  .sh-v2-archive .sh-pill-tag--dark-lime {
+    background: var(--lime-soft);
+    color: var(--lime);
+    border: 1px solid var(--lime-border);
+  }
+
+  .sh-v2-archive .sh-archive-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(2.1rem, 4.2vw, 3.4rem);
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 1.08;
+    margin: 0 0 14px;
+    color: var(--ink-dark);
+  }
+
+  .sh-v2-archive .sh-accent-highlight {
+    display: inline-block;
+    background: var(--lime);
+    color: var(--ink-dark);
+    padding: 0 12px 2px;
+    border-radius: 999px;
+  }
+
+  .sh-v2-archive .sh-archive-quote {
+    font-size: 1.08rem;
+    font-style: italic;
+    color: #2f2f2d;
+    margin: 0 0 14px;
+  }
+
+  .sh-v2-archive .sh-archive-overview {
+    font-size: 0.98rem;
+    line-height: 1.65;
+    color: var(--ink-muted);
+    margin: 0 0 28px;
+    max-width: 80ch;
+  }
+
+  /* High-contrast stat tiles (fixes white-on-light invisibility) */
+  .sh-v2-archive .sh-archive-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .sh-v2-archive .sh-archive-stat-tile {
+    background: #efefe9;
+    border: 1px solid rgba(16, 16, 16, 0.1);
+    border-radius: 18px;
+    padding: 18px 20px;
+    color: var(--ink-dark);
+  }
+
+  .sh-v2-archive .sh-archive-stat-label {
+    display: block;
+    font-size: 0.74rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #52524f !important;
+    margin-bottom: 6px;
+  }
+
+  .sh-v2-archive .sh-archive-stat-value {
+    display: block;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.45rem;
+    font-weight: 700;
+    color: #101010 !important;
+  }
+
+  .sh-v2-archive .sh-archive-stat-value--sm {
+    font-size: 1.06rem;
+  }
+
+  .sh-v2-archive .sh-archive-stat-tile--prize {
+    background: #101010;
+    border-color: #101010;
+  }
+
+  .sh-v2-archive .sh-archive-stat-tile--prize .sh-archive-stat-label {
+    color: rgba(246, 246, 244, 0.65) !important;
+  }
+
+  .sh-v2-archive .sh-archive-stat-tile--prize .sh-archive-stat-value {
+    color: #d8ff3e !important;
+  }
+
+  /* Dark Obsidian Body */
+  .sh-v2-archive .sh-dark-shell {
+    background: var(--bg-obsidian);
+    color: var(--ink-light);
+    border-radius: 34px 34px 0 0;
+  }
+
+  .sh-v2-archive .sh-section {
+    padding: 78px 0;
+  }
+
+  .sh-v2-archive .sh-section--bordered {
+    border-top: 1px solid var(--line-dark);
+  }
+
+  .sh-v2-archive .sh-section-header {
+    margin-bottom: 38px;
+    max-width: 740px;
+  }
+
+  .sh-v2-archive .sh-section-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(1.9rem, 3.6vw, 2.9rem);
+    font-weight: 700;
+    letter-spacing: -0.035em;
+    line-height: 1.12;
+    margin: 14px 0 12px;
+  }
+
+  .sh-v2-archive .sh-section-desc {
+    margin: 0;
+    font-size: 1rem;
+    color: var(--ink-light-muted);
+    line-height: 1.6;
+  }
+
+  .sh-v2-archive .sh-lime-wipe {
+    position: relative;
+    display: inline-block;
+    padding: 2px 14px 4px;
+    border-radius: 999px;
+    color: var(--ink-light);
+    z-index: 1;
+    transition: color 0.22s ease;
+  }
+
+  .sh-v2-archive .sh-lime-wipe::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--lime);
+    border-radius: 999px;
+    z-index: -1;
+    transform: scaleX(var(--wipe, 0));
+    transform-origin: left center;
+  }
+
+  .sh-v2-archive .sh-lime-wipe.is-wiped {
+    color: var(--ink-dark);
+  }
+
+  /* Gallery Marquee */
+  .sh-v2-archive .sh-gallery-viewport {
+    overflow: hidden;
+    width: 100%;
+    mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
+    -webkit-mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
+  }
+
+  .sh-v2-archive .sh-gallery-track {
+    display: flex;
+    gap: 18px;
+    width: max-content;
+    animation: sh-archive-marquee 36s linear infinite;
+  }
+
+  .sh-v2-archive .sh-gallery-track:hover {
+    animation-play-state: paused;
+  }
+
+  .sh-v2-archive .sh-gallery-group {
+    display: flex;
+    gap: 18px;
+  }
+
+  @keyframes sh-archive-marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  .sh-v2-archive .sh-gallery-card {
+    width: 300px;
+    background: var(--bg-card);
+    border: 1px solid var(--line-dark);
+    border-radius: 18px;
+    overflow: hidden;
+    margin: 0;
+    flex-shrink: 0;
+  }
+
+  .sh-v2-archive .sh-gallery-card img {
+    width: 100%;
+    height: 195px;
+    object-fit: cover;
+    display: block;
+  }
+
+  .sh-v2-archive .sh-gallery-caption {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 14px;
+    font-family: 'Space Grotesk', monospace;
+    font-size: 0.72rem;
+    color: var(--ink-light-muted);
+    border-top: 1px solid var(--line-dark);
+  }
+
+  .sh-v2-archive .sh-gallery-note {
+    text-align: center;
+    font-size: 0.74rem;
+    letter-spacing: 0.14em;
+    color: var(--ink-light-muted);
+    margin: 18px 0 0;
+  }
+
+  .sh-v2-archive .sh-archive-cylinder {
+    height: min(68vh, 660px);
+    min-height: 480px;
+  }
+
+  /* Winners */
+  .sh-v2-archive .sh-winner-group {
+    margin-bottom: 48px;
+  }
+
+  .sh-v2-archive .sh-winner-group-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 8px;
+  }
+
+  .sh-v2-archive .sh-winner-group-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin: 0;
+  }
+
+  .sh-v2-archive .sh-winner-group-count {
+    font-family: 'Space Grotesk', monospace;
+    font-size: 0.76rem;
+    color: var(--lime);
+    background: var(--lime-soft);
+    border: 1px solid var(--lime-border);
+    padding: 4px 12px;
+    border-radius: 999px;
+  }
+
+  .sh-v2-archive .sh-winner-group-note {
+    margin: 0 0 22px;
+    font-size: 0.9rem;
+    color: var(--ink-light-muted);
+  }
+
+  .sh-v2-archive .sh-winners-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .sh-v2-archive .sh-dark-card {
+    background: var(--bg-card);
+    border: 1px solid var(--line-dark);
+    border-radius: 24px;
+    padding: 26px 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 20px;
+    height: 100%;
+    transition: transform 0.3s ease, border-color 0.3s ease, background 0.3s ease;
+  }
+
+  .sh-v2-archive .sh-dark-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--lime-border);
+    background: var(--bg-card-hover);
+  }
+
+  .sh-v2-archive .sh-winner-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .sh-v2-archive .sh-winner-edition,
+  .sh-v2-archive .sh-track-kicker {
+    font-family: 'Space Grotesk', monospace;
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--ink-light-muted);
+  }
+
+  .sh-v2-archive .sh-winner-team {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.32rem;
+    font-weight: 700;
+    margin: 12px 0 4px;
+  }
+
+  .sh-v2-archive .sh-winner-leader {
+    font-size: 0.9rem;
+    color: var(--ink-light-muted);
+  }
+
+  .sh-v2-archive .sh-winner-leader strong {
+    color: var(--ink-light);
+  }
+
+  .sh-v2-archive .sh-winner-problem {
+    padding-top: 14px;
+    border-top: 1px solid var(--line-dark);
+  }
+
+  .sh-v2-archive .sh-winner-problem-title {
+    font-size: 0.98rem;
+    font-weight: 700;
+    margin: 6px 0 6px;
+    color: var(--lime);
+  }
+
+  .sh-v2-archive .sh-card-desc {
+    margin: 0;
+    font-size: 0.9rem;
+    line-height: 1.55;
+    color: var(--ink-light-muted);
+  }
+
+  .sh-v2-archive .sh-mt-sm {
+    margin-top: 6px;
+  }
+
+  .sh-v2-archive .sh-back-section {
+    padding: 48px 0 72px;
+  }
+
+  .sh-v2-archive .sh-center-cta {
+    display: flex;
+    justify-content: center;
+  }
+
+  .sh-v2-archive .sh-pill-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border-radius: 999px;
+    padding: 12px 24px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .sh-v2-archive .sh-pill-btn--lime {
+    background: var(--lime);
+    color: var(--ink-dark);
+  }
+
+  @media (max-width: 860px) {
+    .sh-v2-archive .sh-archive-cylinder {
+      height: 520px;
+      min-height: 440px;
+    }
+
+    .sh-v2-archive .sh-archive-stats {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .sh-v2-archive .sh-winners-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

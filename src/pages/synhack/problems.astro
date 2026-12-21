@@ -1,81 +1,239 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { synhackProblemStatements } from '../../data/synhackProblems';
-import ScrollReveal from '../../components/motion/ScrollReveal.astro';
-import '../../styles/synhack-theme.css';
+import { StaggerProblems } from '../../components/ui/stagger-problems';
 ---
 
 <BaseLayout
   title="SynHack '25 Problem Statements | SyntaX VNIT"
   description="Explore all seven SynHack problem statements, from campus-focused platforms to open innovation and profile matching."
 >
-  <div class="synhack-page">
-    <section class="sh-problems-section">
-      <div class="sh-subpage-glow" aria-hidden="true"></div>
+  <div class="synhack-page sh-v2-problems">
+    <!-- Light Editorial Header (matches SynHack v2 index & archive) -->
+    <section class="sh-problems-hero-wrap">
+      <div class="sh-container">
+        <nav class="sh-breadcrumb" aria-label="Breadcrumb">
+          <a href="/">Home</a>
+          <span aria-hidden="true">/</span>
+          <a href="/synhack">SynHack</a>
+          <span aria-hidden="true">/</span>
+          <span class="sh-breadcrumb-current">Problem Statements</span>
+        </nav>
 
-      <div class="sh-container sh-subpage-inner">
-        <ScrollReveal animation="fade-up" delay={50}>
-          <nav class="sh-breadcrumb" aria-label="Breadcrumb">
-            <a href="/">Home</a>
-            <span aria-hidden="true">/</span>
-            <a href="/synhack">SynHack</a>
-            <span aria-hidden="true">/</span>
-            <span class="sh-breadcrumb-current">Problem Statements</span>
-          </nav>
-        </ScrollReveal>
-
-        <ScrollReveal animation="fade-up" delay={120}>
-          <div class="sh-problems-header">
-            <span class="sh-pill-tag">INNOVATION DOMAINS</span>
-            <h1 class="sh-problems-title">
-              SynHack '25<br />
-              <span class="sh-accent">Problem Statements</span>
-            </h1>
-            <p class="sh-section-desc">
-              Explore all seven challenges. Each summary gives you a quick idea of the problem and the solution participants are expected to build.
-            </p>
-          </div>
-        </ScrollReveal>
-
-        <div class="sh-problems-grid">
-          {synhackProblemStatements.map((problem, idx) => {
-            const kickerColor = idx % 2 === 0 ? 'sh-accent' : 'sh-violet';
-            return (
-              <ScrollReveal animation="fade-up" delay={(idx % 2) * 100} class="h-full">
-                <article class="sh-card sh-problem-card">
-                  <div class="sh-problem-body">
-                    <span class={`sh-track-kicker ${kickerColor}`}>
-                      PROBLEM {String(problem.number).padStart(2, '0')}
-                    </span>
-                    <h2 class="sh-track-title">
-                      {problem.title}
-                    </h2>
-                    <p class="sh-track-desc">
-                      {problem.description}
-                    </p>
-                  </div>
-
-                  {problem.sponsor && (
-                    <footer class="sh-problem-footer">
-                      <span>Problem sponsored by:</span>
-                      <span class="sh-pill-tag sh-pill-tag--violet">{problem.sponsor}</span>
-                    </footer>
-                  )}
-                </article>
-              </ScrollReveal>
-            );
-          })}
+        <div class="sh-problems-header">
+          <span class="sh-pill-tag">INNOVATION DOMAINS</span>
+          <h1 class="sh-problems-title">
+            SynHack '25{' '}
+            <span class="sh-accent-highlight">Problem Statements.</span>
+          </h1>
+          <p class="sh-problems-desc">
+            Explore all seven challenges. Click any side card or use the arrows to cycle through each problem statement.
+          </p>
         </div>
+      </div>
+    </section>
 
-        <ScrollReveal animation="fade-up" delay={150}>
-          <div class="sh-back-row">
-            <a href="/synhack" class="sh-pill-btn">
-              <span class="sh-pill-btn-icon" aria-hidden="true">←</span>
+    <!-- Dark Obsidian Shell with Staggered Problem Deck -->
+    <div class="sh-dark-shell">
+      <section class="sh-section">
+        <div class="sh-container">
+          <StaggerProblems
+            client:load
+            problems={synhackProblemStatements}
+          />
+
+          <div class="sh-center-cta sh-back-row">
+            <a href="/synhack" class="sh-pill-btn sh-pill-btn--lime">
+              <span aria-hidden="true">←</span>
               <span>Back to SynHack Overview</span>
             </a>
           </div>
-        </ScrollReveal>
-      </div>
-    </section>
+        </div>
+      </section>
+    </div>
   </div>
 </BaseLayout>
+
+<style is:global>
+  /* Match global site Navbar CTA & site Footer ONLY */
+  body:has(.synhack-page) header a[href*="/synhack"],
+  body:has(.synhack-page) nav a[href*="/synhack"] {
+    background: #141414 !important;
+    border-color: #d8ff3e !important;
+    box-shadow: 0 0 18px rgba(216, 255, 62, 0.28) !important;
+    color: #d8ff3e !important;
+  }
+
+  body:has(.synhack-page) header a[href*="/synhack"] svg,
+  body:has(.synhack-page) header a[href*="/synhack"] span,
+  body:has(.synhack-page) nav a[href*="/synhack"] svg,
+  body:has(.synhack-page) nav a[href*="/synhack"] span {
+    color: #d8ff3e !important;
+  }
+
+  body:has(.synhack-page) footer:not(.sh-past-footer):not(.sh-problem-footer) {
+    background: #101010 !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.09) !important;
+  }
+
+  body:has(.synhack-page) footer:not(.sh-past-footer):not(.sh-problem-footer) a,
+  body:has(.synhack-page) footer:not(.sh-past-footer):not(.sh-problem-footer) button {
+    border-color: rgba(255, 255, 255, 0.12) !important;
+  }
+
+  body:has(.synhack-page) footer:not(.sh-past-footer):not(.sh-problem-footer) a:hover,
+  body:has(.synhack-page) footer:not(.sh-past-footer):not(.sh-problem-footer) button:hover {
+    border-color: rgba(216, 255, 62, 0.45) !important;
+    color: #d8ff3e !important;
+  }
+
+  body:has(.synhack-page) footer:not(.sh-past-footer):not(.sh-problem-footer) svg,
+  body:has(.synhack-page) footer:not(.sh-past-footer):not(.sh-problem-footer) [class*="pink"],
+  body:has(.synhack-page) footer:not(.sh-past-footer):not(.sh-problem-footer) [class*="rose"],
+  body:has(.synhack-page) footer:not(.sh-past-footer):not(.sh-problem-footer) [class*="accent"],
+  body:has(.synhack-page) footer:not(.sh-past-footer):not(.sh-problem-footer) a[href*="/synhack"] {
+    color: #d8ff3e !important;
+  }
+
+  /* SynHack v2 Theme Tokens */
+  .synhack-page.sh-v2-problems {
+    --bg-light: #f4f4f1;
+    --bg-light-elevated: #ffffff;
+    --ink-dark: #101010;
+    --ink-muted: #52524f;
+    --bg-obsidian: #141414;
+    --bg-card: #1d1d1d;
+    --bg-card-hover: #242424;
+    --line-dark: rgba(255, 255, 255, 0.1);
+    --ink-light: #f6f6f4;
+    --ink-light-muted: #9a9a96;
+    --lime: #d8ff3e;
+    --lime-soft: rgba(216, 255, 62, 0.12);
+    --lime-border: rgba(216, 255, 62, 0.35);
+
+    background: var(--bg-light);
+    color: var(--ink-dark);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    overflow-x: clip;
+  }
+
+  .sh-v2-problems .sh-container {
+    width: 100%;
+    max-width: none;
+    margin: 0 auto;
+    padding: 0 clamp(24px, 4.5vw, 76px);
+  }
+
+  .sh-v2-problems .sh-problems-hero-wrap {
+    padding: 36px 0 56px;
+    background:
+      radial-gradient(circle at 86% 24%, rgba(216, 255, 62, 0.2), transparent 44%),
+      var(--bg-light);
+  }
+
+  .sh-v2-problems .sh-breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.86rem;
+    color: var(--ink-muted);
+    margin-bottom: 24px;
+  }
+
+  .sh-v2-problems .sh-breadcrumb a {
+    color: var(--ink-dark);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .sh-v2-problems .sh-breadcrumb-current {
+    color: var(--ink-dark) !important;
+    font-weight: 700;
+  }
+
+  .sh-v2-problems .sh-problems-header {
+    max-width: 780px;
+  }
+
+  .sh-v2-problems .sh-pill-tag {
+    display: inline-flex;
+    align-items: center;
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 6px 13px;
+    border-radius: 999px;
+    background: var(--ink-dark);
+    color: var(--lime);
+  }
+
+  .sh-v2-problems .sh-problems-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(2.1rem, 4.2vw, 3.5rem);
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 1.08;
+    margin: 16px 0 14px;
+    color: var(--ink-dark);
+  }
+
+  .sh-v2-problems .sh-accent-highlight {
+    display: inline-block;
+    background: var(--lime);
+    color: var(--ink-dark);
+    padding: 0 14px 3px;
+    border-radius: 999px;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+  }
+
+  .sh-v2-problems .sh-problems-desc {
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--ink-muted);
+    max-width: 62ch;
+  }
+
+  .sh-v2-problems .sh-dark-shell {
+    background: var(--bg-obsidian);
+    color: var(--ink-light);
+    border-radius: 34px 34px 0 0;
+  }
+
+  .sh-v2-problems .sh-section {
+    padding: 56px 0 76px;
+  }
+
+  .sh-v2-problems .sh-center-cta {
+    display: flex;
+    justify-content: center;
+  }
+
+  .sh-v2-problems .sh-back-row {
+    margin-top: 40px;
+  }
+
+  .sh-v2-problems .sh-pill-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border-radius: 999px;
+    padding: 12px 24px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .sh-v2-problems .sh-pill-btn--lime {
+    background: var(--lime);
+    color: var(--ink-dark);
+  }
+
+  .sh-v2-problems .sh-pill-btn--lime:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(216, 255, 62, 0.25);
+  }
+</style>

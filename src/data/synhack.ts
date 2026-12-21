@@ -39,6 +39,7 @@ export interface SynHackEdition {
   durationHours: number;
   expectedHackerCount: number;
   prizePool: string;
+  planetImage?: string;
   prizeCategories?: SynHackPrizeCategory[];
   registrationUrl?: string;
   registrationDeadline?: string;
@@ -95,6 +96,7 @@ export const synhackEditions: SynHackEdition[] = [
     durationHours: 36,
     expectedHackerCount: 500,
     prizePool: '₹75,000',
+    planetImage: '/images/synhack/planet.png',
     registrationUrl: '/register',
     registrationDeadline: 'TBA with official announcement',
     isCurrent: true,
@@ -273,84 +275,6 @@ export const synhackEditions: SynHackEdition[] = [
           },
         ],
       },
-    ],
-  },
-  {
-    year: '2024',
-    edition: "SynHack '24",
-    theme: 'Intelligence Everywhere: From Microcontrollers to Cloud',
-    tagline: "Central India's biggest inter-collegiate hackathon.",
-    status: 'completed',
-    dates: 'March 15–17, 2024',
-    venue: 'Assembly Hall & CSE Labs, VNIT Nagpur',
-    venueShort: 'VNIT Nagpur',
-    mode: 'In-person (VNIT Campus)',
-    durationHours: 36,
-    expectedHackerCount: 420,
-    prizePool: '₹1,20,000 Cash',
-    isCurrent: false,
-    overview:
-      'SynHack ’24 drew over 400 developers from 45 engineering colleges across Maharashtra, Madhya Pradesh, and Chhattisgarh. Teams engineered working solutions spanning IoT hardware integrations to generative AI copilots.',
-    tracks: [
-      { title: 'Generative AI & Agentic Systems', description: 'Domain assistants, code generation tools, and RAG architectures.', doodleIcon: 'ai' },
-      { title: 'IoT & Smart Hardware', description: 'Campus sensor grids, low-power mesh networks, and telemetry dashboards.', doodleIcon: 'network' },
-      { title: 'FinTech & Secure Transactions', description: 'Fraud detection pipelines, UPI analytics, and zero-knowledge proofs.', doodleIcon: 'code' },
-    ],
-    schedule: [],
-    prizes: [
-      { rank: '1st Prize', reward: '₹50,000', perks: 'SynHack Grand Trophy' },
-      { rank: '2nd Prize', reward: '₹30,000', perks: 'Runner Up Trophy' },
-      { rank: '3rd Prize', reward: '₹20,000', perks: 'Special Citation' },
-    ],
-    highlights: [
-      { metric: '450+', label: 'Registered Hackers' },
-      { metric: '84', label: 'Projects Submitted' },
-      { metric: '14', label: 'States Represented' },
-      { metric: '100%', label: 'Working Demos' },
-    ],
-    winners: [
-      {
-        track: 'Overall Champions',
-        teamName: 'Team NeuralMesh',
-        projectTitle: 'MeshGuard: Zero-Infrastructure Disaster Mesh Network',
-        description: 'An ad-hoc LoRa + WebAssembly peer network providing real-time location telemetry during cellular power blackouts.',
-        members: ['Rohan K.', 'Aditi P.', 'Suraj T.', 'Karan V.'],
-      },
-      {
-        track: 'Best AI Innovation',
-        teamName: 'Team CodeSight',
-        projectTitle: 'DiffLens: High-Precision Bug Triaging Agent',
-        description: 'Static analysis AST diffing combined with local open-weights code intelligence for automated regression warnings.',
-        members: ['Harshit S.', 'Tanmay J.'],
-      },
-    ],
-  },
-  {
-    year: '2023',
-    edition: "SynHack '23",
-    theme: 'Building Solutions for Real-World Friction',
-    tagline: "The inaugural edition of VNIT's flagship hackathon.",
-    status: 'completed',
-    dates: 'April 7–9, 2023',
-    venue: 'VNIT Nagpur Campus',
-    venueShort: 'VNIT Nagpur',
-    mode: 'In-person (VNIT Campus)',
-    durationHours: 24,
-    expectedHackerCount: 250,
-    prizePool: '₹75,000 Cash',
-    isCurrent: false,
-    overview:
-      'The inaugural edition brought together 250+ VNIT and regional college developers for 24 hours of focused product building.',
-    tracks: [
-      { title: 'Web & Mobile Utilities', description: 'Campus productivity, social impact, and open platforms.', doodleIcon: 'code' },
-      { title: 'Algorithmic Challenges', description: 'Data optimization and computational efficiency.', doodleIcon: 'terminal' },
-    ],
-    schedule: [],
-    prizes: [],
-    highlights: [
-      { metric: '250+', label: 'Participants' },
-      { metric: '52', label: 'Working Prototypes' },
-      { metric: '24 hrs', label: 'Sprint Duration' },
     ],
   },
 ];
