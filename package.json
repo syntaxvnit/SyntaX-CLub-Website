@@ -2,17 +2,6 @@
   "name": "syntax-website",
   "version": "1.0.0",
   "description": "SyntaX VNIT - The Web, App Development, Competitive Programming and AI club at VNIT Nagpur",
-  "type": "module",
-  "scripts": {
-    "dev": "astro dev --host",
-    "start": "astro dev --host",
-    "build": "astro build",
-    "preview": "astro preview --host"
-  },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/syntaxvnit/SyntaX-CLub-Website.git"
-  },
   "keywords": [
     "syntax",
     "vnit",
@@ -22,15 +11,31 @@
     "ai",
     "competitive-programming"
   ],
-  "author": "SyntaX VNIT",
+  "homepage": "https://github.com/syntaxvnit/SyntaX-CLub-Website#readme",
+  "bugs": {
+    "url": "https://github.com/syntaxvnit/SyntaX-CLub-Website/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/syntaxvnit/SyntaX-CLub-Website.git"
+  },
   "license": "MIT",
+  "author": "SyntaX VNIT",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "dev": "astro dev --host",
+    "start": "astro dev --host",
+    "build": "astro build",
+    "preview": "astro preview --host"
+  },
   "dependencies": {
-    "@astrojs/react": "^7.1.10",
-    "@astrojs/sitemap": "^3.6.0",
+    "@astrojs/react": "^7.1.11",
+    "@astrojs/sitemap": "^3.7.8",
     "@tailwindcss/vite": "^4.3.3",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
-    "astro": "^7.4.2",
+    "astro": "^7.5.3",
     "clsx": "^2.1.1",
     "lucide-react": "^1.94.0",
     "react": "^19.3.1",

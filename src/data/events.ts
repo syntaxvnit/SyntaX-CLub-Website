@@ -59,7 +59,7 @@ export const events: ClubEvent[] = [
     'A high-energy, team-based coding quiz where participants tackle progressively harder live challenges, compete under time pressure, and collaborate to climb the leaderboard.',
   description:
     'SyntaX Code Clash is a competitive coding quiz designed around individual problem-solving and team collaboration. Participants first qualify individually through a 45-minute coding round. Based on qualifier performance, balanced teams are formed using a snake-draft approach. Teams then compete in progressively challenging live coding rounds, earning points for correct submissions. The event concludes with a high-value final challenge followed by results and awards.',
-  date: '2026 · Date to be announced',
+  date: '5 February 2027',
   year: 2026,
   venue: 'VNIT Nagpur · To be announced',
   status: 'upcoming',
@@ -156,7 +156,7 @@ export const events: ClubEvent[] = [
       'A beginner-friendly session for first- and second-year students focused on logic, problem decomposition, and competitive programming.',
     description:
       'SyntaX hosted a Competitive Programming workshop for first- and second-year students. The session emphasized building logical thinking and breaking down problems.',
-    date: '2025 · Exact date to be updated',
+    date: '5 October 2025 ',
     year: 2025,
     venue: 'VNIT Nagpur',
     status: 'completed',
@@ -165,6 +165,7 @@ export const events: ClubEvent[] = [
       'Logic before language',
       'Problem breakdown and reasoning',
       'Introduction to competitive programming',
+      'Making students friendly with cp'
     ],
     doodleType: 'cp',
   },
