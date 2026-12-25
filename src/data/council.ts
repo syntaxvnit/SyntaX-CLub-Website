@@ -96,6 +96,12 @@ export const councilYears: CouncilYear[] = [
         category: "Domains",
         order: 12,
       },
+      {
+        personSlug: "Aryan-Gupta",
+        role: "Advisory",
+        category: "Domains",
+        order: 13,
+      },
     ],
   },
 

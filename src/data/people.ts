@@ -575,6 +575,37 @@ export const people: Person[] = [
       "Contributed to software solutions adopted by many users at VNIT."
     ],
   },
+  {
+    slug: "Aryan-Gupta",
+    name: "Aryan Gupta",
+    department: "Electrical and Electronics Engineering",
+    batch: "2028",
+    roleCurrent: "Advisory (2026-2027)",
+    bio: "I am a third-year B.Tech student in Electrical and Electronics Engineering with a Minor in Computer Science at VNIT Nagpur. I am passionate about software development, particularly backend engineering, problem-solving, and building scalable web applications. I have hands-on experience with Node.js, Express.js, React.js, and MongoDB through projects like SplitX and TNP Scheduler, where I developed REST APIs, authentication systems, scheduling algorithms, and efficient backend solutions. I enjoy exploring Data Structures and Algorithms, learning new technologies, and applying my technical knowledge to solve real-world problems. I am continuously working on strengthening my development skills and becoming a better software engineer.",
+    socials: {
+      github: "https://github.com/Aryanpixel",
+      linkedin: "https://www.linkedin.com/in/aryan-gupta-vnit/",
+    },
+    skills: ["C++", "C", "JavaScript", "React.js", "HTML", "CSS", "Vite", "Node.js", "Express.js", "REST APIs", "JWT Authentication", "MongoDB", "SQL", "Git", "GitHub"],
+    projects: [
+      {
+        title: "SplitX",
+        description: "Group Expense Splitting Application: Built a full-stack application using React, Node.js, Express, and MongoDB featuring JWT authentication, expense splitting, and an optimized settlement algorithm to minimize transactions.",
+      },
+      {
+        title: "TNP Scheduler",
+        description: "Campus Recruitment Platform: Developed REST APIs, role-based authentication, interview slot scheduling, clash detection, and a slot recommendation engine using Node.js, Express, and MongoDB.",
+      },
+      {
+        title: "Sorting Algorithms Visualizer",
+        description: "Built an interactive React application using JavaScript and Vite to visualize sorting algorithms through animated bar comparisons and dynamic array generation.",
+      },
+    ],
+    achievements: [
+       "Flipkart GRiD 8.0 – National Semifinalist (2026).",
+       "Late Shri V. Narsimha Raidu Prize for Best Performance in Chemistry during First-Year B.Tech (2024–25)."
+    ],
+  },
 ];
 
 export function getPersonBySlug(slug: string): Person | undefined {

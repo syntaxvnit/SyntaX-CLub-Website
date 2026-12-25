@@ -143,7 +143,7 @@ const artwork: Record<string, string> = {
   "codeforces-candidate-masters": "pal4",
   "hacktoberfest-vnit-super-chapter": "ink8",
   "siddharth-rao": "ink6",
-  "varun-gupta": "ink0",
+  "varun-gupta": "varun-gupta",
   "megha-bose": "ink1",
   "arjun-shukla": "ink8",
 };
@@ -301,6 +301,7 @@ const headlines: Record<string, string> = {
   "Dinkar-kumar": "Where software meets the circuit board",
   "Akash-Chincholkar": "The budget behind a campus hackathon",
   "Luv-Neekhra": "A coding community across departments",
+  "Aryan-Gupta": "From expense splitting to campus scheduling",
 };
 const councilArt = (slug: string) =>
   slug === "Omkar-More"
