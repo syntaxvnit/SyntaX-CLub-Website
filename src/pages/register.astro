@@ -8,7 +8,7 @@ import "../styles/synhack-theme.css";
   description="Register your SyntaX team and submit payment details."
   showVideoLoader={false}
 >
-  <div class="synhack-page">
+  <div class="synhack-page sh-v2">
     <section class="sh-reg-section">
       <div class="sh-subpage-glow" aria-hidden="true"></div>
 
@@ -36,7 +36,7 @@ import "../styles/synhack-theme.css";
           >
             <div class="sh-reg-topline">
               <div>
-                <span class="sh-step-caption">01 / TEAM DETAILS</span>
+                <span class="sh-step-caption" id="stepCaption">TEAM DETAILS</span>
                 <h2 id="form-title" class="sh-reg-form-title">Team registration</h2>
               </div>
 
@@ -46,225 +46,131 @@ import "../styles/synhack-theme.css";
             </div>
 
             <form id="registrationForm" class="sh-reg-form" novalidate>
+              <nav class="sh-reg-progress" aria-label="Registration progress">
+                <div class="sh-reg-progress-track" aria-hidden="true">
+                  <span class="sh-reg-progress-fill" id="progressFill"></span>
+                </div>
+                <ol class="sh-reg-progress-steps">
+                  <li class="is-active" data-progress-step="0" aria-current="step">
+                    <span class="sh-reg-progress-icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2m8-10a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm6-3h6m-3-3v6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </span>
+                    <span>Team</span>
+                  </li>
+                  <li data-progress-step="1">
+                    <span class="sh-reg-progress-icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2m8-10a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </span>
+                    <span>Leader</span>
+                  </li>
+                  <li data-progress-step="2">
+                    <span class="sh-reg-progress-icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M3 10h18m-14 5h4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+                    </span>
+                    <span>Payment</span>
+                  </li>
+                </ol>
+              </nav>
 
-              <!-- TEAM SIZE -->
-              <div class="sh-field">
-                <label for="teamSize">
-                  Team size <span>*</span>
-                </label>
-
-                <select id="teamSize" name="teamSize" class="sh-select" required>
-                  <option value="3">3 members</option>
-                  <option value="4">4 members</option>
-                </select>
-              </div>
-
-              <!-- MEMBER 1 -->
-              <div class="sh-member-block">
-                <div>
-                  <span class="sh-step-caption sh-step-caption--violet">MEMBER 01</span>
+              <section class="sh-reg-step" data-step-panel="0" aria-labelledby="team-step-title">
+                <div class="sh-reg-step-heading">
+                  <span class="sh-step-caption">TEAM INFO</span>
+                  <h3 class="sh-subhead-title" id="team-step-title" tabindex="-1">Tell us about your team</h3>
+                  <p class="sh-subhead-desc">Add each teammate and let us know if everyone is a first-year student.</p>
                 </div>
 
                 <div class="sh-field">
-                  <label for="member1">
-                    Team member 1 name <span>*</span>
-                  </label>
+                  <label for="teamSize">Team size <span>*</span></label>
+                  <select id="teamSize" name="teamSize" class="sh-select" required>
+                    <option value="1">1 member</option>
+                    <option value="2">2 members</option>
+                    <option value="3">3 members</option>
+                    <option value="4">4 members</option>
+                  </select>
+                </div>
 
+                <div class="sh-field">
+                  <label for="teamName">Team name <span>*</span></label>
                   <input
-                    id="member1"
-                    name="member1"
+                    id="teamName"
+                    name="teamName"
                     type="text"
                     maxlength="100"
-                    placeholder="Enter member 1 name"
+                    placeholder="Enter your team name"
                     class="sh-input"
                     required
                   />
                 </div>
 
-                <div class="sh-field">
-                  <label for="hostel1">
-                    Member 1 hostel number
-                  </label>
-
-                  <input
-                    id="hostel1"
-                    name="hostel1"
-                    type="text"
-                    maxlength="100"
-                    placeholder="Enter hostel number (if applicable)"
-                    class="sh-input"
-                  />
-
-                  <small>
-                    If you are a first-year student or a girl,
-                    enter your hostel number. Otherwise, leave it blank.
-                  </small>
-                </div>
-              </div>
-
-              <!-- MEMBER 2 -->
-              <div class="sh-member-block sh-member-block--divided">
-                <div>
-                  <span class="sh-step-caption sh-step-caption--violet">MEMBER 02</span>
+                <div class="sh-reg-members">
+                  {[1, 2, 3, 4].map((memberNumber) => (
+                    <div class="sh-member-block" data-member-block={memberNumber} hidden={memberNumber > 1}>
+                      <span class="sh-step-caption sh-step-caption--violet">TEAMMATE {String(memberNumber).padStart(2, '0')}</span>
+                      <div class="sh-field">
+                        <label for={`member${memberNumber}`}>Team member {memberNumber} name <span>*</span></label>
+                        <input
+                          id={`member${memberNumber}`}
+                          name={`member${memberNumber}`}
+                          type="text"
+                          maxlength="100"
+                          placeholder={`Enter member ${memberNumber} name`}
+                          class="sh-input"
+                          required={memberNumber === 1}
+                        />
+                      </div>
+                    </div>
+                  ))}
                 </div>
 
-                <div class="sh-field">
-                  <label for="member2">
-                    Team member 2 name <span>*</span>
-                  </label>
+                <fieldset class="sh-first-year-field">
+                  <legend>Are all team members first-year students? <span>*</span></legend>
+                  <div class="sh-radio-options">
+                    <label class="sh-radio-option">
+                      <input type="radio" name="allFirstYear" value="yes" required />
+                      <span>Yes, everyone is a first-year</span>
+                    </label>
+                    <label class="sh-radio-option">
+                      <input type="radio" name="allFirstYear" value="no" required />
+                      <span>No, our team includes other years</span>
+                    </label>
+                  </div>
+                </fieldset>
 
-                  <input
-                    id="member2"
-                    name="member2"
-                    type="text"
-                    maxlength="100"
-                    placeholder="Enter member 2 name"
-                    class="sh-input"
-                    required
-                  />
+                <div class="sh-hostel-section" id="hostelSection" hidden>
+                  <div class="sh-reg-step-heading">
+                    <span class="sh-step-caption sh-step-caption--violet">FIRST-YEAR TEAM</span>
+                    <p class="sh-subhead-desc">Since everyone is a first-year, add each teammate’s hostel number.</p>
+                  </div>
+                  {[1, 2, 3, 4].map((memberNumber) => (
+                    <div class="sh-field" data-hostel-block={memberNumber} hidden={memberNumber > 1}>
+                      <label for={`hostel${memberNumber}`}>Member {memberNumber} hostel number <span>*</span></label>
+                      <input
+                        id={`hostel${memberNumber}`}
+                        name={`hostel${memberNumber}`}
+                        type="text"
+                        maxlength="100"
+                        placeholder="Enter hostel number"
+                        class="sh-input"
+                      />
+                    </div>
+                  ))}
                 </div>
 
-                <div class="sh-field">
-                  <label for="hostel2">
-                    Member 2 hostel number
-                  </label>
-
-                  <input
-                    id="hostel2"
-                    name="hostel2"
-                    type="text"
-                    maxlength="100"
-                    placeholder="Enter hostel number (if applicable)"
-                    class="sh-input"
-                  />
-
-                  <small>
-                    If you are a first-year student or a girl,
-                    enter your hostel number. Otherwise, leave it blank.
-                  </small>
+                <div class="sh-reg-navigation sh-reg-navigation--end">
+                  <button class="sh-pill-btn" type="button" data-step-next>
+                    <span>Continue to leader details</span>
+                    <span class="sh-pill-btn-icon" aria-hidden="true">→</span>
+                  </button>
                 </div>
-              </div>
-
-              <!-- MEMBER 3 -->
-              <div class="sh-member-block sh-member-block--divided">
-                <div>
-                  <span class="sh-step-caption sh-step-caption--violet">MEMBER 03</span>
-                </div>
-
-                <div class="sh-field">
-                  <label for="member3">
-                    Team member 3 name <span>*</span>
-                  </label>
-
-                  <input
-                    id="member3"
-                    name="member3"
-                    type="text"
-                    maxlength="100"
-                    placeholder="Enter member 3 name"
-                    class="sh-input"
-                    required
-                  />
-                </div>
-
-                <div class="sh-field">
-                  <label for="hostel3">
-                    Member 3 hostel number
-                  </label>
-
-                  <input
-                    id="hostel3"
-                    name="hostel3"
-                    type="text"
-                    maxlength="100"
-                    placeholder="Enter hostel number (if applicable)"
-                    class="sh-input"
-                  />
-
-                  <small>
-                    If you are a first-year student or a girl,
-                    enter your hostel number. Otherwise, leave it blank.
-                  </small>
-                </div>
-              </div>
-
-              <!-- MEMBER 4 -->
-              <div
-                class="sh-member-block sh-member-block--divided"
-                id="member4Field"
-                hidden
-              >
-                <div>
-                  <span class="sh-step-caption sh-step-caption--violet">MEMBER 04</span>
-                </div>
-
-                <div class="sh-field">
-                  <label for="member4">
-                    Team member 4 name <span>*</span>
-                  </label>
-
-                  <input
-                    id="member4"
-                    name="member4"
-                    type="text"
-                    maxlength="100"
-                    placeholder="Enter member 4 name"
-                    class="sh-input"
-                  />
-                </div>
-
-                <div class="sh-field">
-                  <label for="hostel4">
-                    Member 4 hostel number
-                  </label>
-
-                  <input
-                    id="hostel4"
-                    name="hostel4"
-                    type="text"
-                    maxlength="100"
-                    placeholder="Enter hostel number (if applicable)"
-                    class="sh-input"
-                  />
-
-                  <small>
-                    If you are a first-year student or a girl,
-                    enter your hostel number. Otherwise, leave it blank.
-                  </small>
-                </div>
-              </div>
-
-              <!-- YEAR -->
-              <div class="sh-field">
-                <label for="year">
-                  Year <span>*</span>
-                </label>
-
-                <select id="year" name="year" class="sh-select" required>
-                  <option value="" selected disabled>
-                    Select your year
-                  </option>
-
-                  <option value="1st Year">1st Year</option>
-                  <option value="2nd Year">2nd Year</option>
-                  <option value="3rd Year">3rd Year</option>
-                  <option value="4th Year">4th Year</option>
-                </select>
-              </div>
-
-              <div class="sh-form-divider"></div>
+              </section>
 
               <!-- TEAM LEADER -->
-              <div>
-                <span class="sh-step-caption">02 / TEAM LEADER</span>
-
-                <h3 class="sh-subhead-title">Team leader details</h3>
-
-                <p class="sh-subhead-desc">
-                  Provide the contact details of the person
-                  representing your team.
-                </p>
-              </div>
+              <section class="sh-reg-step" data-step-panel="1" aria-labelledby="leader-step-title" hidden>
+                <div class="sh-reg-step-heading">
+                  <span class="sh-step-caption">TEAM LEADER</span>
+                  <h3 class="sh-subhead-title" id="leader-step-title" tabindex="-1">Who should we contact?</h3>
+                  <p class="sh-subhead-desc">Provide the details of the person representing your team.</p>
+                </div>
 
               <div class="sh-field">
                 <label for="leaderName">
@@ -323,19 +229,22 @@ import "../styles/synhack-theme.css";
                 <small>Enter a 10-digit Indian mobile number.</small>
               </div>
 
-              <div class="sh-form-divider"></div>
+                <div class="sh-reg-navigation">
+                  <button class="sh-reg-back-btn" type="button" data-step-back>← Back</button>
+                  <button class="sh-pill-btn" type="button" data-step-next>
+                    <span>Continue to payment</span>
+                    <span class="sh-pill-btn-icon" aria-hidden="true">→</span>
+                  </button>
+                </div>
+              </section>
 
               <!-- PAYMENT -->
-              <div>
-                <span class="sh-step-caption">03 / PAYMENT DETAILS</span>
-
-                <h3 class="sh-subhead-title">Complete your payment</h3>
-
-                <p class="sh-subhead-desc">
-                  Scan the QR code using any UPI app.
-                  Enter the transaction number after paying.
-                </p>
-              </div>
+              <section class="sh-reg-step" data-step-panel="2" aria-labelledby="payment-step-title" hidden>
+                <div class="sh-reg-step-heading">
+                  <span class="sh-step-caption">PAYMENT DETAILS</span>
+                  <h3 class="sh-subhead-title" id="payment-step-title" tabindex="-1">Complete your payment</h3>
+                  <p class="sh-subhead-desc">Scan the QR code using any UPI app, then enter the transaction details.</p>
+                </div>
 
               <div class="sh-qr-box">
                 <div class="sh-qr-copy">
@@ -447,6 +356,10 @@ import "../styles/synhack-theme.css";
                 </p>
               </div>
 
+              <button class="sh-reg-back-btn sh-reg-payment-back" type="button" data-step-back>
+                ← Back to leader details
+              </button>
+
               <!-- SUBMIT -->
               <button
                 class="sh-pill-btn sh-submit-btn"
@@ -472,6 +385,7 @@ import "../styles/synhack-theme.css";
                 and payment verification.
               </p>
 
+              </section>
             </form>
           </section>
 
@@ -512,8 +426,8 @@ import "../styles/synhack-theme.css";
                     <strong>Provide hostel details</strong>
 
                     <small>
-                      First-year students and girls should
-                      provide their hostel numbers.
+                      Hostel numbers are requested when every teammate
+                      is a first-year student.
                     </small>
                   </span>
                 </li>
