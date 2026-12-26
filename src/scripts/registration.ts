@@ -2,6 +2,7 @@
 type RegistrationPayload = {
   registrationId: string;
   teamSize: number;
+  teamName: string;
 
   member1: string;
   member2: string;
@@ -14,6 +15,7 @@ type RegistrationPayload = {
   hostel4: string;
 
   year: string;
+  allFirstYear: string;
 
   leaderName: string;
   leaderEmail: string;
@@ -52,16 +54,35 @@ export function initRegistrationForm(): void {
     "#teamSize"
   );
 
-  const member4Field = document.querySelector<HTMLDivElement>(
-    "#member4Field"
+  const memberBlocks = Array.from(
+    document.querySelectorAll<HTMLElement>("[data-member-block]")
   );
-
-  const member4 = document.querySelector<HTMLInputElement>(
-    "#member4"
+  const memberInputs = Array.from(
+    document.querySelectorAll<HTMLInputElement>("[name^='member']")
   );
-
-  const hostel4 = document.querySelector<HTMLInputElement>(
-    "#hostel4"
+  const hostelBlocks = Array.from(
+    document.querySelectorAll<HTMLElement>("[data-hostel-block]")
+  );
+  const hostelInputs = Array.from(
+    document.querySelectorAll<HTMLInputElement>("[name^='hostel']")
+  );
+  const hostelSection = document.querySelector<HTMLElement>(
+    "#hostelSection"
+  );
+  const firstYearChoices = Array.from(
+    document.querySelectorAll<HTMLInputElement>("[name='allFirstYear']")
+  );
+  const stepPanels = Array.from(
+    document.querySelectorAll<HTMLElement>("[data-step-panel]")
+  );
+  const progressSteps = Array.from(
+    document.querySelectorAll<HTMLElement>("[data-progress-step]")
+  );
+  const progressFill = document.querySelector<HTMLElement>(
+    "#progressFill"
+  );
+  const stepCaption = document.querySelector<HTMLElement>(
+    "#stepCaption"
   );
 
   const screenshot = document.querySelector<HTMLInputElement>(
@@ -115,9 +136,11 @@ export function initRegistrationForm(): void {
   if (
     !form ||
     !teamSize ||
-    !member4Field ||
-    !member4 ||
-    !hostel4 ||
+    !hostelSection ||
+    !progressFill ||
+    !stepCaption ||
+    stepPanels.length !== 3 ||
+    progressSteps.length !== 3 ||
     !screenshot ||
     !preview ||
     !previewImage ||
@@ -137,6 +160,7 @@ export function initRegistrationForm(): void {
   let previewUrl: string | null = null;
   let submitting = false;
   let responseTimer = 0;
+  let activeStep = 0;
 
   // Display success or error messages.
   const showMessage = (
@@ -147,22 +171,107 @@ export function initRegistrationForm(): void {
     message.dataset.state = state;
   };
 
-  // Show or hide the fourth team member.
+  const updateFirstYearFields = () => {
+    const allFirstYear = firstYearChoices.find((choice) => choice.checked)?.value === "yes";
+    hostelSection.hidden = !allFirstYear;
+
+    hostelInputs.forEach((input) => {
+      const memberNumber = Number(input.name.replace("hostel", ""));
+      const isActive = allFirstYear && memberNumber <= Number(teamSize.value);
+      const block = hostelBlocks.find(
+        (item) => Number(item.dataset.hostelBlock) === memberNumber
+      );
+
+      if (block) block.hidden = !isActive;
+      input.disabled = !isActive;
+      input.required = isActive;
+
+      if (!isActive) input.value = "";
+    });
+  };
+
+  // Show only the selected number of teammates and their matching hostel fields.
   const updateTeamSize = () => {
-    const showFourth = teamSize.value === "4";
+    const size = Number(teamSize.value);
 
-    member4Field.hidden = !showFourth;
-    member4.required = showFourth;
+    memberInputs.forEach((input) => {
+      const memberNumber = Number(input.name.replace("member", ""));
+      const isActive = memberNumber <= size;
+      const block = memberBlocks.find(
+        (item) => Number(item.dataset.memberBlock) === memberNumber
+      );
 
-    if (!showFourth) {
-      member4.value = "";
-      hostel4.value = "";
-    }
+      if (block) block.hidden = !isActive;
+      input.disabled = !isActive;
+      input.required = isActive;
+
+      if (!isActive) input.value = "";
+    });
+
+    updateFirstYearFields();
   };
 
   teamSize.addEventListener("change", updateTeamSize);
+  firstYearChoices.forEach((choice) => {
+    choice.addEventListener("change", updateFirstYearFields);
+  });
 
   updateTeamSize();
+
+  const setActiveStep = (step: number) => {
+    activeStep = step;
+    stepPanels.forEach((panel, index) => {
+      panel.hidden = index !== step;
+    });
+
+    progressSteps.forEach((item, index) => {
+      item.classList.toggle("is-active", index === step);
+      item.classList.toggle("is-complete", index < step);
+
+      if (index === step) {
+        item.setAttribute("aria-current", "step");
+      } else {
+        item.removeAttribute("aria-current");
+      }
+    });
+
+    progressFill.style.width = `${(step / (stepPanels.length - 1)) * 100}%`;
+    stepCaption.textContent = ["TEAM DETAILS", "TEAM LEADER", "PAYMENT DETAILS"][step];
+
+    const heading = stepPanels[step].querySelector<HTMLElement>("h3");
+    heading?.focus();
+  };
+
+  const validateStep = (step: number): boolean => {
+    const controls = Array.from(
+      stepPanels[step].querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>(
+        "input, select, textarea"
+      )
+    );
+    const invalidControl = controls.find(
+      (control) => !control.disabled && !control.checkValidity()
+    );
+
+    if (!invalidControl) return true;
+
+    invalidControl.reportValidity();
+    invalidControl.focus();
+    return false;
+  };
+
+  document.querySelectorAll<HTMLButtonElement>("[data-step-next]").forEach((button) => {
+    button.addEventListener("click", () => {
+      if (!validateStep(activeStep)) return;
+
+      setActiveStep(Math.min(activeStep + 1, stepPanels.length - 1));
+    });
+  });
+
+  document.querySelectorAll<HTMLButtonElement>("[data-step-back]").forEach((button) => {
+    button.addEventListener("click", () => {
+      setActiveStep(Math.max(activeStep - 1, 0));
+    });
+  });
 
   // Clear the screenshot preview.
   const clearPreview = () => {
@@ -308,6 +417,8 @@ export function initRegistrationForm(): void {
 
         updateTeamSize();
 
+        setActiveStep(0);
+
         clearPreview();
       } else {
         showMessage(
@@ -324,6 +435,14 @@ export function initRegistrationForm(): void {
 
     if (submitting) return;
 
+    if (activeStep < stepPanels.length - 1) {
+      if (validateStep(activeStep)) {
+        setActiveStep(activeStep + 1);
+      }
+
+      return;
+    }
+
     if (
       SCRIPT_URL === "YOUR_APPS_SCRIPT_WEB_APP_URL"
     ) {
@@ -335,7 +454,7 @@ export function initRegistrationForm(): void {
       return;
     }
 
-    if (!form.reportValidity()) return;
+    if (!validateStep(activeStep)) return;
 
     const file = screenshot.files?.[0];
 
@@ -379,6 +498,7 @@ export function initRegistrationForm(): void {
         registrationId: crypto.randomUUID(),
 
         teamSize: selectedTeamSize,
+        teamName: String(values.get("teamName") || "").trim(),
 
         member1: String(
           values.get("member1") || ""
@@ -392,10 +512,7 @@ export function initRegistrationForm(): void {
           values.get("member3") || ""
         ).trim(),
 
-        member4:
-          selectedTeamSize === 4
-            ? String(values.get("member4") || "").trim()
-            : "",
+        member4: String(values.get("member4") || "").trim(),
 
         hostel1: String(
           values.get("hostel1") || ""
@@ -409,14 +526,10 @@ export function initRegistrationForm(): void {
           values.get("hostel3") || ""
         ).trim(),
 
-        hostel4:
-          selectedTeamSize === 4
-            ? String(values.get("hostel4") || "").trim()
-            : "",
+        hostel4: String(values.get("hostel4") || "").trim(),
 
-        year: String(
-          values.get("year") || ""
-        ),
+        year: values.get("allFirstYear") === "yes" ? "1st Year" : "Other",
+        allFirstYear: String(values.get("allFirstYear") || ""),
 
         leaderName: String(
           values.get("leaderName") || ""

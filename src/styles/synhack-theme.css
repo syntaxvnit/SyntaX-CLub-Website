@@ -2538,7 +2538,522 @@ body:has(.synhack-page) .site-footer .footer-bottom {
   .synhack-page .sh-select,
   .synhack-page .sh-prefix-group,
   .synhack-page .sh-upload-zone,
-  .synhack-page .sh-remove-btn {
+  .synhack-page .sh-remove-btn,
+  .synhack-page .sh-reg-progress-fill {
     transition-duration: 0.01ms !important;
+  }
+}
+
+/* Multi-step team registration */
+.synhack-page .sh-reg-progress {
+  position: relative;
+  margin: 0.15rem 0 0.5rem;
+  padding: 0 0 0.5rem;
+}
+
+.synhack-page .sh-reg-progress-track {
+  position: absolute;
+  top: 1.25rem;
+  left: 2.25rem;
+  right: 2.25rem;
+  height: 2px;
+  overflow: hidden;
+  background: var(--sh-outline-variant);
+}
+
+.synhack-page .sh-reg-progress-fill {
+  display: block;
+  width: 0;
+  height: 100%;
+  background: linear-gradient(90deg, var(--sh-primary), var(--sh-accent));
+  box-shadow: 0 0 12px rgba(244, 63, 142, 0.7);
+  transition: width 420ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.synhack-page .sh-reg-progress-steps {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.synhack-page .sh-reg-progress-steps li {
+  display: flex;
+  min-width: 4.5rem;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--sh-ink-muted);
+  font-size: 0.75rem;
+  transition: color 180ms ease;
+}
+
+.synhack-page .sh-reg-progress-steps li.is-active,
+.synhack-page .sh-reg-progress-steps li.is-complete {
+  color: var(--sh-ink);
+}
+
+.synhack-page .sh-reg-progress-icon {
+  display: grid;
+  width: 2.6rem;
+  height: 2.6rem;
+  place-items: center;
+  border: 1px solid var(--sh-outline-variant);
+  border-radius: 50%;
+  background: var(--sh-surface-low);
+  color: var(--sh-ink-muted);
+  transition: border-color 180ms ease, color 180ms ease, box-shadow 180ms ease,
+    background-color 180ms ease;
+}
+
+.synhack-page .sh-reg-progress-icon svg {
+  width: 1.2rem;
+  height: 1.2rem;
+}
+
+.synhack-page .sh-reg-progress-steps .is-active .sh-reg-progress-icon {
+  border-color: var(--sh-accent);
+  background: var(--sh-surface);
+  color: var(--sh-accent);
+  box-shadow: 0 0 15px rgba(244, 63, 142, 0.25);
+}
+
+.synhack-page .sh-reg-progress-steps .is-complete .sh-reg-progress-icon {
+  border-color: var(--sh-primary);
+  color: var(--sh-secondary-accent);
+}
+
+.synhack-page .sh-reg-step {
+  display: grid;
+  gap: 1.35rem;
+  animation: shRegStepEnter 240ms ease both;
+}
+
+.synhack-page .sh-reg-step-heading {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.synhack-page .sh-reg-step-heading .sh-subhead-desc {
+  margin-top: 0;
+}
+
+.synhack-page .sh-reg-members,
+.synhack-page .sh-hostel-section {
+  display: grid;
+  gap: 1rem;
+}
+
+.synhack-page .sh-member-block {
+  padding: 1rem;
+  border: 1px solid rgba(61, 29, 59, 0.75);
+  border-radius: var(--sh-radius-md);
+  background: rgba(4, 2, 8, 0.35);
+}
+
+.synhack-page .sh-first-year-field {
+  display: grid;
+  gap: 0.75rem;
+  min-width: 0;
+  margin: 0;
+  padding: 1rem;
+  border: 1px solid var(--sh-outline-variant);
+  border-radius: var(--sh-radius-md);
+}
+
+.synhack-page .sh-first-year-field legend {
+  padding: 0 0.35rem;
+  color: var(--sh-ink);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.synhack-page .sh-first-year-field legend span {
+  color: var(--sh-accent);
+}
+
+.synhack-page .sh-radio-options {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.synhack-page .sh-radio-option {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-height: 2.75rem;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid var(--sh-outline-variant);
+  border-radius: var(--sh-radius-sm);
+  color: var(--sh-ink-muted);
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+.synhack-page .sh-radio-option:has(input:checked) {
+  border-color: var(--sh-border-accent);
+  background: rgba(244, 63, 142, 0.08);
+  color: var(--sh-ink);
+}
+
+.synhack-page .sh-radio-option input {
+  width: 1rem;
+  height: 1rem;
+  margin: 0;
+  accent-color: var(--sh-accent);
+}
+
+.synhack-page .sh-hostel-section {
+  padding: 1rem;
+  border: 1px solid var(--sh-border-violet);
+  border-radius: var(--sh-radius-md);
+  background: rgba(112, 26, 117, 0.1);
+}
+
+.synhack-page .sh-reg-navigation {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 0.35rem;
+}
+
+.synhack-page .sh-reg-navigation--end {
+  justify-content: flex-end;
+}
+
+.synhack-page .sh-reg-back-btn {
+  min-height: 2.8rem;
+  border: 1px solid var(--sh-outline-variant);
+  border-radius: var(--sh-radius-pill);
+  padding: 0.55rem 1rem;
+  background: transparent;
+  color: var(--sh-ink-muted);
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: border-color 150ms ease, color 150ms ease, background-color 150ms ease;
+}
+
+.synhack-page .sh-reg-back-btn:hover {
+  border-color: var(--sh-accent);
+  color: var(--sh-ink);
+  background: var(--sh-pill-hover-bg);
+}
+
+.synhack-page .sh-reg-payment-back {
+  justify-self: start;
+}
+
+@keyframes shRegStepEnter {
+  from {
+    opacity: 0;
+    transform: translateY(0.35rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 480px) {
+  .synhack-page .sh-reg-form-card {
+    padding: 1.1rem;
+  }
+
+  .synhack-page .sh-reg-progress-steps li {
+    min-width: 3.8rem;
+    font-size: 0.7rem;
+  }
+
+  .synhack-page .sh-reg-progress-icon {
+    width: 2.35rem;
+    height: 2.35rem;
+  }
+
+  .synhack-page .sh-reg-progress-track {
+    top: 1.12rem;
+    left: 1.9rem;
+    right: 1.9rem;
+  }
+
+  .synhack-page .sh-reg-navigation {
+    align-items: stretch;
+  }
+
+  .synhack-page .sh-reg-navigation .sh-pill-btn {
+    padding: 0.6rem 0.9rem;
+    font-size: 0.78rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .synhack-page .sh-reg-step {
+    animation: none;
+  }
+}
+
+/* Current SynHack '27 editorial palette for the registration subpage */
+.synhack-page.sh-v2 {
+  --sh-bg: #f4f4f1;
+  --sh-surface-lowest: #141414;
+  --sh-surface-low: #1d1d1d;
+  --sh-surface: #242424;
+  --sh-surface-high: #2c2c2c;
+  --sh-primary: #d8ff3e;
+  --sh-primary-container: #c3e82f;
+  --sh-accent: #d8ff3e;
+  --sh-secondary-accent: #e6ff7a;
+  --sh-success: #75e2b1;
+  --sh-danger: #ff9a9a;
+  --sh-ink: #f6f6f4;
+  --sh-ink-muted: #9a9a96;
+  --sh-outline: rgba(255, 255, 255, 0.2);
+  --sh-outline-variant: rgba(255, 255, 255, 0.12);
+  --sh-border-accent: rgba(216, 255, 62, 0.42);
+  --sh-border-accent-strong: rgba(216, 255, 62, 0.72);
+  --sh-border-violet: rgba(216, 255, 62, 0.32);
+  --sh-glass-bg: rgba(20, 20, 20, 0.94);
+  --sh-glass-card: #1d1d1d;
+  --sh-glass-inset: #242424;
+  --sh-header-bg: rgba(38, 38, 38, 0.98);
+  --sh-footer-bg: #101010;
+  --sh-pill-hover-bg: rgba(216, 255, 62, 0.12);
+  --sh-glow-card: 0 14px 34px rgba(0, 0, 0, 0.08);
+  --sh-glow-card-hover: 0 16px 38px rgba(0, 0, 0, 0.12);
+  --sh-glow-pill: 0 0 18px rgba(216, 255, 62, 0.2);
+  --sh-cyber-glow: radial-gradient(ellipse at 50% 0%, rgba(216, 255, 62, 0.16), transparent 68%);
+  --sh-cyber-glow-mobile: radial-gradient(ellipse at 50% 0%, rgba(216, 255, 62, 0.14), transparent 72%);
+  --sh-font-display: 'Space Grotesk', sans-serif;
+  --sh-font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  background: #f4f4f1;
+  color: #101010;
+  font-family: var(--sh-font-body);
+  overflow-x: clip;
+}
+
+body:has(.synhack-page.sh-v2) {
+  background: #f4f4f1;
+  background-image: none;
+  color: #101010;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+body:has(.synhack-page.sh-v2) ::selection {
+  background: rgba(216, 255, 62, 0.72);
+  color: #101010;
+}
+
+body:has(.synhack-page.sh-v2) :focus-visible {
+  outline-color: #d8ff3e;
+}
+
+body:has(.synhack-page.sh-v2) .site-header {
+  background: rgba(38, 38, 38, 0.98);
+  border-bottom-color: rgba(255, 255, 255, 0.09);
+}
+
+body:has(.synhack-page.sh-v2) .site-header .nav-link.is-active,
+body:has(.synhack-page.sh-v2) .site-header .mobile-nav-link.is-active {
+  color: #d8ff3e;
+  border-color: rgba(216, 255, 62, 0.45);
+  box-shadow: 0 0 16px rgba(216, 255, 62, 0.16);
+}
+
+body:has(.synhack-page.sh-v2) .site-header .cta-button,
+body:has(.synhack-page.sh-v2) .site-header .mobile-cta-btn {
+  color: #d8ff3e;
+  background: #141414;
+  border-color: #d8ff3e;
+  box-shadow: 0 0 18px rgba(216, 255, 62, 0.2);
+}
+
+body:has(.synhack-page.sh-v2) .site-header .cta-button .cta-arrow {
+  color: #d8ff3e;
+}
+
+body:has(.synhack-page.sh-v2) footer:not(.sh-past-footer) {
+  background: #101010;
+  border-top: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+body:has(.synhack-page.sh-v2) footer:not(.sh-past-footer) a[href*="/synhack"],
+body:has(.synhack-page.sh-v2) footer:not(.sh-past-footer) [class*="accent"] {
+  color: #d8ff3e;
+}
+
+.synhack-page.sh-v2 .sh-container {
+  width: 100%;
+  max-width: none;
+  padding-right: clamp(24px, 4.5vw, 76px);
+  padding-left: clamp(24px, 4.5vw, 76px);
+}
+
+.synhack-page.sh-v2 .sh-reg-section {
+  background:
+    radial-gradient(circle at 82% 8%, rgba(216, 255, 62, 0.15), transparent 36%),
+    radial-gradient(circle at 12% 0%, rgba(255, 255, 255, 0.95), transparent 48%),
+    #f4f4f1;
+}
+
+.synhack-page.sh-v2 .sh-subpage-glow {
+  background: radial-gradient(ellipse at 50% 0%, rgba(216, 255, 62, 0.2), transparent 72%);
+}
+
+.synhack-page.sh-v2 .sh-reg-h1 {
+  color: #101010;
+}
+
+.synhack-page.sh-v2 .sh-reg-hero .sh-reg-h1 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.05em;
+}
+
+.synhack-page.sh-v2 .sh-reg-h1 .sh-accent {
+  display: inline-block;
+  padding: 0 0.18em;
+  border-radius: 999px;
+  background: #d8ff3e;
+  color: #101010;
+}
+
+.synhack-page.sh-v2 .sh-reg-subtitle {
+  color: #52524f;
+}
+
+.synhack-page.sh-v2 .sh-reg-eyebrow-dot {
+  background: #d8ff3e;
+  box-shadow: 0 0 10px rgba(216, 255, 62, 0.75);
+}
+
+.synhack-page.sh-v2 .sh-pill-tag--glow {
+  background: #101010;
+  color: #d8ff3e;
+  border-color: #101010;
+  box-shadow: none;
+}
+
+.synhack-page.sh-v2 .sh-card,
+.synhack-page.sh-v2 .sh-reg-form-card,
+.synhack-page.sh-v2 .sh-aside-card,
+.synhack-page.sh-v2 .sh-verification-card {
+  background: #141414;
+  color: #f6f6f4;
+  border-color: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.12);
+}
+
+.synhack-page.sh-v2 .sh-reg-form-card {
+  border-radius: 24px;
+}
+
+.synhack-page.sh-v2 .sh-reg-topline {
+  border-bottom-color: rgba(255, 255, 255, 0.1);
+}
+
+.synhack-page.sh-v2 .sh-member-block,
+.synhack-page.sh-v2 .sh-first-year-field,
+.synhack-page.sh-v2 .sh-hostel-section {
+  border-color: rgba(255, 255, 255, 0.12);
+  background: #1d1d1d;
+}
+
+.synhack-page.sh-v2 .sh-radio-option:has(input:checked) {
+  border-color: rgba(216, 255, 62, 0.55);
+  background: rgba(216, 255, 62, 0.08);
+}
+
+.synhack-page.sh-v2 .sh-input,
+.synhack-page.sh-v2 .sh-select,
+.synhack-page.sh-v2 .sh-prefix-group {
+  background-color: #1d1d1d;
+  border-color: rgba(255, 255, 255, 0.14);
+  color: #f6f6f4;
+}
+
+.synhack-page.sh-v2 .sh-input:focus,
+.synhack-page.sh-v2 .sh-select:focus,
+.synhack-page.sh-v2 .sh-input:focus-visible,
+.synhack-page.sh-v2 .sh-select:focus-visible,
+.synhack-page.sh-v2 .sh-prefix-group:focus-within {
+  border-color: #d8ff3e;
+  box-shadow: 0 0 0 2px rgba(216, 255, 62, 0.2);
+}
+
+.synhack-page.sh-v2 .sh-qr-box {
+  background: #1d1d1d;
+  border-color: rgba(216, 255, 62, 0.35);
+}
+
+.synhack-page.sh-v2 .sh-reg-step .sh-pill-btn,
+.synhack-page.sh-v2 .sh-submit-btn {
+  background: #d8ff3e;
+  color: #101010;
+  border-color: #d8ff3e;
+  box-shadow: none;
+}
+
+.synhack-page.sh-v2 .sh-reg-step .sh-pill-btn:hover,
+.synhack-page.sh-v2 .sh-submit-btn:hover {
+  background: #e6ff7a;
+  border-color: #e6ff7a;
+  color: #101010;
+}
+
+.synhack-page.sh-v2 .sh-reg-step .sh-pill-btn-icon,
+.synhack-page.sh-v2 .sh-submit-btn .sh-pill-btn-icon {
+  color: #101010;
+}
+
+.synhack-page.sh-v2 .sh-consent-mark {
+  color: #101010;
+}
+
+.synhack-page.sh-v2 .sh-reg-back-btn {
+  border-color: rgba(255, 255, 255, 0.18);
+  color: #d4d4d0;
+}
+
+.synhack-page.sh-v2 .sh-reg-back-btn:hover {
+  border-color: rgba(216, 255, 62, 0.55);
+  color: #d8ff3e;
+  background: rgba(216, 255, 62, 0.08);
+}
+
+.synhack-page.sh-v2 .sh-reg-progress-track {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.synhack-page.sh-v2 .sh-reg-progress-fill {
+  background: #d8ff3e;
+  box-shadow: 0 0 12px rgba(216, 255, 62, 0.5);
+}
+
+.synhack-page.sh-v2 .sh-reg-progress-icon {
+  background: #1d1d1d;
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+.synhack-page.sh-v2 .sh-reg-progress-steps .is-active .sh-reg-progress-icon {
+  background: #d8ff3e;
+  border-color: #d8ff3e;
+  color: #101010;
+  box-shadow: 0 0 15px rgba(216, 255, 62, 0.28);
+}
+
+.synhack-page.sh-v2 .sh-reg-progress-steps .is-complete .sh-reg-progress-icon {
+  border-color: #d8ff3e;
+  color: #d8ff3e;
+}
+
+@media (max-width: 640px) {
+  .synhack-page.sh-v2 .sh-container {
+    padding-right: 1rem;
+    padding-left: 1rem;
   }
 }
