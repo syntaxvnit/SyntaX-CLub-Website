@@ -17,7 +17,6 @@ export const chapters = [
   ["/council", "Council"],
   ["/blogs", "Journal"],
   ["/achievements", "Achievements"],
-  ["/alumni", "Alumni"],
 ];
 export type Entry = { title: string; meta: string; path: string; art: string };
 export type Page = {
