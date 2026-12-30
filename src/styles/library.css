@@ -266,7 +266,8 @@
   .spreadGrid.n1 {
     grid-template-rows: 1fr;
   }
-  .library .spreadGrid .story:nth-child(n) {
+  .library .spreadGrid .story:nth-child(n),
+  .library .spreadGrid.reverse:not(.n6, .n2, .n1) .story:first-child {
     grid-area: auto;
     display: grid;
     grid-template-columns: 35% 1fr;
