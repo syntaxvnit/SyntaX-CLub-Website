@@ -3057,3 +3057,163 @@ body:has(.synhack-page.sh-v2) footer:not(.sh-past-footer) [class*="accent"] {
     padding-left: 1rem;
   }
 }
+
+.synhack-page.sh-v2 .sh-reg-hero {
+  margin-bottom: 1.5rem;
+}
+
+.synhack-page.sh-v2 .sh-reg-instructions {
+  max-width: 54rem;
+  margin: 0 auto 2rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid rgba(16, 16, 16, 0.12);
+  border-radius: 1rem;
+  background: #fff;
+  color: #242424;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.06);
+}
+
+.synhack-page.sh-v2 .sh-reg-instructions h2 {
+  margin: 0 0 0.5rem;
+  color: #242424;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.synhack-page.sh-v2 .sh-reg-instructions ol {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  color: #52524f;
+  font-size: 0.875rem;
+  line-height: 1.55;
+  list-style: none;
+}
+
+.synhack-page.sh-v2 .sh-reg-instructions li {
+  display: grid;
+  grid-template-columns: 1.25rem minmax(0, 1fr);
+  gap: 0.35rem;
+}
+
+.synhack-page.sh-v2 .sh-reg-instruction-number {
+  color: #242424;
+  font-weight: 700;
+}
+
+.synhack-page.sh-v2 .sh-member-details-grid,
+.synhack-page.sh-v2 .sh-member-hostel-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+@media (max-width: 480px) {
+  .synhack-page.sh-v2 .sh-reg-instructions {
+    margin-bottom: 1.5rem;
+    padding: 0.9rem 1rem;
+  }
+
+  .synhack-page.sh-v2 .sh-reg-instructions ol {
+    font-size: 0.8125rem;
+  }
+
+  .synhack-page.sh-v2 .sh-member-details-grid,
+  .synhack-page.sh-v2 .sh-member-hostel-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+body:has(.synhack-page.sh-v2) .site-footer {
+  background: #101010;
+  border-top: 1px solid rgba(255, 255, 255, 0.09);
+  margin-top: 0;
+  padding-top: 3.5rem;
+  padding-bottom: 3rem;
+}
+
+body:has(.synhack-page.sh-v2) .site-footer::before {
+  background: linear-gradient(90deg, transparent, rgba(216, 255, 62, 0.45), transparent);
+}
+
+body:has(.synhack-page.sh-v2) .site-footer .rule-line {
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.12), transparent);
+}
+
+body:has(.synhack-page.sh-v2) .site-footer .rule-tag {
+  color: #9a9a96;
+  font-family: 'Inter', sans-serif;
+}
+
+body:has(.synhack-page.sh-v2) .site-footer .rule-tag .font-curvy {
+  color: #2ed3fe;
+}
+
+body:has(.synhack-page.sh-v2) .site-footer .footer-brand-col .font-sans,
+body:has(.synhack-page.sh-v2) .site-footer .footer-col-title {
+  color: #f6f6f4;
+}
+
+body:has(.synhack-page.sh-v2) .site-footer p,
+body:has(.synhack-page.sh-v2) .site-footer .footer-bottom > div,
+body:has(.synhack-page.sh-v2) .site-footer .footer-link {
+  color: #9a9a96;
+}
+
+body:has(.synhack-page.sh-v2) .site-footer .footer-link:hover {
+  color: #f6f6f4;
+}
+
+body:has(.synhack-page.sh-v2) .site-footer .footer-brand-col > div:first-child .font-mono {
+  color: #2ed3fe;
+}
+
+body:has(.synhack-page.sh-v2) .site-footer .footer-links-col .footer-link[href="/synhack"],
+body:has(.synhack-page.sh-v2) .site-footer .social-pill-link svg,
+body:has(.synhack-page.sh-v2) .site-footer .replay-video-btn span:first-child {
+  color: #d8ff3e;
+}
+
+body:has(.synhack-page.sh-v2) .site-footer .social-pill-link {
+  background: #1a1a1a;
+  border-color: rgba(255, 255, 255, 0.12);
+  border-radius: 6px;
+}
+
+body:has(.synhack-page.sh-v2) .site-footer .social-pill-link:hover {
+  background: #242424;
+  border-color: rgba(216, 255, 62, 0.42);
+  color: #f6f6f4;
+}
+
+body:has(.synhack-page.sh-v2) .site-footer .footer-bottom {
+  border-top-color: rgba(255, 255, 255, 0.09);
+}
+
+.synhack-page.sh-v2 .sh-qr-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(0.5rem, 2vw, 1rem);
+}
+
+.synhack-page.sh-v2 .sh-qr-download {
+  display: block;
+  width: min(100%, 28rem);
+  margin: 0 auto;
+  border-radius: var(--sh-radius-md);
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.synhack-page.sh-v2 .sh-qr-download:focus-visible {
+  outline: 3px solid #d8ff3e;
+  outline-offset: 4px;
+}
+
+.synhack-page.sh-v2 .sh-qr-download img {
+  display: block;
+  width: 100%;
+  height: auto;
+}

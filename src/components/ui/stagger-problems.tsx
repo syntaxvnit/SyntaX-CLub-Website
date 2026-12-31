@@ -1,29 +1,29 @@
 "use client";
-​
+
 import React, { useState, useEffect, useCallback } from "react";
 import { ChevronLeft, ChevronRight, Terminal } from "lucide-react";
 import { cn } from "@/lib/utils";
-​
+
 const SQRT_5000 = Math.sqrt(5000);
-​
+
 export interface ProblemStatement {
   number: number;
   title: string;
   description: string;
   sponsor?: string;
 }
-​
+
 interface InternalProblemItem extends ProblemStatement {
   tempId: number;
 }
-​
+
 interface ProblemCardProps {
   position: number;
   problem: InternalProblemItem;
   handleMove: (steps: number) => void;
   cardSize: number;
 }
-​
+
 const ProblemCard: React.FC<ProblemCardProps> = ({
   position,
   problem,
@@ -32,7 +32,7 @@ const ProblemCard: React.FC<ProblemCardProps> = ({
 }) => {
   const isCenter = position === 0;
   const formattedNumber = String(problem.number).padStart(2, "0");
-​
+
   return (
     <article
       role="button"
@@ -84,7 +84,7 @@ const ProblemCard: React.FC<ProblemCardProps> = ({
           height: 2,
         }}
       />
-​
+
       {/* Top row: Terminal icon + Problem kicker */}
       <div>
         <div className="mb-5 flex items-center justify-between pr-8">
@@ -104,7 +104,7 @@ const ProblemCard: React.FC<ProblemCardProps> = ({
           >
             <Terminal className="h-5 w-5" />
           </span>
-​
+
           <span
             className={cn(
               "font-mono text-xs font-bold tracking-[0.12em] uppercase",
@@ -115,7 +115,7 @@ const ProblemCard: React.FC<ProblemCardProps> = ({
             PROBLEM {formattedNumber}
           </span>
         </div>
-​
+
         {/* Title */}
         <h3
           className={cn(
@@ -126,7 +126,7 @@ const ProblemCard: React.FC<ProblemCardProps> = ({
         >
           {problem.title}
         </h3>
-​
+
         {/* Description */}
         <p
           className={cn(
@@ -137,7 +137,7 @@ const ProblemCard: React.FC<ProblemCardProps> = ({
           {problem.description}
         </p>
       </div>
-​
+
       {/* Bottom meta / sponsor footer */}
       <div
         className={cn(
@@ -170,12 +170,12 @@ const ProblemCard: React.FC<ProblemCardProps> = ({
     </article>
   );
 };
-​
+
 export interface StaggerProblemsProps {
   problems: ProblemStatement[];
   className?: string;
 }
-​
+
 function buildInitialOrder(problems: ProblemStatement[]): InternalProblemItem[] {
   if (problems.length === 0) return [];
   const centerIdx = Math.floor(problems.length / 2);
@@ -186,7 +186,7 @@ function buildInitialOrder(problems: ProblemStatement[]): InternalProblemItem[] 
     tempId: idx,
   }));
 }
-​
+
 export const StaggerProblems: React.FC<StaggerProblemsProps> = ({
   problems,
   className,
@@ -195,11 +195,11 @@ export const StaggerProblems: React.FC<StaggerProblemsProps> = ({
   const [problemsList, setProblemsList] = useState<InternalProblemItem[]>(() =>
     buildInitialOrder(problems)
   );
-​
+
   useEffect(() => {
     setProblemsList(buildInitialOrder(problems));
   }, [problems]);
-​
+
   const handleMove = useCallback((steps: number) => {
     if (steps === 0) return;
     setProblemsList((prev) => {
@@ -221,18 +221,18 @@ export const StaggerProblems: React.FC<StaggerProblemsProps> = ({
       return newList;
     });
   }, []);
-​
+
   useEffect(() => {
     const updateSize = () => {
       const { matches } = window.matchMedia("(min-width: 640px)");
       setCardSize(matches ? 380 : 300);
     };
-​
+
     updateSize();
     window.addEventListener("resize", updateSize);
     return () => window.removeEventListener("resize", updateSize);
   }, []);
-​
+
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "ArrowLeft") handleMove(-1);
@@ -241,12 +241,12 @@ export const StaggerProblems: React.FC<StaggerProblemsProps> = ({
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [handleMove]);
-​
+
   if (problemsList.length === 0) return null;
-​
+
   const centerIdx = Math.floor(problemsList.length / 2);
   const activeProblem = problemsList[centerIdx];
-​
+
   return (
     <div
       className={cn(
@@ -266,7 +266,7 @@ export const StaggerProblems: React.FC<StaggerProblemsProps> = ({
             "radial-gradient(circle at 50% 42%, rgba(216, 255, 62, 0.12), transparent 52%)",
         }}
       />
-​
+
       {problemsList.map((problem, index) => {
         const position = index - centerIdx;
         return (
@@ -279,7 +279,7 @@ export const StaggerProblems: React.FC<StaggerProblemsProps> = ({
           />
         );
       })}
-​
+
       {/* Bottom controls: Prev / Counter / Next */}
       <div className="absolute bottom-5 left-1/2 z-20 flex -translate-x-1/2 items-center gap-3">
         <button
@@ -294,7 +294,7 @@ export const StaggerProblems: React.FC<StaggerProblemsProps> = ({
         >
           <ChevronLeft className="h-6 w-6" />
         </button>
-​
+
         <span
           className="min-w-[74px] text-center text-xs font-bold tracking-[0.14em] text-[#9a9a96] tabular-nums"
           style={{ fontFamily: "'Space Grotesk', monospace" }}
@@ -303,7 +303,7 @@ export const StaggerProblems: React.FC<StaggerProblemsProps> = ({
           {String(activeProblem.number).padStart(2, "0")} /{" "}
           {String(problemsList.length).padStart(2, "0")}
         </span>
-​
+
         <button
           type="button"
           onClick={() => handleMove(1)}

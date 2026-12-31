@@ -8,9 +8,12 @@ dist/
 .astro/
 
 # Environment files
-.env
+
 .env.production
 .env.local
+.env
+.env.*
+!.env.example
 
 # OS files
 .DS_Store

@@ -14,6 +14,21 @@ type RegistrationPayload = {
   hostel3: string;
   hostel4: string;
 
+  room1: string;
+  room2: string;
+  room3: string;
+  room4: string;
+
+  year1: string;
+  year2: string;
+  year3: string;
+  year4: string;
+
+  gender1: string;
+  gender2: string;
+  gender3: string;
+  gender4: string;
+
   year: string;
   allFirstYear: string;
 
@@ -35,7 +50,8 @@ type AppsScriptMessage = {
   registrationId?: string;
 };
 
-const SCRIPT_URL = "YOUR_APPS_SCRIPT_WEB_APP_URL";
+const SCRIPT_URL =
+  import.meta.env.PUBLIC_APPS_SCRIPT_URL || "";
 
 const MAX_FILE_SIZE = 2 * 1024 * 1024;
 
@@ -44,6 +60,12 @@ const ALLOWED_TYPES = [
   "image/jpeg",
   "image/webp"
 ];
+
+const PAYMENT_QR_CODES: Record<number, string> = {
+  2: "/synhack/payment-qr-2.png",
+  3: "/synhack/payment-qr-3.png",
+  4: "/synhack/payment-qr-4.png"
+};
 
 export function initRegistrationForm(): void {
   const form = document.querySelector<HTMLFormElement>(
@@ -60,14 +82,23 @@ export function initRegistrationForm(): void {
   const memberInputs = Array.from(
     document.querySelectorAll<HTMLInputElement>("[name^='member']")
   );
-  const hostelBlocks = Array.from(
-    document.querySelectorAll<HTMLElement>("[data-hostel-block]")
+  const memberHostelBlocks = Array.from(
+    document.querySelectorAll<HTMLElement>("[data-member-hostel]")
   );
   const hostelInputs = Array.from(
-    document.querySelectorAll<HTMLInputElement>("[name^='hostel']")
+    document.querySelectorAll<HTMLSelectElement>("[name^='hostel']")
   );
-  const hostelSection = document.querySelector<HTMLElement>(
-    "#hostelSection"
+  const roomInputs = Array.from(
+    document.querySelectorAll<HTMLInputElement>("[name^='room']")
+  );
+  const yearInputs = Array.from(
+    document.querySelectorAll<HTMLSelectElement>("[name^='year']")
+  );
+  const genderInputs = Array.from(
+    document.querySelectorAll<HTMLSelectElement>("[name^='gender']")
+  );
+  const memberAcademicBlocks = Array.from(
+    document.querySelectorAll<HTMLElement>("[data-member-academic]")
   );
   const firstYearChoices = Array.from(
     document.querySelectorAll<HTMLInputElement>("[name='allFirstYear']")
@@ -87,6 +118,14 @@ export function initRegistrationForm(): void {
 
   const screenshot = document.querySelector<HTMLInputElement>(
     "#screenshot"
+  );
+
+  const paymentQrCode = document.querySelector<HTMLImageElement>(
+    "#paymentQrCode"
+  );
+
+  const paymentQrDownload = document.querySelector<HTMLAnchorElement>(
+    "#paymentQrDownload"
   );
 
   const preview = document.querySelector<HTMLDivElement>(
@@ -136,9 +175,10 @@ export function initRegistrationForm(): void {
   if (
     !form ||
     !teamSize ||
-    !hostelSection ||
     !progressFill ||
     !stepCaption ||
+    !paymentQrCode ||
+    !paymentQrDownload ||
     stepPanels.length !== 3 ||
     progressSteps.length !== 3 ||
     !screenshot ||
@@ -158,9 +198,10 @@ export function initRegistrationForm(): void {
   }
 
   let previewUrl: string | null = null;
-  let submitting = false;
-  let responseTimer = 0;
-  let activeStep = 0;
+let submitting = false;
+let responseTimer = 0;
+let activeStep = 0;
+let pendingRegistrationId = "";
 
   // Display success or error messages.
   const showMessage = (
@@ -172,27 +213,75 @@ export function initRegistrationForm(): void {
   };
 
   const updateFirstYearFields = () => {
-    const allFirstYear = firstYearChoices.find((choice) => choice.checked)?.value === "yes";
-    hostelSection.hidden = !allFirstYear;
+    const selectedFirstYearChoice = firstYearChoices.find((choice) => choice.checked);
+    const hasAnswered = Boolean(selectedFirstYearChoice);
+    const allFirstYear = selectedFirstYearChoice?.value === "yes";
+    const activeTeamSize = Number(teamSize.value);
 
-    hostelInputs.forEach((input) => {
-      const memberNumber = Number(input.name.replace("hostel", ""));
-      const isActive = allFirstYear && memberNumber <= Number(teamSize.value);
-      const block = hostelBlocks.find(
-        (item) => Number(item.dataset.hostelBlock) === memberNumber
+    for (let memberNumber = 1; memberNumber <= 4; memberNumber += 1) {
+      const isActive = memberNumber <= activeTeamSize;
+      const yearInput = yearInputs.find((input) => input.name === `year${memberNumber}`);
+      const genderInput = genderInputs.find((input) => input.name === `gender${memberNumber}`);
+      const hostelInput = hostelInputs.find((input) => input.name === `hostel${memberNumber}`);
+      const roomInput = roomInputs.find((input) => input.name === `room${memberNumber}`);
+      const academicBlock = memberAcademicBlocks.find(
+        (block) => Number(block.dataset.memberAcademic) === memberNumber
+      );
+      const memberHostelBlock = memberHostelBlocks.find(
+        (block) => Number(block.dataset.memberHostel) === memberNumber
       );
 
-      if (block) block.hidden = !isActive;
-      input.disabled = !isActive;
-      input.required = isActive;
+      if (academicBlock) academicBlock.hidden = !isActive || !hasAnswered;
 
-      if (!isActive) input.value = "";
-    });
+      if (yearInput) {
+        if (allFirstYear && isActive) yearInput.value = "1st Year";
+        yearInput.disabled = !isActive || !hasAnswered || allFirstYear;
+        yearInput.required = isActive && hasAnswered;
+
+        if (!isActive) yearInput.value = "";
+      }
+
+      if (genderInput) {
+        genderInput.disabled = !isActive || !hasAnswered;
+        genderInput.required = isActive && hasAnswered;
+
+        if (!isActive) genderInput.value = "";
+      }
+
+      const needsHostel = isActive && Boolean(
+        allFirstYear ||
+        yearInput?.value === "1st Year" ||
+        genderInput?.value === "Female"
+      );
+
+      if (memberHostelBlock) memberHostelBlock.hidden = !needsHostel;
+      if (hostelInput) {
+        hostelInput.disabled = !needsHostel;
+        hostelInput.required = needsHostel;
+
+        if (!needsHostel) hostelInput.value = "";
+      }
+      if (roomInput) {
+        roomInput.disabled = !needsHostel;
+        roomInput.required = needsHostel;
+
+        if (!needsHostel) roomInput.value = "";
+      }
+    }
   };
 
   // Show only the selected number of teammates and their matching hostel fields.
   const updateTeamSize = () => {
     const size = Number(teamSize.value);
+    const qrCodePath = PAYMENT_QR_CODES[size];
+    paymentQrCode.src = qrCodePath;
+    paymentQrCode.alt = `UPI payment QR code for a team of ${size} members`;
+    paymentQrDownload.href = qrCodePath;
+    paymentQrDownload.download = `syntax-payment-qr-${size}-members.png`;
+    paymentQrDownload.setAttribute(
+      "aria-label",
+      `Download the payment QR code for a ${size}-member team`
+    );
 
     memberInputs.forEach((input) => {
       const memberNumber = Number(input.name.replace("member", ""));
@@ -213,7 +302,18 @@ export function initRegistrationForm(): void {
 
   teamSize.addEventListener("change", updateTeamSize);
   firstYearChoices.forEach((choice) => {
-    choice.addEventListener("change", updateFirstYearFields);
+    choice.addEventListener("change", () => {
+      if (choice.value === "no") {
+        yearInputs.forEach((input) => {
+          input.value = "";
+        });
+      }
+
+      updateFirstYearFields();
+    });
+  });
+  [...yearInputs, ...genderInputs].forEach((input) => {
+    input.addEventListener("change", updateFirstYearFields);
   });
 
   updateTeamSize();
@@ -294,6 +394,12 @@ export function initRegistrationForm(): void {
 
   // Validate and preview the selected screenshot.
   screenshot.addEventListener("change", () => {
+    if (screenshot.files && screenshot.files.length > 1) {
+      clearPreview();
+      showMessage("Upload only one payment screenshot.", "error");
+      return;
+    }
+
     const file = screenshot.files?.[0];
 
     if (!file) return;
@@ -388,46 +494,71 @@ export function initRegistrationForm(): void {
   };
 
   // Receive response from Google Apps Script.
-  window.addEventListener(
-    "message",
-    (event: MessageEvent<AppsScriptMessage>) => {
-      const data = event.data;
+window.addEventListener(
+  "message",
+  (event: MessageEvent<AppsScriptMessage>) => {
 
-      if (
-        !data ||
-        data.source !== "syntax-registration" ||
-        !submitting
-      ) {
-        return;
-      }
+    // Accept the response from Google Apps Script.
+    const trustedOrigin =
+      event.origin === "https://script.google.com" ||
+      event.origin.endsWith(".googleusercontent.com");
 
-      window.clearTimeout(responseTimer);
-
-      setSubmitting(false);
-
-      if (data.success) {
-        showMessage(
-          `Registration submitted successfully. Registration ID: ${
-            data.registrationId || "generated"
-          }. Payment status: Pending.`,
-          "success"
-        );
-
-        form.reset();
-
-        updateTeamSize();
-
-        setActiveStep(0);
-
-        clearPreview();
-      } else {
-        showMessage(
-          data.message || "Submission failed. Please try again.",
-          "error"
-        );
-      }
+    if (!trustedOrigin) {
+      return;
     }
-  );
+
+    const data = event.data;
+
+    if (
+      !data ||
+      data.source !== "syntax-registration" ||
+      !submitting
+    ) {
+      return;
+    }
+
+    // Ignore responses belonging to another submission.
+    if (
+      data.registrationId &&
+      data.registrationId !== pendingRegistrationId
+    ) {
+      return;
+    }
+
+    window.clearTimeout(responseTimer);
+
+    setSubmitting(false);
+
+    pendingRegistrationId = "";
+
+    if (data.success) {
+
+      showMessage(
+        `Registration submitted successfully. Registration ID: ${
+          data.registrationId || "generated"
+        }. Payment status: Pending.`,
+        "success"
+      );
+
+      form.reset();
+
+      updateTeamSize();
+
+      setActiveStep(0);
+
+      clearPreview();
+
+    } else {
+
+      showMessage(
+        data.message || "Submission failed. Please try again.",
+        "error"
+      );
+
+    }
+
+  }
+);
 
   // Handle form submission.
   form.addEventListener("submit", async (event) => {
@@ -443,9 +574,7 @@ export function initRegistrationForm(): void {
       return;
     }
 
-    if (
-      SCRIPT_URL === "YOUR_APPS_SCRIPT_WEB_APP_URL"
-    ) {
+    if (!/^https:\/\/script\.google\.com\/macros\/s\/[^/]+\/exec$/.test(SCRIPT_URL)) {
       showMessage(
         "Add your deployed Google Apps Script Web App URL in registration.ts before accepting registrations.",
         "error"
@@ -459,6 +588,7 @@ export function initRegistrationForm(): void {
     const file = screenshot.files?.[0];
 
     if (
+      screenshot.files?.length !== 1 ||
       !file ||
       !ALLOWED_TYPES.includes(file.type) ||
       file.size > MAX_FILE_SIZE
@@ -528,6 +658,21 @@ export function initRegistrationForm(): void {
 
         hostel4: String(values.get("hostel4") || "").trim(),
 
+        room1: String(values.get("room1") || "").trim(),
+        room2: String(values.get("room2") || "").trim(),
+        room3: String(values.get("room3") || "").trim(),
+        room4: String(values.get("room4") || "").trim(),
+
+        year1: yearInputs.find((input) => input.name === "year1")?.value || "",
+        year2: yearInputs.find((input) => input.name === "year2")?.value || "",
+        year3: yearInputs.find((input) => input.name === "year3")?.value || "",
+        year4: yearInputs.find((input) => input.name === "year4")?.value || "",
+
+        gender1: genderInputs.find((input) => input.name === "gender1")?.value || "",
+        gender2: genderInputs.find((input) => input.name === "gender2")?.value || "",
+        gender3: genderInputs.find((input) => input.name === "gender3")?.value || "",
+        gender4: genderInputs.find((input) => input.name === "gender4")?.value || "",
+
         year: values.get("allFirstYear") === "yes" ? "1st Year" : "Other",
         allFirstYear: String(values.get("allFirstYear") || ""),
 
@@ -551,7 +696,7 @@ export function initRegistrationForm(): void {
 
         screenshotBase64: await readBase64(file)
       };
-
+      pendingRegistrationId = payload.registrationId;
       // Create a hidden form to submit data to Apps Script.
       const postForm = document.createElement("form");
 
@@ -586,6 +731,7 @@ export function initRegistrationForm(): void {
       responseTimer = window.setTimeout(() => {
         if (submitting) {
           setSubmitting(false);
+          pendingRegistrationId = "";
 
           showMessage(
             "No response received. Check your connection. If the row was already added, do not resubmit with the same transaction number.",
@@ -596,7 +742,7 @@ export function initRegistrationForm(): void {
 
     } catch (error) {
       setSubmitting(false);
-
+      pendingRegistrationId = "";
       showMessage(
         error instanceof Error
           ? error.message
