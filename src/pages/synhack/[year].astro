@@ -126,7 +126,7 @@ const [themeBefore, themeAfter] = hasThemeSplit
           {edition.year === '2025' ? (
             <>
               <CylinderCarousel
-                client:load
+                client:visible
                 items={galleryImages.map((image, idx) => ({
                   src: image,
                   alt: `${edition.edition} event photo ${idx + 1}`,
@@ -413,7 +413,6 @@ const [themeBefore, themeAfter] = hasThemeSplit
     transition:
       opacity 0.68s var(--ease-out-expo) var(--delay, 0ms),
       transform 0.72s var(--ease-out-expo) var(--delay, 0ms);
-    will-change: opacity, transform;
   }
 
   .sh-v2-archive .sh-reveal.is-visible {

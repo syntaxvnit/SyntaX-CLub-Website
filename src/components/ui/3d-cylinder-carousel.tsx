@@ -369,6 +369,8 @@ export function CylinderCarousel({
                 src={carouselItem.src}
                 alt={carouselItem.alt}
                 draggable={false}
+                loading="lazy"
+                decoding="async"
                 className="pointer-events-none h-full w-full object-cover"
               />
               <span

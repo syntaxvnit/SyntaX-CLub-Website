@@ -27,6 +27,20 @@ import "../styles/synhack-theme.css";
           </p>
         </header>
 
+        <section class="sh-reg-instructions" aria-labelledby="registration-instructions-title">
+          <h2 id="registration-instructions-title">Registration instructions</h2>
+          <ol>
+            <li>
+              <span class="sh-reg-instruction-number" aria-hidden="true">1.</span>
+              <span>Only one registration is allowed per team.</span>
+            </li>
+            <li>
+              <span class="sh-reg-instruction-number" aria-hidden="true">2.</span>
+              <span>Please ensure that all the information below is accurate. The SyntaX team will verify it.</span>
+            </li>
+          </ol>
+        </section>
+
         <div class="sh-reg-layout">
 
           <!-- REGISTRATION FORM -->
@@ -82,7 +96,7 @@ import "../styles/synhack-theme.css";
                 <div class="sh-field">
                   <label for="teamSize">Team size <span>*</span></label>
                   <select id="teamSize" name="teamSize" class="sh-select" required>
-                    <option value="1">1 member</option>
+
                     <option value="2">2 members</option>
                     <option value="3">3 members</option>
                     <option value="4">4 members</option>
@@ -102,6 +116,20 @@ import "../styles/synhack-theme.css";
                   />
                 </div>
 
+                <fieldset class="sh-first-year-field">
+                  <legend>Are all team members first-year students? <span>*</span></legend>
+                  <div class="sh-radio-options">
+                    <label class="sh-radio-option">
+                      <input type="radio" name="allFirstYear" value="yes" required />
+                      <span>Yes, everyone is a first-year</span>
+                    </label>
+                    <label class="sh-radio-option">
+                      <input type="radio" name="allFirstYear" value="no" required />
+                      <span>No, our team includes other years</span>
+                    </label>
+                  </div>
+                </fieldset>
+
                 <div class="sh-reg-members">
                   {[1, 2, 3, 4].map((memberNumber) => (
                     <div class="sh-member-block" data-member-block={memberNumber} hidden={memberNumber > 1}>
@@ -118,40 +146,67 @@ import "../styles/synhack-theme.css";
                           required={memberNumber === 1}
                         />
                       </div>
-                    </div>
-                  ))}
-                </div>
-
-                <fieldset class="sh-first-year-field">
-                  <legend>Are all team members first-year students? <span>*</span></legend>
-                  <div class="sh-radio-options">
-                    <label class="sh-radio-option">
-                      <input type="radio" name="allFirstYear" value="yes" required />
-                      <span>Yes, everyone is a first-year</span>
-                    </label>
-                    <label class="sh-radio-option">
-                      <input type="radio" name="allFirstYear" value="no" required />
-                      <span>No, our team includes other years</span>
-                    </label>
-                  </div>
-                </fieldset>
-
-                <div class="sh-hostel-section" id="hostelSection" hidden>
-                  <div class="sh-reg-step-heading">
-                    <span class="sh-step-caption sh-step-caption--violet">FIRST-YEAR TEAM</span>
-                    <p class="sh-subhead-desc">Since everyone is a first-year, add each teammate’s hostel number.</p>
-                  </div>
-                  {[1, 2, 3, 4].map((memberNumber) => (
-                    <div class="sh-field" data-hostel-block={memberNumber} hidden={memberNumber > 1}>
-                      <label for={`hostel${memberNumber}`}>Member {memberNumber} hostel number <span>*</span></label>
-                      <input
-                        id={`hostel${memberNumber}`}
-                        name={`hostel${memberNumber}`}
-                        type="text"
-                        maxlength="100"
-                        placeholder="Enter hostel number"
-                        class="sh-input"
-                      />
+                      <div class="sh-member-details-grid" data-member-academic={memberNumber} hidden>
+                        <div class="sh-field">
+                          <label for={`year${memberNumber}`}>Year <span>*</span></label>
+                          <select
+                            id={`year${memberNumber}`}
+                            name={`year${memberNumber}`}
+                            class="sh-select"
+                            required
+                            disabled={memberNumber > 1}
+                          >
+                            <option value="">Select year</option>
+                            <option value="1st Year">1st Year</option>
+                            <option value="2nd Year">2nd Year</option>
+                            <option value="3rd Year">3rd Year</option>
+                            <option value="4th Year">4th Year</option>
+                          </select>
+                        </div>
+                        <div class="sh-field">
+                          <label for={`gender${memberNumber}`}>Gender <span>*</span></label>
+                          <select
+                            id={`gender${memberNumber}`}
+                            name={`gender${memberNumber}`}
+                            class="sh-select"
+                            required
+                            disabled={memberNumber > 1}
+                          >
+                            <option value="">Select gender</option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                          </select>
+                        </div>
+                      </div>
+                      <div class="sh-member-hostel-grid" data-member-hostel={memberNumber} hidden>
+                        <div class="sh-field">
+                          <label for={`hostel${memberNumber}`}>Hostel <span>*</span></label>
+                          <select
+                            id={`hostel${memberNumber}`}
+                            name={`hostel${memberNumber}`}
+                            class="sh-select"
+                            disabled
+                          >
+                            <option value="">Select hostel</option>
+                            <option value="(GH-1) - Kalpana Chawla">(GH-1) - Kalpana Chawla</option>
+                            <option value="(GH-2) - Dr. Anandi Gopal Joshi">(GH-2) - Dr. Anandi Gopal Joshi</option>
+                            <option value="(HB-6) - C. V. Raman">(HB-6) - C. V. Raman</option>
+                            <option value="(HB-8) - J.C. Bose">(HB-8) - J.C. Bose</option>
+                          </select>
+                        </div>
+                        <div class="sh-field">
+                          <label for={`room${memberNumber}`}>Room number <span>*</span></label>
+                          <input
+                            id={`room${memberNumber}`}
+                            name={`room${memberNumber}`}
+                            type="text"
+                            maxlength="30"
+                            placeholder="Enter room number"
+                            class="sh-input"
+                            disabled
+                          />
+                        </div>
+                      </div>
                     </div>
                   ))}
                 </div>
@@ -247,26 +302,19 @@ import "../styles/synhack-theme.css";
                 </div>
 
               <div class="sh-qr-box">
-                <div class="sh-qr-copy">
-                  <span class="sh-step-caption">SCAN &amp; PAY</span>
-
-                  <strong class="sh-qr-title">Pay using any UPI app</strong>
-
-                  <span class="sh-qr-hint">
-                    Open your UPI app and scan the code.
-                  </span>
-
-                  <p class="sh-qr-note">
-                    SyntaX payment QR code
-                  </p>
-                </div>
-
-                <div class="sh-qr-frame">
+                <a
+                  id="paymentQrDownload"
+                  class="sh-qr-download"
+                  href="/synhack/payment-qr-2.png"
+                  download="syntax-payment-qr-2-members.png"
+                  aria-label="Download the payment QR code for a two-member team"
+                >
                   <img
-                    src="/qr-code.png"
-                    alt="SyntaX event payment UPI QR code"
+                    id="paymentQrCode"
+                    src="/synhack/payment-qr-2.png"
+                    alt="Payment QR code for a two-member team"
                   />
-                </div>
+                </a>
               </div>
 
               <div class="sh-field">
@@ -320,7 +368,7 @@ import "../styles/synhack-theme.css";
                   </span>
 
                   <span class="sh-upload-sub" id="uploadSub">
-                    PNG, JPG or WEBP · Maximum 2 MB
+                    One PNG, JPG or WEBP · Maximum 2 MB
                   </span>
                 </label>
 
@@ -426,8 +474,8 @@ import "../styles/synhack-theme.css";
                     <strong>Provide hostel details</strong>
 
                     <small>
-                      Hostel numbers are requested when every teammate
-                      is a first-year student.
+                      Hostel details are required for first-year or
+                      female teammates.
                     </small>
                   </span>
                 </li>
