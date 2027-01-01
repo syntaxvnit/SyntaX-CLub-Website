@@ -401,10 +401,11 @@ function destination(dir: number) {
   const p = pages[path];
   if (path === "/contents") return dir < 0 ? "/" : "/about";
   if (!p.entries && path !== "/" && path !== "/about") {
-    if (dir < 0) return source || p.section;
     const siblings =
       pages[source.startsWith(p.section) ? source : p.section]?.entries || [];
     const n = siblings.findIndex((entry) => entry.path === path);
+    if (dir < 0)
+      return (n > 0 ? siblings[n - 1]?.path : undefined) || source || p.section;
     return (
       siblings[n + 1]?.path ||
       sequence[(sequence.indexOf(p.section) + 1) % sequence.length]
@@ -429,12 +430,18 @@ function controls() {
     else a.removeAttribute("aria-current");
   });
   if (!p.entries && path !== "/" && path !== "/about") {
-    prev.querySelector("span")!.textContent = "Back";
+    const isProfile = p.section === "/council" || p.section === "/alumni";
+    prev.querySelector("span")!.textContent =
+      pages[destination(-1)].section === p.section &&
+      !pages[destination(-1)].entries
+        ? isProfile
+          ? "Previous profile"
+          : "Previous story"
+        : "Back";
     if (pages[destination(1)].section === p.section)
-      next.querySelector("span")!.textContent =
-        p.section === "/council" || p.section === "/alumni"
-          ? "Next profile"
-          : "Next story";
+      next.querySelector("span")!.textContent = isProfile
+        ? "Next profile"
+        : "Next story";
   }
 }
 type Curl = ReturnType<typeof curl>;
