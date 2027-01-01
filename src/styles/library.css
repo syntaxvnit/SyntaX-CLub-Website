@@ -45,13 +45,6 @@
   background: var(--red);
   color: white;
 }
-.library .mast .coverCredits {
-  background: transparent;
-  color: var(--ink);
-  padding: 0.4em;
-  font-size: 12px;
-  text-decoration: underline;
-}
 .mast {border-bottom: 1px solid; padding-bottom: 1.5dvh;}
 .story:hover h2,
 .library button:hover:not(:disabled) {
@@ -251,7 +244,7 @@
     padding: 0.6em 0.75em;
   }
   .mast .links,
-  .mast > a:not(.coverCredits) {
+  .mast > a {
     order: 3;
   }
   .spreadGrid,

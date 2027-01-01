@@ -54,15 +54,8 @@ function card(e: Entry, archive: boolean) {
 
 export function library(p: Page, extra: string) {
   const section = p.section;
-  const journal = section === "/blogs";
-  const strap = journal
-    ? "The developer’s gazette"
-    : section === "/events"
-      ? "Campus noticeboard"
-      : "Where are they now?";
   return `<section class="library" data-section="${section}">
-    <div class="mast"><div><small>${strap}</small><h1>${p.title}</h1></div>${extra}
-      ${section === "/events" ? '<a class="coverCredits" href="/print/events/credits.html">Image credits</a>' : ""}
+    <div class="mast"><div>${section === "/alumni" ? "<small>Where are they now?</small>" : ""}<h1>${p.title}</h1></div>${extra}
       <button class="mode" type="button"></button></div>
     <div class="shelf"></div>
     <div class="pagination"><div class="track"></div>
