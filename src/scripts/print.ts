@@ -679,6 +679,7 @@ document.addEventListener("keydown", (e) => {
 });
 interface Drag {
   id: number;
+  touch: boolean;
   x: number;
   y: number;
   lastX: number;
@@ -706,6 +707,7 @@ book.addEventListener("pointerdown", (e) => {
     return;
   drag = {
     id: e.pointerId,
+    touch: e.pointerType !== "mouse",
     x: e.clientX,
     y: e.clientY,
     lastX: e.clientX,
@@ -718,20 +720,40 @@ book.addEventListener("pointerdown", (e) => {
     url: "",
   };
 });
+book.addEventListener(
+  "touchmove",
+  (e) => {
+    const d = drag;
+    if (!d || !d.touch || e.touches.length !== 1) return;
+    if (d.dir) {
+      e.preventDefault();
+      return;
+    }
+    const dx = d.x - e.touches[0].clientX;
+    const dy = d.y - e.touches[0].clientY;
+    if (Math.abs(dx) >= 5 && Math.abs(dy) <= Math.abs(dx) * 1.15) {
+      e.preventDefault();
+    }
+  },
+  { passive: false },
+);
 book.addEventListener("pointermove", (e) => {
   const d = drag;
   if (!d || d.id !== e.pointerId) return;
   const dx = d.x - e.clientX,
     dy = d.y - e.clientY;
   if (!d.dir) {
-    if (Math.abs(dx) < 9) return;
+    const minDx = d.touch ? 6 : 9;
+    const maxSlope = d.touch ? 1.15 : 0.85;
+    if (Math.abs(dx) < minDx) return;
     if (
-      Math.abs(dy) > Math.abs(dx) * 0.85 ||
-      window.getSelection()?.toString()
+      Math.abs(dy) > Math.abs(dx) * maxSlope ||
+      (!d.touch && window.getSelection()?.toString())
     ) {
       drag = undefined;
       return;
     }
+    if (d.touch) window.getSelection()?.removeAllRanges();
     d.dir = Math.sign(dx);
     d.url = destination(d.dir);
     book.setPointerCapture(e.pointerId);
@@ -769,10 +791,14 @@ function release(e: PointerEvent) {
   }
   book.classList.remove("dragging");
   const velocity = e.timeStamp - d.lastTime < 100 ? d.speed : 0;
+  const minProgress = d.touch ? 0.085 : 0.13;
+  const flickProgress = d.touch ? 0.02 : 0.025;
+  const flickVelocity = d.touch ? 0.25 : 0.42;
   const finish =
     e.type === "pointerup" &&
     velocity > -0.45 &&
-    (d.progress > 0.13 || (d.progress > 0.025 && velocity > 0.42));
+    (d.progress > minProgress ||
+      (d.progress > flickProgress && velocity > flickVelocity));
   const done = () => {
     active = undefined;
     drag = undefined;

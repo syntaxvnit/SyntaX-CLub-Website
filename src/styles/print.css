@@ -489,6 +489,7 @@ header {
 #book.dragging {
   cursor: grabbing;
   user-select: none;
+  touch-action: none;
 }
 .turning,
 .curl-paper,
