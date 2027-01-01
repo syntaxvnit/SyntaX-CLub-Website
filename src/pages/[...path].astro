@@ -2,6 +2,7 @@
 import { journal } from '../data/blogs';
 import { artUrl, pages } from '../data/issue';
 import '../styles/print.css';
+import '../styles/lettering.css';
 import PrintBrand from '../components/PrintBrand.astro';
 export function getStaticPaths(){
  const paths = Object.keys(pages).filter(path => !pages[path].post);
