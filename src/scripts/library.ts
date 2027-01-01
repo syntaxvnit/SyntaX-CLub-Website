@@ -140,6 +140,8 @@ export function bindLibrary(sheet: HTMLElement, params: URLSearchParams) {
       .style.setProperty("--progress", ((page + 1) / total) * 100 + "%");
     prev.disabled = !page;
     next.disabled = page === total - 1;
+    root!.dataset.canPrev = String(!archive && !prev.disabled);
+    root!.dataset.canNext = String(!archive && !next.disabled);
     if (!first && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
       if (direction)
         shelf.animate(
@@ -182,18 +184,44 @@ export function bindLibrary(sheet: HTMLElement, params: URLSearchParams) {
       delta = NaN;
     }
   };
-  let start: number | undefined;
+  let start: { x: number; y: number; captured: boolean } | undefined;
   shelf.onpointerdown = (e) => {
-    if (!archive && e.isPrimary && !e.button) start = e.clientX;
+    if (!archive && e.isPrimary && !e.button)
+      start = { x: e.clientX, y: e.clientY, captured: false };
   };
+  shelf.addEventListener(
+    "touchmove",
+    (e) => {
+      if (!start || archive || e.touches.length !== 1) return;
+      const dx = start.x - e.touches[0].clientX;
+      const dy = start.y - e.touches[0].clientY;
+      const dir = Math.sign(dx);
+      const canTurn =
+        dir !== 0 && !(dir < 0 ? prev : next).disabled;
+      if (canTurn && Math.abs(dx) >= 3 && Math.abs(dy) <= Math.abs(dx) * 1.15) {
+        e.preventDefault();
+      }
+    },
+    { passive: false },
+  );
   shelf.onpointermove = (e) => {
-    if (
-      start !== undefined &&
-      e.buttons &&
-      Math.abs(start - e.clientX) > 10 &&
-      e.isPrimary
-    )
+    if (!start || !e.buttons || !e.isPrimary) return;
+    const dx = start.x - e.clientX;
+    const dy = start.y - e.clientY;
+    if (!start.captured) {
+      if (Math.abs(dx) < 8) return;
+      if (Math.abs(dy) > Math.abs(dx) * 1.15) {
+        start = undefined;
+        return;
+      }
+      const dir = Math.sign(dx);
+      if ((dir < 0 ? prev : next).disabled) {
+        start = undefined;
+        return;
+      }
+      start.captured = true;
       shelf.setPointerCapture(e.pointerId);
+    }
   };
   shelf.onlostpointercapture = (e) => {
     if (e.target === shelf) start = undefined;
@@ -202,8 +230,8 @@ export function bindLibrary(sheet: HTMLElement, params: URLSearchParams) {
     start = undefined;
   };
   shelf.onpointerup = (e) => {
-    if (start !== undefined && Math.abs(start - e.clientX) > 38)
-      turn(Math.sign(start - e.clientX));
+    if (start && Math.abs(start.x - e.clientX) > 38)
+      turn(Math.sign(start.x - e.clientX));
     start = undefined;
   };
   root.addEventListener("resizeShelf", () => draw(0, true));

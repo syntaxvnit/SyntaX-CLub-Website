@@ -687,6 +687,7 @@ document.addEventListener("keydown", (e) => {
 interface Drag {
   id: number;
   touch: boolean;
+  target: Element | null;
   x: number;
   y: number;
   lastX: number;
@@ -704,17 +705,19 @@ let suppressClick = false;
 book.addEventListener("dragstart", (event) => event.preventDefault());
 book.addEventListener("pointerdown", (e) => {
   suppressClick = false;
+  const target = e.target as Element | null;
   if (
     !e.isPrimary ||
     e.button !== 0 ||
     active ||
     notes.open ||
-    (e.target as Element).closest("input,select,button,.library,.achievementList")
+    target?.closest("input,select,button")
   )
     return;
   drag = {
     id: e.pointerId,
     touch: e.pointerType !== "mouse",
+    target,
     x: e.clientX,
     y: e.clientY,
     lastX: e.clientX,
@@ -738,7 +741,7 @@ book.addEventListener(
     }
     const dx = d.x - e.touches[0].clientX;
     const dy = d.y - e.touches[0].clientY;
-    if (Math.abs(dx) >= 5 && Math.abs(dy) <= Math.abs(dx) * 1.15) {
+    if (Math.abs(dx) >= 3 && Math.abs(dy) <= Math.abs(dx) * 1.15) {
       e.preventDefault();
     }
   },
@@ -760,8 +763,18 @@ book.addEventListener("pointermove", (e) => {
       drag = undefined;
       return;
     }
+    const dir = Math.sign(dx);
+    const lib = d.target?.closest(".shelf")?.closest<HTMLElement>(".library");
+    if (
+      lib &&
+      ((dir > 0 && lib.dataset.canNext === "true") ||
+        (dir < 0 && lib.dataset.canPrev === "true"))
+    ) {
+      drag = undefined;
+      return;
+    }
     if (d.touch) window.getSelection()?.removeAllRanges();
-    d.dir = Math.sign(dx);
+    d.dir = dir;
     d.url = destination(d.dir);
     book.setPointerCapture(e.pointerId);
     suppressClick = true;
