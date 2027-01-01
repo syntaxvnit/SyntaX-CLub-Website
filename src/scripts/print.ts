@@ -121,8 +121,109 @@ function contents() {
     `<div class="tiles contents">${pages["/contents"].entries!.map(({ path, title, art }, i) => `<a href="${path}">${frame(art)}<h2><small>[${i}]</small>${title}</h2></a>`).join("")}<a class="special" href="/synhack" target="_blank" rel="noopener"><h2><small>[${chapters.length}] ↗</small>SynHack ’27</h2></a></div>`
   );
 }
+const contactIcons: Record<string, string> = {
+  Email: '<path d="M3 5h18v14H3zM3 6l9 7 9-7"/>',
+  GitHub: '<path fill="currentColor" stroke="none" d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>',
+  LinkedIn: '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7.5 10.5v6.5m0-10v.2M12 17v-6.5m0 2.4c0-3.2 5-3.2 5 0V17"/>',
+  Instagram: '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17 7h.1"/>',
+};
+
 function about(p: Page) {
-  return `<div class="about"><div class="campus">${frame(p.art, p.artAlt)}<span>EST.<br>${siteConfig.establishedYear}</span></div><div class="manifesto"><small>ABOUT THE CLUB</small><h1>The coding club of VNIT Nagpur</h1><p>Students from every branch meet here to build software for campus, train for contests and experiment with AI.</p><div class="subjects">${["Development", "Algorithms", "AI"].map((s, i) => `<a href="${["/blogs/building-static-first-web-systems", "/blogs/demystifying-segment-trees-and-lazy-propagation", "/blogs/practical-rag-pipelines-vnit-documents"][i]}"><b>${s}</b></a>`).join("")}</div>${links(p)}</div></div>`;
+  return `<div class="about">
+    <header class="bugle-masthead">
+      <div class="bugle-logo"><img src="${escape(artUrl(p.art)!)}" alt="${escape(p.artAlt!)}" width="500" height="500" draggable="false"></div>
+      <div class="bugle-name"><h1>The SyntaX Bugle</h1><p>VNIT Nagpur · Est. ${siteConfig.establishedYear}</p></div>
+      <nav class="bugle-contacts" aria-label="Contact SyntaX">
+        ${p.links!.map(([name, url]) => `<a href="${escape(url)}" aria-label="${escape(name)}" ${url.startsWith("https:") ? 'target="_blank" rel="noopener"' : ""}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${contactIcons[name]}</svg><span>${escape(name)}</span></a>`).join("")}
+      </nav>
+    </header>
+    <div class="bugle-desk">
+      <section class="bugle-lead">
+        <div class="bugle-lead-copy">
+          <h2>The coding club for every branch</h2>
+          <p>From CSE to Mining, we learn the tech we love from students who love teaching it. That was the reason SyntaX started—students from every department building together, breaking production at 3 AM, and giving VNIT something to be proud of.</p>
+        </div>
+        <div class="bugle-board" aria-label="Club moodboard">
+          <figure class="bugle-polaroid p-sv">
+            <img src="/print/about/sv-panic.gif" alt="Silicon Valley Dinesh panicking before a demo" width="200" height="200" draggable="false">
+            <figcaption>30 mins to demo</figcaption>
+          </figure>
+          <figure class="bugle-polaroid p-3am">
+            <img src="/print/about/debug-3am.gif" alt="Animated doodle of a VNIT student coding at 3 AM with steaming chai" width="220" height="136" draggable="false">
+            <figcaption>works on my laptop</figcaption>
+          </figure>
+          <figure class="bugle-polaroid p-cosmos">
+            <img src="/print/about/cosmos-mindblown.gif" alt="Mind blown reaction when a non-CSE freshie solves DP" width="200" height="200" draggable="false">
+            <figcaption>Mining freshie vs DP</figcaption>
+          </figure>
+          <span class="bugle-sticker s-git" aria-hidden="true">GIT PUSH --FORCE</span>
+          <span class="bugle-sticker s-chai" aria-hidden="true">CHAI &gt; SLEEP</span>
+        </div>
+      </section>
+      <section class="bugle-workshops">
+        <div class="bugle-copy">
+          <h2>Workshops &amp; Building</h2>
+          <p>We run hands-on Web, App, AI &amp; Systems sessions where first-years build browser Snake, tackle Gemini challenges, and ship real campus tools like the Smart Quiz App—learning by building, not just slides.</p>
+        </div>
+        <div class="bugle-doodle" aria-hidden="true">
+          <svg viewBox="0 0 64 56" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="4" y="8" width="56" height="40" rx="4" fill="#fffdf6"/>
+            <line x1="4" y1="18" x2="60" y2="18"/>
+            <circle cx="11" cy="13" r="1.5" fill="#eb3825" stroke="none"/>
+            <circle cx="17" cy="13" r="1.5" fill="#ffda50" stroke="none"/>
+            <circle cx="23" cy="13" r="1.5" fill="#15803d" stroke="none"/>
+            <path d="M18 28l-6 5 6 5M46 28l6 5-6 5M35 25l-6 16" stroke="#286ad8"/>
+          </svg>
+        </div>
+      </section>
+      <section class="bugle-contests">
+        <div class="bugle-copy">
+          <h2>Code Clash &amp; CP</h2>
+          <p>Weekly algorithmic practice, peer code reviews, and ICPC prep lead into Code Clash—solo qualifiers followed by high-pressure team rounds where debugging together beats grinding alone.</p>
+        </div>
+        <figure class="bugle-polaroid bugle-polaroid-sm p-ac">
+          <img src="/print/about/code-clash-ac.gif" alt="Animated judge screen cycling from WA and TLE to AC" width="180" height="112" draggable="false">
+          <figcaption>WA #47 → AC!</figcaption>
+        </figure>
+      </section>
+      <section class="bugle-campus">
+        <div class="bugle-copy">
+          <h2>Campus Software &amp; OSS</h2>
+          <p>Beyond contests, we build real tools for VNIT—club portals, event platforms, and open-source utilities—giving students production experience, mentorship, and code reviews that last.</p>
+        </div>
+        <div class="bugle-stamp bugle-stamp-blue" aria-hidden="true">GIT<br>SHIPPED</div>
+      </section>
+      <section class="bugle-synhack">
+        <div class="bugle-copy">
+          <h2>SynHack &amp; Impact</h2>
+          <p>Our flagship 30-hour hackathon pushes teams to turn chaotic 3 AM ideas into working prototypes—fostering open-source contributions and campus software built for VNIT.</p>
+        </div>
+        <div class="bugle-stamp" aria-hidden="true">30 HRS<br>0 SLEEP</div>
+      </section>
+      <section class="bugle-weekends">
+        <div class="bugle-copy">
+          <h2>Game Weekends</h2>
+          <p>Low-pressure game nights and open hangouts let new joiners meet seniors, find teammates, and belong to the club before writing their first line of code.</p>
+        </div>
+        <figure class="bugle-polaroid bugle-polaroid-sm p-snake">
+          <img src="/print/about/snake-weekend.gif" alt="Animated retro Snake game chasing a bug" width="180" height="112" draggable="false">
+          <figcaption>GG · game night</figcaption>
+        </figure>
+      </section>
+      <section class="bugle-alumni">
+        <div class="bugle-note">
+          <h2>What We Strive For</h2>
+          <p>Turn curious students from every branch into confident builders—shipping real software, cracking GSoC &amp; ICPC, and keeping alumni plugged in to shape VNIT’s tech culture.</p>
+          <svg class="bugle-note-doodle" viewBox="0 0 36 28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 4L3 11l15 7 15-7-15-7z"/>
+            <path d="M9 14v6c0 2.5 4 4.5 9 4.5s9-2 9-4.5v-6"/>
+            <path d="M31 12v8"/>
+          </svg>
+        </div>
+      </section>
+    </div>
+    <p class="bugle-history" aria-label="Club names over time: WAGs, IDS, SyntaX">WAGs <span aria-hidden="true">›</span> IDS <span aria-hidden="true">›</span> SyntaX</p>
+  </div>`;
 }
 function achievementShelf(p: Page) {
   const cards = achievements.map((achievement) => {

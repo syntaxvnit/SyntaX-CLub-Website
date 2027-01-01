@@ -538,7 +538,6 @@ footer button {
 
 .tiles a:hover h2,
 .return:hover,
-.subjects a:hover,
 .links a:hover {
   color: #c93721;
 }
@@ -644,7 +643,6 @@ footer button {
   }
 }
 .tiles a,
-.subjects a,
 .visual {
   display: grid;
   min-height: 0;
@@ -652,7 +650,6 @@ footer button {
   gap: 1.2dvh;
 }
 .tiles h2,
-.manifesto h1,
 .results h2,
 article h2 {
   font: 500 clamp(22px, min(2.55vw, 4.4vh), 52px)/1.02 var(--serif);
@@ -660,7 +657,6 @@ article h2 {
   text-wrap: balance;
 }
 .tiles small,
-.manifesto small,
 .results small {
   display: block;
   font-weight: 700;
@@ -801,72 +797,10 @@ article h2 {
 .alumni h2 {
   font-size: 2.3vw;
 }
-.about {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 4vw;
-  height: 100%;
-  align-items: center;
-}
-.campus,
 .visual {
   height: 100%;
   position: relative;
   min-width: 0;
-}
-.campus .picture {
-  height: 100%;
-}
-.campus > span {
-  position: absolute;
-  bottom: 5%;
-  right: 5%;
-  background: #ffda50;
-  color: #141414;
-  padding: 0.85em;
-  border-radius: 50%;
-  font: 2.4vw/1 Heavy;
-  letter-spacing: -0.06em;
-  transform: rotate(-13deg);
-  text-align: center;
-}
-.manifesto {
-  display: flex;
-  flex-direction: column;
-  align-items: start;
-  gap: 2.3vh;
-  min-width: 0;
-}
-.manifesto h1 {
-  font-size: clamp(34px, min(4.9vw, 7vh), 96px);
-  overflow-wrap: anywhere;
-}
-.manifesto h1 {
-  font-size: min(5.6vw, 9vh);
-}
-.manifesto p {
-  font-size: clamp(16px, min(1.45vw, 2.4vh), 27px);
-  line-height: 1.42;
-  text-wrap: pretty;
-}
-.manifesto small {
-  color: #b2331b;
-  text-transform: uppercase;
-}
-.subjects {
-  display: grid;
-  width: 100%;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1vw;
-  height: 26vh;
-  border-top: 1px solid;
-  padding-top: 2vh;
-}
-.subjects b {
-  font-size: clamp(14px, 1.15vw, 20px);
-}
-.manifesto .links {
-  gap: 1vw;
 }
 .strip {
   display: flex;
@@ -995,12 +929,6 @@ article .links {
   .council small {
     min-height: 0;
   }
-  .manifesto .links {
-    gap: 10px;
-  }
-  .manifesto .links a {
-    font-size: 12px;
-  }
 }
 @media (max-width: 740px), (max-aspect-ratio: 9/10) {
   .publication {
@@ -1128,29 +1056,6 @@ article .links {
   .alumni a:nth-child(even) {
     margin-top: 2vh;
   }
-  .about {
-    grid-template-columns: 1fr;
-    grid-template-rows: minmax(0, 1fr) auto;
-    gap: 2vh;
-  }
-  .manifesto {
-    gap: 1.5dvh;
-  }
-  .manifesto h1 {
-    font-size: min(8vw, 5dvh);
-  }
-  .manifesto p,
-  .campus > span {
-    font-size: 4vw;
-  }
-  .subjects {
-    gap: 2vw;
-    height: 18vh;
-    padding-top: 1vh;
-  }
-  .subjects b {
-    font-size: clamp(12px, 3vw, 18px);
-  }
 
   .strip {
     height: 8vh;
@@ -1179,12 +1084,6 @@ article .links {
   }
   .years a {
     font-size: 10px;
-  }
-  .manifesto .links {
-    gap: 6px;
-  }
-  .manifesto .links a {
-    font-size: 11px;
   }
 }
 @media (max-height: 510px) and (orientation: landscape) {
@@ -1226,19 +1125,8 @@ article .links {
   .council small {
     font-size: clamp(9px, 1.4vw, 11px);
   }
-  .manifesto h1 {
-    font-size: 6.8vh;
-  }
-  .manifesto p {
-    font-size: 14px;
-  }
 
-  .manifesto {
-    gap: 1.5vh;
-  }
-  .subjects b,
-  .links a,
-  .manifesto .links a {
+  .links a {
     font-size: 11px;
   }
   .read,
@@ -2481,9 +2369,6 @@ footer button span {
 .heading .years a {
   font-size: min(1.1vw, 2.2vh);
 }
-.inner .manifesto h1 {
-  font-size: min(5.1vw, 8.4vh);
-}
 .inner .news h1 {
   font-size: min(4.3vw, 7.2vh);
 }
@@ -2626,9 +2511,6 @@ footer button span {
   .heading > a {
     padding: 0.7em 0.8em;
   }
-  .inner .manifesto h1 {
-    font-size: min(7.5vw, 4.8vh);
-  }
   .inner .news h1,
   .inner .news:is(.layout1, .layout2) h1 {
     font-size: min(7.2vw, 4.45vh);
@@ -2694,9 +2576,6 @@ footer button span {
   }
   .front .features a:nth-child(n) {
     padding: 4px 8px;
-  }
-  .inner .manifesto h1 {
-    font-size: 6.2vh;
   }
   .heading h1 {
     font-size: 8vh;
@@ -2951,12 +2830,6 @@ footer button span {
     grid-column: span 6;
   }
 }
-.about .subjects {
-  height: auto;
-}
-.about .subjects a {
-  display: block;
-}
 .news:not(:has(.visual)) {
   grid-template: "line" auto "title" auto "copy" minmax(0, 1fr) / minmax(0, 1fr);
 }
@@ -2986,4 +2859,556 @@ footer button span {
   grid-template:
     "identity" auto "quote" auto "prose" 1fr "skills" auto "sign" auto
     / minmax(0, 1fr);
+}
+
+.sheet:has(> .about) {
+  padding-block: clamp(4px, 1.1dvh, 14px);
+}
+.about {
+  --desk-rule: #928d80;
+  --desk-pad: clamp(6px, min(1.1vw, 1.2dvh), 15px);
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  height: 100%;
+  overflow: hidden;
+  font-size: clamp(11.5px, min(1.3vw, 2.05dvh), 19.5px);
+  line-height: 1.22;
+}
+.bugle-masthead {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: clamp(6px, 1vw, 16px);
+  align-items: center;
+  margin-inline: 0;
+  padding-block: clamp(4px, 0.85dvh, 10px);
+  border-block: 2px solid;
+}
+.bugle-logo {
+  position: relative;
+  overflow: hidden;
+  width: clamp(28px, min(5.2vw, 7dvh), 68px);
+  aspect-ratio: 1;
+}
+.bugle-logo img {
+  position: absolute;
+  width: 183%;
+  height: auto;
+  left: -41.5%;
+  top: -39%;
+}
+.about .bugle-masthead h1 {
+  font: 400 clamp(22px, min(4.8vw, 6.8dvh), 82px)/0.94 Heavy, sans-serif;
+  letter-spacing: -0.075em;
+}
+.bugle-masthead p {
+  margin-top: 2px;
+  font-size: clamp(11px, min(1.15vw, 1.85dvh), 17px);
+  font-weight: 800;
+}
+.bugle-contacts {
+  display: flex;
+  align-items: center;
+  gap: clamp(4px, 0.55vw, 10px);
+}
+.bugle-contacts a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-width: 30px;
+  min-height: 32px;
+  padding: 4px 10px;
+  border: 1.5px dashed currentColor;
+  border-radius: 2px;
+  color: var(--blue);
+  font-size: clamp(11.5px, 1.05vw, 15px);
+  font-weight: 800;
+  line-height: 1;
+  transition: background-color 140ms ease, color 140ms ease, transform 140ms ease;
+}
+.bugle-contacts a:is(:hover, :focus-visible) {
+  color: #b3321e;
+  background: #eb382510;
+  transform: translateY(-1px);
+}
+.bugle-contacts svg {
+  width: clamp(14px, 1.15vw, 18px);
+  aspect-ratio: 1;
+}
+.bugle-desk {
+  display: grid;
+  min-height: 0;
+  overflow: hidden;
+  background-image: radial-gradient(#928d8038 1px, transparent 1px);
+  background-size: 16px 16px;
+  grid-template-areas:
+    "lead lead lead workshops workshops workshops"
+    "lead lead lead contests contests contests"
+    "lead lead lead campus campus campus"
+    "synhack synhack weekends weekends alumni alumni";
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-rows: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) auto;
+}
+.bugle-desk > section {
+  position: relative;
+  display: grid;
+  min-height: 0;
+  overflow: hidden;
+  align-content: center;
+  gap: 0.25em;
+  padding: var(--desk-pad);
+  border-bottom: 1px solid var(--desk-rule);
+}
+.about .bugle-desk p {
+  text-align: justify;
+  text-justify: inter-word;
+  hyphens: auto;
+}
+.bugle-copy {
+  display: grid;
+  gap: 0.22em;
+  min-width: 0;
+}
+.about .bugle-desk h2 {
+  font: 800 1.45em/1 var(--serif);
+  letter-spacing: -0.04em;
+}
+.bugle-desk .bugle-lead {
+  grid-area: lead;
+  grid-template-rows: auto minmax(0, 1fr);
+  align-content: stretch;
+  gap: clamp(6px, 1dvh, 14px);
+  padding-inline-start: 0;
+  border-right: 1px solid var(--desk-rule);
+}
+.bugle-lead-copy {
+  display: grid;
+  gap: 0.28em;
+}
+.about .bugle-lead h2 {
+  margin-bottom: 0.04em;
+  font: 400 clamp(30px, min(5.4vw, 8.6dvh), 92px)/0.9 Pirata, var(--serif);
+  color: var(--ink);
+  letter-spacing: 0;
+  text-wrap: balance;
+}
+.bugle-lead p {
+  max-width: none;
+  font: 550 1.05em/1.22 var(--serif);
+}
+.bugle-board {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(6px, 0.9vw, 14px);
+  min-height: 0;
+  padding: clamp(4px, 0.6dvh, 8px) clamp(2px, 0.5vw, 8px);
+}
+.bugle-polaroid {
+  position: relative;
+  margin: 0;
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 34%;
+  padding: 4px 4px 5px;
+  background: #fffdf6;
+  border: 1.5px solid var(--ink);
+  box-shadow: 2px 3px 0 #20190d28;
+  display: grid;
+  justify-items: center;
+  gap: 3px;
+}
+.bugle-polaroid::before {
+  content: "";
+  position: absolute;
+  top: -6px;
+  left: 50%;
+  width: 42%;
+  height: 10px;
+  transform: translateX(-50%) rotate(-3deg);
+  background: #eaddb6d9;
+  border: 1px solid #928d8055;
+}
+.bugle-polaroid img {
+  display: block;
+  width: 100%;
+  height: clamp(58px, 12.5dvh, 132px);
+  object-fit: cover;
+  border: 1px solid #18171222;
+}
+.bugle-polaroid figcaption {
+  font: 800 clamp(8px, 0.72vw, 11px)/1.1 monospace;
+  color: var(--ink);
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+.bugle-polaroid.p-sv {
+  transform: rotate(-3.5deg) translateY(2px);
+}
+.bugle-polaroid.p-3am {
+  transform: rotate(2deg) translateY(-4px);
+  flex: 1.2 1 0;
+  max-width: 38%;
+}
+.bugle-polaroid.p-3am img {
+  object-fit: contain;
+  background: var(--paper);
+}
+.bugle-polaroid.p-cosmos {
+  transform: rotate(-2.2deg) translateY(3px);
+}
+.bugle-polaroid-sm {
+  flex: 0 0 auto;
+  max-width: none;
+  width: clamp(92px, 11vw, 148px);
+  transform: rotate(2.5deg);
+}
+.bugle-polaroid-sm img {
+  height: clamp(52px, 10dvh, 88px);
+  object-fit: contain;
+  background: var(--paper);
+}
+.bugle-polaroid-sm.p-snake {
+  transform: rotate(-2.5deg);
+}
+.bugle-sticker {
+  position: absolute;
+  z-index: 2;
+  padding: 2px 6px;
+  font: 900 clamp(8px, 0.75vw, 11px)/1 monospace;
+  letter-spacing: 0.04em;
+  border: 1.5px solid var(--ink);
+  box-shadow: 2px 2px 0 var(--ink);
+  pointer-events: none;
+}
+.bugle-sticker.s-git {
+  top: -2px;
+  left: 26%;
+  background: #ffda50;
+  color: var(--ink);
+  transform: rotate(-5deg);
+}
+.bugle-sticker.s-chai {
+  bottom: 0;
+  right: 22%;
+  background: var(--red);
+  color: #fffdf6;
+  border-color: var(--ink);
+  transform: rotate(4deg);
+}
+.bugle-desk .bugle-workshops,
+.bugle-desk .bugle-contests,
+.bugle-desk .bugle-campus,
+.bugle-desk .bugle-synhack,
+.bugle-desk .bugle-weekends {
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(8px, 1vw, 16px);
+}
+.bugle-desk .bugle-workshops {
+  grid-area: workshops;
+  isolation: isolate;
+}
+.bugle-workshops::before {
+  /* Anonymous, Motion Picture Magazine (1924), public domain.
+     https://commons.wikimedia.org/wiki/File:Underwood_Standard_Typewriter_No._5_(colored).jpg */
+  content: "";
+  position: absolute;
+  inset: 0 0 0 auto;
+  z-index: -1;
+  width: clamp(60px, 10vw, 150px);
+  background: url(/print/about/typewriter.webp) right center / contain no-repeat;
+  mix-blend-mode: multiply;
+  opacity: 0.14;
+}
+.bugle-doodle {
+  width: clamp(50px, min(6.8vw, 9.5dvh), 82px);
+  color: var(--ink);
+  transform: rotate(4deg);
+  filter: drop-shadow(2px 2px 0 #20190d1f);
+}
+.bugle-doodle svg {
+  width: 100%;
+  height: auto;
+}
+.bugle-desk .bugle-contests {
+  grid-area: contests;
+}
+.bugle-desk .bugle-campus {
+  grid-area: campus;
+}
+.bugle-stamp-blue {
+  border-color: var(--blue);
+  color: var(--blue);
+  box-shadow: 2px 2px 0 #286ad824;
+  transform: rotate(3.5deg);
+}
+.bugle-desk .bugle-synhack {
+  grid-area: synhack;
+  padding-inline-start: 0;
+}
+.bugle-stamp {
+  padding: 0.4em 0.6em;
+  border: 2px solid var(--red);
+  border-radius: 3px;
+  color: var(--red);
+  background: #fffdf6cc;
+  font: 900 0.78em/1.15 monospace;
+  text-align: center;
+  letter-spacing: 0.04em;
+  transform: rotate(-5deg);
+  box-shadow: 2px 2px 0 #eb382524;
+  white-space: nowrap;
+}
+.bugle-desk .bugle-weekends {
+  grid-area: weekends;
+  border-inline: 1px solid var(--desk-rule);
+}
+.bugle-desk .bugle-alumni {
+  grid-area: alumni;
+  padding-inline-end: 4px;
+}
+.bugle-desk .bugle-contests h2,
+.bugle-desk .bugle-synhack h2 {
+  color: var(--blue);
+}
+.bugle-extra {
+  display: none;
+}
+.bugle-note {
+  position: relative;
+  padding: 0.55em 0.68em;
+  background: #ffda50;
+  box-shadow: 2px 3px 0 #20190d29;
+  transform: rotate(-1.2deg);
+}
+.about .bugle-note h2 {
+  margin-bottom: 0.2em;
+  padding-right: 1.5em;
+}
+.bugle-note-doodle {
+  position: absolute;
+  right: 0.5em;
+  bottom: 0.45em;
+  width: 1.65em;
+  height: auto;
+  color: #18171299;
+}
+.bugle-note::before {
+  content: "";
+  position: absolute;
+  top: -0.24em;
+  right: 9%;
+  width: 2.25em;
+  height: 0.52em;
+  background: #eaddb6;
+  transform: rotate(7deg);
+}
+.bugle-history {
+  display: flex;
+  gap: 0.35em;
+  align-items: center;
+  justify-self: end;
+  color: var(--ink);
+  font: 800 clamp(10px, min(1vw, 1.75dvh), 15px)/1 DM, sans-serif;
+}
+.bugle-history::after {
+  /* Pearson Scott Foresman, public domain.
+     https://commons.wikimedia.org/wiki/File:Beetle_(PSF).png */
+  content: "";
+  width: clamp(22px, min(5vw, 7dvh), 64px);
+  height: 1.55em;
+  background: url(/print/about/beetles.webp) right center / cover no-repeat;
+  mix-blend-mode: multiply;
+  opacity: 0.48;
+}
+.bugle-history span {
+  color: #a92e1b;
+}
+
+@media (max-width: 830px) {
+  .bugle-contacts a {
+    min-width: 30px;
+    min-height: 30px;
+    padding: 4px;
+  }
+  .bugle-contacts a span {
+    display: none;
+  }
+}
+@media (max-width: 680px) and (orientation: portrait) {
+  .about {
+    --desk-pad: clamp(4px, 0.85dvh, 8px);
+    font-size: clamp(10.5px, min(2.9vw, 1.78dvh), 14px);
+    line-height: 1.15;
+  }
+  .bugle-desk {
+    grid-template-areas:
+      "lead lead"
+      "workshops contests"
+      "synhack weekends"
+      "alumni alumni";
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto minmax(0, 1fr) minmax(0, 1fr) auto;
+  }
+  .bugle-desk .bugle-campus {
+    display: none;
+  }
+  .bugle-desk .bugle-lead {
+    grid-template-rows: auto auto;
+    gap: 5px;
+    border-inline: 0;
+  }
+  .about .bugle-lead h2 {
+    max-width: none;
+    font-size: clamp(24px, min(7.4vw, 5dvh), 42px);
+  }
+  .bugle-board {
+    padding: 2px 0;
+    gap: 6px;
+  }
+  .bugle-polaroid img {
+    height: clamp(46px, 8dvh, 72px);
+  }
+  .bugle-polaroid figcaption {
+    font-size: 7.5px;
+  }
+  .bugle-sticker {
+    font-size: 7.5px;
+    padding: 1px 4px;
+  }
+  .bugle-desk .bugle-workshops,
+  .bugle-desk .bugle-contests,
+  .bugle-desk .bugle-synhack,
+  .bugle-desk .bugle-weekends {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: space-between;
+    gap: 4px;
+  }
+  .bugle-polaroid-sm {
+    width: clamp(82px, 28vw, 120px);
+  }
+  .bugle-polaroid-sm img {
+    height: clamp(36px, 6.5dvh, 54px);
+  }
+  .bugle-doodle {
+    width: clamp(32px, 5dvh, 44px);
+  }
+  .bugle-stamp {
+    justify-self: start;
+    font-size: 0.68em;
+    padding: 0.22em 0.45em;
+  }
+  .bugle-desk .bugle-weekends {
+    border-inline: 0;
+  }
+  .bugle-desk .bugle-workshops,
+  .bugle-desk .bugle-synhack {
+    padding-inline-start: 0;
+    border-right: 1px solid var(--desk-rule);
+  }
+  .bugle-desk .bugle-alumni {
+    padding-inline: 2px;
+  }
+}
+@media (max-width: 410px) {
+  .about .bugle-masthead h1 {
+    font-size: 19px;
+  }
+}
+@media (max-height: 550px) {
+  .sheet:has(> .about) {
+    padding-block: 4px;
+  }
+  .about {
+    --desk-pad: 4px;
+    font-size: clamp(10.5px, min(2.3vw, 3.1dvh), 14px);
+    line-height: 1.12;
+  }
+  .bugle-masthead {
+    padding-block: 2px;
+  }
+  .bugle-masthead p {
+    display: none;
+  }
+  .bugle-contacts a {
+    min-width: 26px;
+    min-height: 26px;
+  }
+  .about .bugle-lead h2 {
+    font-size: clamp(22px, min(5.6vw, 8dvh), 42px);
+  }
+  .bugle-polaroid img,
+  .bugle-polaroid-sm img {
+    height: clamp(34px, 9dvh, 58px);
+  }
+  .bugle-polaroid figcaption,
+  .bugle-sticker {
+    display: none;
+  }
+  .bugle-note {
+    padding: 0.35em 0.48em;
+  }
+}
+@media (max-width: 650px) and (max-height: 550px) {
+  .publication:has(> #book > .sheet > .about) {
+    grid-template-rows: minmax(0, 1fr) 48px;
+  }
+}
+@media (max-width: 360px) and (max-height: 570px) {
+  .about .bugle-masthead h1 {
+    font-size: clamp(14px, 5.1vw, 18px);
+  }
+  .about .bugle-desk h2:not(.bugle-lead h2) {
+    font-size: 1.25em;
+  }
+}
+
+@media (max-height: 410px) {
+  .about {
+    --desk-pad: 3px;
+    font-size: 10.5px;
+    line-height: 1.1;
+  }
+  .about .bugle-lead h2 {
+    font-size: clamp(20px, min(5.8vw, 7.2dvh), 30px);
+  }
+  .bugle-lead p {
+    font-size: 1em;
+  }
+  .bugle-desk > section {
+    gap: 0.14em;
+  }
+  .bugle-board,
+  .bugle-polaroid-sm,
+  .bugle-doodle,
+  .bugle-stamp {
+    display: none;
+  }
+}
+
+@media (max-width: 300px) and (max-height: 390px) {
+  .about {
+    --desk-pad: 3px;
+  }
+  .about .bugle-lead h2 {
+    max-width: none;
+    font-size: 20px;
+  }
+  .bugle-desk > section:not(.bugle-lead) {
+    display: block;
+  }
+  .about .bugle-desk > section:not(.bugle-lead) :is(h2, p) {
+    display: inline;
+  }
+  .about .bugle-desk > section:not(.bugle-lead) .bugle-extra {
+    display: none;
+  }
+  .about .bugle-desk > section:not(.bugle-lead) h2 {
+    margin-right: 0.2em;
+  }
 }
