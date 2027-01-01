@@ -548,8 +548,8 @@ footer button {
   gap: 2.2dvh;
 }
 .heading {
-  border-bottom: 2px solid;
-  padding-bottom: 1.6dvh;
+  border-bottom: 1px solid;
+  padding-bottom: 1.5dvh;
   gap: 10px;
 }
 .heading h1 {
@@ -584,11 +584,7 @@ footer button {
   grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 .inner:has(> .achievementList) {
-  padding-block: 1.5dvh;
-  gap: 1.2dvh;
-}
-.inner:has(> .achievementList) .heading h1 {
-  font-size: clamp(26px, min(8vw, 7dvh), 76px);
+  gap: 1.4dvh;
 }
 .achievementList {
   flex: 1;
@@ -949,10 +945,8 @@ article .links {
     padding-block: 2dvh;
   }
   .heading h1 {
-    font-size: min(10vw, 7.5dvh);
-  }
-  .heading {
-    padding-bottom: 1.3vh;
+    font-size: min(10vw, 6.5dvh);
+    line-height: 1;
   }
   .heading > a,
   .read {
@@ -1099,7 +1093,8 @@ article .links {
     padding-block: 2vh;
   }
   .heading h1 {
-    font-size: 8vh;
+    font-size: 7dvh;
+    line-height: 1;
   }
   .tiles h2,
   .events a:not(:first-child) h2 {
@@ -2361,7 +2356,8 @@ footer button span {
   font-size: calc(var(--mark) * 0.38);
 }
 .heading h1 {
-  font-size: min(6.7vw, 10.5dvh);
+  font-size: min(6vw, 9dvh);
+  line-height: 1;
 }
 .heading .years {
   gap: 1vw;
@@ -2496,7 +2492,8 @@ footer button span {
     font-size: min(3.4vw, 2vh);
   }
   .heading h1 {
-    font-size: min(9.3vw, 7vh);
+    font-size: min(10vw, 6.5dvh);
+    line-height: 1;
   }
   .heading .years {
     gap: 1vw;
@@ -2578,7 +2575,8 @@ footer button span {
     padding: 4px 8px;
   }
   .heading h1 {
-    font-size: 8vh;
+    font-size: 7dvh;
+    line-height: 1;
   }
   .heading .years a {
     font-size: 1.55vw;
