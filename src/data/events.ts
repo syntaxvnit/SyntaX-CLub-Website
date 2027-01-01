@@ -49,7 +49,6 @@ export const events: ClubEvent[] = [
     registrationUrl: '/register',
     doodleType: 'hackathon',
   },
-  // ==================== 2026 ====================
 
 {
   slug: 'code-clash-2026',
@@ -60,7 +59,7 @@ export const events: ClubEvent[] = [
   description:
     'SyntaX Code Clash is a competitive coding quiz designed around individual problem-solving and team collaboration. Participants first qualify individually through a 45-minute coding round. Based on qualifier performance, balanced teams are formed using a snake-draft approach. Teams then compete in progressively challenging live coding rounds, earning points for correct submissions. The event concludes with a high-value final challenge followed by results and awards.',
   date: '5 February 2027',
-  year: 2026,
+  year: 2027,
   venue: 'VNIT Nagpur · To be announced',
   status: 'upcoming',
   instagramUrl: 'https://www.instagram.com/syntax_vnit/',
@@ -80,6 +79,8 @@ export const events: ClubEvent[] = [
   ],
   doodleType: 'cp',
 },
+
+  // ==================== 2026 ====================
 
   {
     slug: 'gemini-ai-session-2026',
