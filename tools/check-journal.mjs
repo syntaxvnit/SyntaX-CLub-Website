@@ -12,10 +12,23 @@ assert.equal(
   posts.length,
   readdirSync("src/journal").filter((f) => f.endsWith(".md")).length,
 );
-for (const { slug, art, minutes } of posts) {
+for (const { slug, art, cardArt, minutes } of posts) {
   assert(minutes > 0, slug);
-  assert(existsSync("dist/print/" + art + ".webp"), art);
-  assert(read("blogs/" + slug + "/index.html").includes('id="book"'), slug);
-  assert(JSON.parse(read("reading/" + slug + ".json")).trim(), slug);
+  const article = read("blogs/" + slug + "/index.html");
+  if (art) {
+    const image = "/print/" + art + ".webp";
+    assert(existsSync("dist" + image), art);
+    const cover = article.match(/<figure class="journalCover"[^>]*>(.*?)<\/figure>/s);
+    assert(cover?.[1].includes('src="' + image + '"'), slug);
+    assert(cover.index < article.indexOf('class="articleBody"'), slug);
+  }
+  if (cardArt) {
+    const image = "/print/" + cardArt + ".webp";
+    assert(existsSync("dist" + image), cardArt);
+    assert(!article.includes('src="' + image + '"'), slug);
+  }
+  const body = JSON.parse(read("reading/" + slug + ".json")).trim();
+  assert(body && article.includes(body), slug);
+  assert(article.includes('class="journalArticle"') && !article.includes("data-save"), slug);
 }
 console.log("Verified", posts.length, "Journal posts");

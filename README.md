@@ -70,8 +70,9 @@ SyntaX Website/
 │   │   ├── synhack.ts       # SynHack hackathon configuration & editions archive
 │   │   ├── events.ts        # Upcoming & completed workshops, contests
 │   │   ├── achievements.ts  # Verified awards (SIH, ICPC, GSoC, Codeforces)
-│   │   ├── blogs.ts         # Technical journal articles & tutorials
+│   │   ├── blogs.ts         # Journal metadata and Markdown loading
 │   │   └── alumni.ts        # Alumni directory & submission form configuration
+│   ├── journal/            # Journal articles in Markdown
 │   ├── layouts/
 │   │   └── BaseLayout.astro # Base HTML layout with SEO & Open Graph tags
 │   ├── pages/
@@ -97,7 +98,7 @@ SyntaX Website/
 
 ## 4. Content Maintenance Guide (No Code Knowledge Required)
 
-Future club councils can maintain all website content by directly editing the typed files in `src/data/`.
+Most site content is maintained in `src/data/`. Journal articles are written in Markdown in `src/journal/`.
 
 ### 4.1. How to Add a Person / Council Member
 Open `src/data/people.ts` and add a new entry to the `people` array:
@@ -193,28 +194,60 @@ Open `src/data/events.ts` and append to the `events` array:
 }
 ```
 
-### 4.6. How to Add a Blog Post / Article
-Open `src/data/blogs.ts` and append to `blogPosts`:
-```ts
-{
-  slug: "article-slug",
-  title: "Article Title",
-  author: {
-    name: "Author Name",
-    role: "Core Member",
-    slug: "author-slug" // Optional, links to /people/author-slug
-  },
-  publishedAt: "November 2024",
-  readTime: "5 min read",
-  category: "Web Architecture", // 'Web Architecture' | 'Algorithms' | 'AI & ML' | 'Engineering Culture'
-  summary: "Brief teaser...",
-  tags: ["TypeScript", "Performance"],
-  content: `
-### Section Heading
-Your markdown formatted content here...
-  `
-}
+### 4.6. How to Add a Journal Article
+
+Create a `.md` file in `src/journal/`. Use a unique filename with lowercase letters, digits, and hyphens. For example, `understanding-binary-search.md` becomes `/blogs/understanding-binary-search`. The next site build adds it to the Journal automatically.
+
+#### Write the article
+
+Put YAML front matter between the two `---` lines at the top, then write the article in Markdown. The title, author, publication date, and article body are required. Keep the date in quotes. The site calculates reading time from the body and uses the publication date to order articles. The date does not schedule a release.
+
+```markdown
+---
+title: "Understanding Binary Search"
+author: "Author Name"
+published: "2027-01-01"
+category: Algorithms
+summary: "How binary search narrows a sorted list."
+tags: [Algorithms, Search]
+cover: binary-search-cover.webp
+cardCover: binary-search-card.webp
+coverAlt: "A sorted array split at its midpoint."
+---
+
+## How it works
+
+Binary search compares the target with the middle element of a sorted array.
+
+![A sorted array with the midpoint and the right half highlighted](/print/journal/binary-search/midpoint.png)
+
+*Figure 1. When the target is larger than the midpoint value, search the right half.*
 ```
+
+To start from a form, open the [Journal editor](tools/journal.html) in a browser and choose **Export Markdown**. Move the exported file into `src/journal/`. Add `cardCover` and any cover credits in the exported file.
+
+#### Add images
+
+| Image | Where to save it | How to reference it |
+| --- | --- | --- |
+| Main cover below the article byline | `public/print/binary-search-cover.webp` | Set `cover: binary-search-cover.webp` and describe the image in `coverAlt`. |
+| Journal card cover | `public/print/binary-search-card.webp` | Set `cardCover: binary-search-card.webp`. If omitted, the card uses `cover`. |
+| Diagram or screenshot inside the article | `public/print/journal/binary-search/midpoint.png` | Insert `![Descriptive alt text](/print/journal/binary-search/midpoint.png)` where the image should appear. |
+
+Both cover files are optional. Save covers directly in `public/print/` as WebP files and use filenames in the front matter. Card images fill their slots, so keep important details near the center. Wide or detailed diagrams work best in the article. For a sourced article cover, set `coverCredit` to the creator’s name, `coverSource` to the HTTPS source page, and `coverLicense` to the HTTPS license page when applicable.
+
+Inline images can use PNG, JPEG, or WebP. Use a URL starting with `/print/` for images stored in `public/print/`. Describe what the image shows in its alt text. For a visible caption, add a separate italic paragraph below the image, as in the example.
+
+#### Preview and publish
+
+From the repository root, run `npm run dev` and open `http://localhost:4321/blogs`. Check the Journal card, the article cover, and every inline image. Then verify the production build.
+
+```bash
+npm run build
+node tools/check-journal.mjs
+```
+
+Commit the Markdown file and its image assets together so the next deployment includes both.
 
 ### 4.7. How to Add an Achievement
 Open `src/data/achievements.ts` and append to `achievements`:

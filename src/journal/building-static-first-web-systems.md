@@ -1,7 +1,6 @@
 ---
 title: "Building Static-First: Why Campus Websites Don't Need Databases"
-author: Rohit Kulkarni
-role: Technical Head (Web & Systems)
+author: Omkar More
 published: October 18, 2024
 category: Web Architecture
 summary: How modern static site generation, Island Architecture, and Git-backed
@@ -14,7 +13,11 @@ tags:
   - Performance
   - No-Database
 featured: true
-cover: ink3.webp
+cover: journal-static-first.webp
+coverAlt: A rendered website beside its HTML source code on a screen.
+coverCredit: Bernd Dittrich on Unsplash
+coverSource: https://unsplash.com/photos/a-computer-screen-with-a-program-running-on-it-1Ef7qRWgqVg
+coverLicense: https://unsplash.com/license
 ---
 
 ### The Monolithic Default

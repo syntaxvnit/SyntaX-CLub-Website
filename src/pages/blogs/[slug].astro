@@ -1,0 +1,192 @@
+---
+import { journal, manuscripts } from '../../data/blogs';
+import { artUrl } from '../../data/issue';
+import '../../styles/print.css';
+
+export function getStaticPaths() {
+  return journal.map(post => ({ params: { slug: post.slug }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const cover = artUrl(post.art);
+const content = await manuscripts[post.slug].compiledContent();
+const score = (other: typeof post) =>
+  Number(other.category === post.category) +
+  Number(other.author === post.author) +
+  other.tags.filter(tag => post.tags.includes(tag)).length;
+const related = journal.filter(other => other.slug !== post.slug)
+  .sort((a, b) => score(b) - score(a)).slice(0, 3);
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{post.title} | SyntaX VNIT</title>
+    <meta name="description" content={post.summary} />
+    <meta name="author" content={post.author} />
+    <link rel="icon" href="/mark.png" />
+  </head>
+  <body class="journalReader">
+    <progress hidden aria-label="Reading progress" value="0" max="1"></progress>
+    <nav class="journalBar" aria-label="Journal navigation">
+      <a href="/blogs">‹ Journal</a>
+      <a href="/" aria-label="SyntaX cover">SyntaX</a>
+    </nav>
+    <main>
+      <article class="journalArticle" data-slug={post.slug}>
+        <div class="journalHeader">
+          <p class="journalTopic">{post.category}</p>
+          <h1>{post.title}</h1>
+          <p class="journalSummary">{post.summary}</p>
+          <p class="journalByline">
+            <strong>{post.author}</strong>
+            <span>{post.published} · {post.minutes} min read</span>
+          </p>
+        </div>
+        {cover && <figure class="journalCover">
+          <img src={cover} alt={post.coverAlt ?? ''} width="1440" height="810" />
+          {post.coverCredit && post.coverSource && <figcaption>
+            <a href={post.coverSource}>{post.coverCredit}</a>
+            {post.coverLicense && <> · <a href={post.coverLicense}>License</a></>}
+            {' · Formatted for the journal'}
+          </figcaption>}
+        </figure>}
+        <div class="articleBody" set:html={content} />
+        {post.tags.length > 0 && <ul class="articleTags" aria-label="Topics">
+          {post.tags.map(tag => <li>{tag}</li>)}
+        </ul>}
+        {related.length > 0 && <aside class="readNext" aria-labelledby="read-next">
+          <h2 id="read-next">Read next</h2>
+          <ul>{related.map(other => <li><a href={'/blogs/' + other.slug}>{other.title}</a></li>)}</ul>
+        </aside>}
+      </article>
+    </main>
+  </body>
+</html>
+<style>
+  .journalReader { overflow: auto; }
+  progress {
+    position: fixed;
+    inset: 0 0 auto;
+    width: 100%;
+    height: 4px;
+    z-index: 1;
+    accent-color: var(--blue);
+  }
+  .journalBar {
+    display: flex;
+    justify-content: space-between;
+    padding: 1rem max(5vw, calc((100vw - 75rem) / 2));
+    border-bottom: 1px solid var(--line);
+    font-weight: 750;
+  }
+  .journalBar a:hover, .readNext a:hover { color: var(--blue); }
+  .journalArticle {
+    width: min(100% - 2.5rem, 44rem);
+    margin: 0 auto;
+    padding: clamp(2rem, 7vw, 5rem) 0 4rem;
+    max-height: none;
+    overflow: visible;
+    font: clamp(18px, 2.5vw, 22px)/1.65 var(--serif);
+  }
+  .journalHeader {
+    padding-bottom: 1.35rem;
+    margin-bottom: 2rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .journalTopic, .journalByline { font: 500 14px/1.4 DM, sans-serif; }
+  .journalTopic { color: #a82516; font-weight: 750; }
+  .journalHeader h1 {
+    font: 750 clamp(32px, 6.4vw, 58px)/1.05 var(--serif);
+    letter-spacing: -0.048em;
+    text-wrap: balance;
+  }
+  .journalHeader .journalSummary { margin: 0.7em 0 1em; color: #514c41; }
+  .journalHeader .journalByline { display: flex; flex-wrap: wrap; gap: 0.2em 0.85em; margin: 0; }
+  .journalByline span { color: #514c41; }
+  .journalCover { margin: 0 0 2rem; }
+  .journalCover img { display: block; width: 100%; height: auto; }
+  .journalCover figcaption {
+    margin-top: 0.5rem;
+    color: #514c41;
+    font: 500 12px/1.5 DM, sans-serif;
+  }
+  .journalCover a { text-decoration: underline; text-underline-offset: 0.15em; }
+  .articleBody :global(h2), .articleBody :global(h3), .readNext h2 {
+    margin: 1.5em 0 0.4em;
+    font: 720 1.38em/1.16 var(--serif);
+    letter-spacing: -0.02em;
+  }
+  .articleBody :global(h3:first-child) { margin-top: 0; }
+  .articleBody :global(a), .readNext a { text-decoration: underline; text-underline-offset: 0.15em; }
+  .articleBody :global(img) { max-width: 100%; height: auto; }
+  .articleBody :global(pre) {
+    overflow: auto;
+    padding: 1em;
+    margin-top: 0.3em;
+    border-radius: 5px;
+    line-height: 1.5;
+  }
+  .articleBody :global(pre code) { white-space: pre; }
+  .articleBody :global(.copyCode) {
+    padding: 0.3em 0.65em;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    font: 650 13px/1.4 DM, sans-serif;
+  }
+  .readNext { margin-top: 2em; border-top: 1px solid var(--line); }
+  .readNext ul { margin-top: 0.4em; padding-left: 1em; }
+  .articleTags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 2rem 0 0;
+    padding: 0;
+    list-style: none;
+    font: 600 14px/1.5 DM, sans-serif;
+  }
+  .articleTags li { padding: 0.15rem 0.65rem; border: 1px solid var(--line); border-radius: 2rem; }
+</style>
+<script>
+  const article = document.querySelector<HTMLElement>('.journalArticle')!;
+  const progress = document.querySelector('progress')!;
+  const key = 'syntax:reading:' + article.dataset.slug;
+  const distance = () => Math.max(0, document.documentElement.scrollHeight - innerHeight);
+  const update = () => { progress.value = distance() ? scrollY / distance() : 1; };
+  try {
+    const previous = Number(localStorage.getItem(key));
+    if (previous > 0 && previous < 0.999) {
+      document.fonts.ready.then(() => {
+        if (!scrollY && !location.hash) scrollTo(0, previous * distance());
+      });
+    }
+  } catch {
+    // The article still works when browser storage is unavailable.
+  }
+  progress.hidden = false;
+  addEventListener('scroll', update, { passive: true });
+  addEventListener('resize', update);
+  addEventListener('pagehide', () => {
+    try { localStorage.setItem(key, String(progress.value)); } catch { /* Optional reading position. */ }
+  });
+  update();
+
+  if (navigator.clipboard) {
+    article.querySelectorAll('pre').forEach(pre => {
+      const copy = document.createElement('button');
+      copy.type = 'button';
+      copy.className = 'copyCode';
+      copy.textContent = 'Copy code';
+      copy.onclick = async () => {
+        try {
+          await navigator.clipboard.writeText(pre.textContent || '');
+          copy.textContent = 'Copied ✓';
+        } catch {
+          copy.textContent = 'Select code to copy';
+        }
+      };
+      pre.before(copy);
+    });
+  }
+</script>

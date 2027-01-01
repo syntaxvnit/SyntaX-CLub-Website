@@ -1,7 +1,6 @@
 ---
 title: A Visual Intuition for Segment Trees & Lazy Propagation
-author: Priya Verma
-role: Competitive Programming Lead
+author: Shivam Raj
 published: September 20, 2024
 category: Algorithms
 summary: Breaking down range query problems, tree construction in 4N memory, and
@@ -12,7 +11,13 @@ tags:
   - Data Structures
   - Segment Trees
 featured: false
-cover: ink4.webp
+cover: journal-segment-tree.webp
+# Photo by Zoshua Colah, https://unsplash.com/photos/KNek9Nsx4tQ
+cardCover: journal-segment-tree-card.webp
+coverAlt: A sum segment tree splits the array into smaller ranges, with each node showing its range and sum.
+coverCredit: CP-Algorithms contributors
+coverSource: https://cp-algorithms.com/data_structures/segment_tree.html
+coverLicense: https://creativecommons.org/licenses/by-sa/4.0/
 ---
 
 ### The Classic Range Query Dilemma

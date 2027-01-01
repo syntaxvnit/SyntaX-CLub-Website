@@ -1,7 +1,6 @@
 ---
 title: Engineering a Practical RAG Pipeline for VNIT Course Syllabi
-author: Aditya Nair
-role: AI & Research Lead
+author: Aritra Sarkar
 published: August 30, 2024
 category: AI & ML
 summary: How we parsed complex academic PDFs, tuned hybrid chunking, and ran
@@ -13,7 +12,13 @@ tags:
   - Python
   - Local LLM
 featured: false
-cover: ink5.webp
+cover: journal-rag.webp
+# Photo by Daniel, https://unsplash.com/photos/kAQo6CJCPN4
+cardCover: journal-rag-card.webp
+coverAlt: A vector database matches an embedded query to relevant text chunks, which a language model uses to answer.
+coverCredit: Numiri on Wikimedia Commons
+coverSource: https://commons.wikimedia.org/wiki/File:Rag-scheme.png
+coverLicense: https://creativecommons.org/licenses/by/4.0/
 ---
 
 ### The Problem with College Information

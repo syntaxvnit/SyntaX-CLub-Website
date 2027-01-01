@@ -91,12 +91,6 @@ export const councilYears: CouncilYear[] = [
         order: 11,
       },
       {
-        personSlug: "Pratk-Nawale",
-        role: "Advisory",
-        category: "Domains",
-        order: 12,
-      },
-      {
         personSlug: "Aryan-Gupta",
         role: "Advisory",
         category: "Domains",
@@ -168,89 +162,6 @@ export const councilYears: CouncilYear[] = [
         },
       ],
   },
-
-  {
-    academicYear: "2024-2025",
-    isCurrent: false,
-    theme: "Building at Scale",
-    tenure: "July 2024 – June 2025",
-    summary: "Marked by the launch of SynHack as a national flagship hackathon, record attendance in campus technical bootcamps, and multiple national hackathon victories.",
-    roles: [
-      {
-        personSlug: "Shresth-Verma",
-        role: "President",
-        category: "Executive",
-        order: 1,
-      },
-      {
-        personSlug: "Pratik-Jha",
-        role: "Vice President",
-        category: "Executive",
-        order: 2,
-      },
-      {
-        personSlug: "Deepak-Jalan",
-        role: "Treasurer",
-        category: "Executive",
-        order: 3,
-      },
-      {
-        personSlug: "Bhupendra-Tiwari",
-        role: "Project Head",
-        category: "Executive",
-        order: 4,
-      },
-      {
-        personSlug: "Yash-Goyal",
-        role: "Event Head",
-        category: "Executive",
-        order: 5,
-      },
-      {
-        personSlug: "Aryan-Dwivedi",
-        role: "Blockchain Head",
-        category: "Domains",
-        order: 6,
-      },
-      {
-        personSlug: "Smit-Gharat",
-        role: "Operations Head",
-        category: "Executive",
-        order: 7,
-      },
-      {
-        personSlug: "Om-Kharat",
-        role: "Event Head",
-        category: "Executive",
-        order: 8,
-      },
-      {
-        personSlug: "Ansh-Dalal",
-        role: "WEB Head",
-        category: "Domains",
-        order: 9,
-      },
-      {
-        personSlug: "Vaidehi",
-        role: "Technical Operations Head",
-        category: "Technical",
-        order: 10,
-      },
-      {
-        personSlug: "Harshada",
-        role: "APP Head",
-        category: "Domains",
-        order: 11,
-      },
-      {
-        personSlug: "Sakshi",
-        role: "Operations Head",
-        category: "Executive",
-        order: 12,
-      },
-    ],
-  },
-  
 ];
 
 export function getCurrentCouncil(): CouncilYear {
@@ -258,7 +169,7 @@ export function getCurrentCouncil(): CouncilYear {
 }
 
 export function getCouncilByYear(year: string): CouncilYear | undefined {
-  // matches "2024-2025" or "2024"
+  // matches "2025-2026" or "2025"
   return councilYears.find(
     (c) => c.academicYear === year || c.academicYear.startsWith(year)
   );

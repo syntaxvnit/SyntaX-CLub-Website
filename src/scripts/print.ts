@@ -1,50 +1,54 @@
 import { library, bindLibrary, collections, lastView, escape } from "./library";
-import { readPost, postTools, connections } from "./reader";
+import { connections } from "./reader";
 import { reveal } from "./lettering";
+import { achievements } from "../data/achievements";
 import { siteConfig } from "../data/site";
 import { curl } from "./curl";
-import { chapters, pages, years, type Page } from "../data/issue";
+import { artUrl, chapters, pages, years, type Page } from "../data/issue";
 const book = document.querySelector<HTMLElement>("#book")!;
 const prev = document.querySelector<HTMLButtonElement>("#prev")!;
 const next = document.querySelector<HTMLButtonElement>("#next")!;
 const guide = document.querySelector<HTMLElement>("#chapters")!;
 const marks = document.querySelector<HTMLTemplateElement>("#marks")!.innerHTML;
 const pad = (n: number) => String(n).padStart(2, "0");
-const art = (id: string) =>
-  '<img draggable="false" src="/print/' + id + '.webp" alt="">';
+const frame = (art?: string, alt = "") => {
+  const url = artUrl(art);
+  return url
+    ? `<div class="picture"><img draggable="false" src="${escape(url)}" alt="${escape(alt)}"></div>`
+    : "";
+};
 const label = (text: string) => '<span class="tag">' + escape(text) + "</span>";
 const sectionName = (section: string) =>
   chapters.find(([path]) => path === section)?.[1] || pages[section].title;
+const codeClashPath = "/events/code-clash-2026";
 const coverStories = [
   [
-    "/events/code-clash-2026",
+    codeClashPath,
     "Events",
     "SyntaX Code Clash",
-    "art0",
     "Inside the team rounds of SyntaX Code Clash",
+    pages["/events"].entries?.find(({ path }) => path === codeClashPath)?.art,
   ],
   [
     "/blogs/practical-rag-pipelines-vnit-documents",
     "Journal",
     "AI and the VNIT syllabus",
-    "art1",
     "How AI finds answers in the VNIT syllabus",
   ],
   [
     "/council",
     "Council",
     "Meet the club council",
-    "art2",
     "Meet the students leading SyntaX",
   ],
   [
     "/achievements",
     "Achievements",
     "The club’s trophy shelf",
-    "art3",
     "From ICPC to Google Summer of Code",
+    achievements.find(({ title }) => title === "Flipkart GRiD 7.0 Semifinalist")?.art,
   ],
-];
+] as const;
 // Each byte has eight bars. Tall bars are ones, short bars are zeroes.
 const bytes = new TextEncoder().encode(siteConfig.shortName);
 const barcode = Array.from(bytes, (byte) => {
@@ -60,16 +64,16 @@ const barcode = Array.from(bytes, (byte) => {
 function cover() {
   return `<div class="titleband">${marks}<h1>Synta<span>X</span></h1><a class="edition" href="/contents" aria-label="Open the index. The bars spell SyntaX in binary. Founded in ${siteConfig.establishedYear}."><div class="barcode" aria-hidden="true" data-name="${escape(siteConfig.shortName)}">${barcode}</div><b>Index <span>↗</span></b><strong>${bytes.length} BYTES · EST. ${siteConfig.establishedYear}</strong></a></div>
  <div class="front">
- <a class="lead" href="/about"><div class="picture">${art("cover")}</div>
+ <a class="lead" href="/about">${frame(pages["/"].art, pages["/"].artAlt)}
  <div class="leadtext">${label("Cover story")}<h2>Inside the coding club of VNIT Nagpur</h2>
  <p>Meet the students building campus software, solving problems together and experimenting with AI.</p></div></a>
  <a class="hackCover" href="/synhack" target="_blank" rel="noopener" aria-label="Explore SynHack ’27, the flagship hackathon (opens in a new tab)">
-   <img src="/synhack/hero.webp" alt="" draggable="false">
+   ${frame(pages["/events/synhack-2027"].art)}
    <div class="hackType"><small>Flagship hackathon</small>
    <h2>SynHack <i>’27</i></h2>
    <div class="hackAction">Explore SynHack <span>↗</span></div></div>
  </a>
- <div class="features">${coverStories.map(([url, tag, title, img, full]) => `<a href="${url}"><div class="picture">${art(img)}</div><div>${label(tag)}<h3><span class="short">${title}</span><span class="full">${full}</span></h3></div></a>`).join("")}</div>
+ <div class="features">${coverStories.map(([url, tag, title, full, art]) => `<a href="${url}">${frame(art ?? pages[url].art)}<div>${label(tag)}<h3><span class="short">${title}</span><span class="full">${full}</span></h3></div></a>`).join("")}</div>
  </div>`;
 }
 const links = (p: Page) =>
@@ -109,18 +113,30 @@ const notes = document.querySelector<HTMLDialogElement>("#notes")!;
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 let path = "",
   source = "";
-const frame = (id: string) => '<div class="picture">' + art(id) + "</div>";
 const head = (name: string, extra = "") =>
   `<div class="heading"><h1>${name}</h1>${extra}</div>`;
 function contents() {
-  const icons = ["cover", "ink0", "art0", "art2", "ink5", "art3", "ink6"];
   return (
     head("Contents") +
-    `<div class="tiles contents">${chapters.map(([href, name], i) => `<a href="${href}">${frame(icons[i])}<h2><small>[${i}]</small>${name}</h2></a>`).join("")}<a class="special" href="/synhack" target="_blank" rel="noopener">${frame("ink1")}<h2><small>[${chapters.length}] ↗</small>SynHack ’27</h2></a></div>`
+    `<div class="tiles contents">${pages["/contents"].entries!.map(({ path, title, art }, i) => `<a href="${path}">${frame(art)}<h2><small>[${i}]</small>${title}</h2></a>`).join("")}<a class="special" href="/synhack" target="_blank" rel="noopener"><h2><small>[${chapters.length}] ↗</small>SynHack ’27</h2></a></div>`
   );
 }
 function about(p: Page) {
-  return `<div class="about"><div class="campus">${frame("ink0")}<span>EST.<br>${siteConfig.establishedYear}</span></div><div class="manifesto"><small>ABOUT THE CLUB</small><h1>The coding club of VNIT Nagpur</h1><p>Students from every branch meet here to build software for campus, train for contests and experiment with AI.</p><div class="subjects">${["Development", "Algorithms", "AI"].map((s, i) => `<a href="${["/blogs/building-static-first-web-systems", "/blogs/demystifying-segment-trees-and-lazy-propagation", "/blogs/practical-rag-pipelines-vnit-documents"][i]}">${frame(["ink2", "ink4", "art1"][i])}<b>${s}</b></a>`).join("")}</div>${links(p)}</div></div>`;
+  return `<div class="about"><div class="campus">${frame(p.art, p.artAlt)}<span>EST.<br>${siteConfig.establishedYear}</span></div><div class="manifesto"><small>ABOUT THE CLUB</small><h1>The coding club of VNIT Nagpur</h1><p>Students from every branch meet here to build software for campus, train for contests and experiment with AI.</p><div class="subjects">${["Development", "Algorithms", "AI"].map((s, i) => `<a href="${["/blogs/building-static-first-web-systems", "/blogs/demystifying-segment-trees-and-lazy-propagation", "/blogs/practical-rag-pipelines-vnit-documents"][i]}"><b>${s}</b></a>`).join("")}</div>${links(p)}</div></div>`;
+}
+function achievementShelf(p: Page) {
+  const cards = achievements.map((achievement) => {
+    const byline = [achievement.recipient, achievement.year].filter(Boolean).join(" · ");
+    return `<li>
+      ${frame(achievement.art, achievement.artAlt)}
+      <div class="achievementCaption">
+        <h2>${escape(achievement.title)}</h2>
+        ${byline ? `<p>${escape(byline)}</p>` : ""}
+        ${achievement.detail ? `<p>${escape(achievement.detail)}</p>` : ""}
+      </div>
+    </li>`;
+  });
+  return head(p.title) + `<ul class="achievementList" role="list" aria-label="Achievements">${cards.join("")}</ul>`;
 }
 function directory(p: Page, path: string) {
   const year = path.split("/")[2] || years[0],
@@ -152,7 +168,7 @@ function directory(p: Page, path: string) {
 function councilFeature(p: Page) {
   const person = p.profile!;
   const back = source.startsWith(p.section) ? source : p.section;
-  const original = p.art === "curiosity";
+  const original = p === pages["/people/Omkar-More"];
   const split = original ? person.bio.lastIndexOf(". ") + 1 : person.bio.length;
   const headline = person.headline || person.bio.slice(split).trim() || p.title;
   const [first, ...rest] = headline.split(" ");
@@ -174,7 +190,7 @@ function councilFeature(p: Page) {
   return `<div class="portraitPage specialIssue ${original ? "" : "member"} ${long ? "longForm" : ""} ${person.bio.length < 250 ? "shortForm" : ""}">
     <div class="pressLine"><a class="return" href="${back}">‹ Council</a><small>People ✳ № ${pad(person.number)}</small></div>
     <div class="featureStory">
-      <div class="featureArt">${frame(p.art)}</div>
+      ${p.art ? `<div class="featureArt">${frame(p.art, p.title)}</div>` : ""}
       <div class="identity">
         <div class="office"><b>${escape(p.meta || "")}</b><span>Class of ${escape(person.year || "")}</span></div>
         <h1>${escape(p.title)}</h1>
@@ -190,19 +206,18 @@ function councilFeature(p: Page) {
 }
 function alumniProfile(p: Page) {
   const person = p.profile!;
-  const spot = ["ink7", "ink3", "ink5", "ink2"][(person.number - 1) % 4];
   return `<div class="portraitPage tone${person.number % 4} graduate">
     <div class="pressLine"><a class="return" href="/alumni">‹ Alumni</a><small>People ✳ № ${pad(person.number)}</small></div>
     <div class="nameplate"><h1>${escape(p.title)}</h1>${person.year ? `<div class="yearStamp">Class of <strong>${escape(person.year)}</strong></div>` : ""}</div>
     <div class="portraitGrid">
-      <div class="printPortrait">${frame(p.art)}${links(p)}</div>
+      ${p.art ? `<div class="printPortrait">${frame(p.art, p.title)}${links(p)}</div>` : ""}
       <div class="life">
         <div class="byRole"><h2>${escape(p.meta || "")}</h2><p>${escape(person.department || "")}</p></div>
         <div class="biography">${prose(person.bio)}</div>
         <div class="record">
           <section class="timeline"><h2>Career path</h2><ul>${person.roles.map((t) => `<li>${escape(t)}</li>`).join("")}</ul></section>
-          ${frame(spot)}
         </div>
+        ${p.art ? "" : links(p)}
       </div>
     </div>
   </div>`;
@@ -213,37 +228,29 @@ function detail(p: Page) {
     (entry) => pages[entry.path] === p,
   );
   const [byline, lead, ...facts] = (p.text || "").split("\n\n");
-  const inset =
-    facts.length === 1 && p.section === "/events"
-      ? frame(["ink2", "ink5", "ink3", "ink8", "ink4"][design % 5])
+  const firstPhoto = artUrl(p.art);
+  const slides = firstPhoto && p.gallery?.length ? [firstPhoto, ...p.gallery] : [];
+  const gallery =
+    slides.length
+      ? `<div class="strip">${slides
+          .map(
+            (url, i) =>
+              `<button type="button" data-photo="${i}" data-alt="${escape((i === 0 && p.artAlt) || `Event photo ${i + 1}`)}" aria-pressed="${i === 0}" aria-label="Show event photo ${i + 1}"><img src="${escape(url)}" alt=""></button>`,
+          )
+          .join("")}</div>`
       : "";
-  const actions = p.post ? postTools(p.post) : "";
-  const photos = p.gallery
-    ? ["/print/" + p.art + ".webp", ...p.gallery]
-        .map(
-          (url, i) =>
-            `<button data-photo="${i}" aria-pressed="${!i}" aria-label="${i ? "View photo " + i : "Show illustration"}"><img src="${escape(url)}" alt=""></button>`,
-        )
-        .join("")
-    : "";
-  const button =
-    p.section === "/blogs"
-      ? "Read the article"
-      : p.section === "/events"
-        ? "Event details"
-        : "Award details";
   return `<div class="news layout${design % 5} ${p.section.slice(1)}Detail">
     <div class="dateline"><a class="return" href="${back}">‹ ${sectionName(p.section)}</a><small>${escape(p.meta || "")}</small></div>
     <h1>${escape(p.title)}</h1>
-    <div class="visual">${frame(p.art)}${photos ? '<div class="strip">' + photos + "</div>" : ""}</div>
+    ${p.art ? `<div class="visual"${gallery ? ' data-event-gallery role="group" aria-roledescription="carousel" aria-label="Event gallery"' : ""}>${frame(p.art, p.artAlt)}${gallery}</div>` : ""}
     <div class="copy">
       <div class="fullCopy">
         <b class="byline">${escape(byline)}</b>
-        <div class="leadCopy">${prose(p.post ? p.post.summary : lead || "")}</div>
-        ${facts.length && !p.post ? '<div class="facts">' + facts.map((f) => "<div>" + prose(f) + "</div>").join("") + inset + "</div>" : ""}
+        <div class="leadCopy">${prose(lead || "")}</div>
+        ${facts.length ? '<div class="facts">' + facts.map((f) => "<div>" + prose(f) + "</div>").join("") + "</div>" : ""}
         ${links(p)}
       </div>
-      <div class="brief"><b class="byline">${escape(byline)}</b><p>${escape(p.summary || lead || "")}</p>${actions}<button class="read">${button}</button></div>
+      <div class="brief"><b class="byline">${escape(byline)}</b><p>${escape(p.summary || lead || "")}</p><button class="read">Event details</button></div>
     </div></div>`;
 }
 function fitCopy(sheet: HTMLElement) {
@@ -258,10 +265,6 @@ function fitCopy(sheet: HTMLElement) {
   }
   const copy = sheet.querySelector<HTMLElement>(".copy");
   if (!copy) return;
-  if (copy.closest(".blogsDetail")) {
-    copy.classList.add("shortened");
-    return;
-  }
   copy.classList.remove("shortened", "dense");
   const full = copy.querySelector<HTMLElement>(".fullCopy")!;
   if (full.scrollHeight > copy.clientHeight + 1) copy.classList.add("dense");
@@ -281,6 +284,7 @@ function layout(p: Page, path: string) {
   if (path === "/") return cover();
   if (path === "/contents") return contents();
   if (path === "/about") return about(p);
+  if (path === "/achievements") return achievementShelf(p);
   if (p.profile)
     return p.section === "/council" ? councilFeature(p) : alumniProfile(p);
   return p.entries ? directory(p, path) : detail(p);
@@ -334,7 +338,62 @@ function controls() {
 }
 type Curl = ReturnType<typeof curl>;
 let active: Curl | undefined;
+let stopGallery: (() => void) | undefined;
 const turns = new Map<Curl, number>();
+function bindGallery(sheet: HTMLElement) {
+  const gallery = sheet.querySelector<HTMLElement>("[data-event-gallery]");
+  if (!gallery) return;
+  const image = gallery.querySelector<HTMLImageElement>(".picture img")!;
+  const slides = [...gallery.querySelectorAll<HTMLButtonElement>("[data-photo]")];
+  let index = 0;
+  let timer: number | undefined;
+
+  function show(next: number) {
+    if (index === next) return;
+    slides[index].setAttribute("aria-pressed", "false");
+    index = next;
+    const slide = slides[index];
+    slide.setAttribute("aria-pressed", "true");
+    image.src = slide.querySelector("img")!.src;
+    image.alt = slide.dataset.alt!;
+    if (!reduced.matches)
+      image.animate([{ opacity: 0.35 }, { opacity: 1 }], { duration: 220 });
+  }
+
+  const restart = () => {
+    clearInterval(timer);
+    if (!reduced.matches) {
+      timer = window.setInterval(() => {
+        if (
+          !document.hidden &&
+          !notes.open &&
+          !drag &&
+          !gallery.matches(":focus-within")
+        )
+          show((index + 1) % slides.length);
+      }, 5000);
+    }
+  };
+
+  slides.forEach((slide, i) => {
+    slide.onclick = () => {
+      show(i);
+      restart();
+    };
+  });
+  const resumeOnBlur = (event: FocusEvent) => {
+    if (!(event.relatedTarget instanceof Node) || !gallery.contains(event.relatedTarget))
+      restart();
+  };
+  gallery.addEventListener("focusout", resumeOnBlur);
+  reduced.addEventListener("change", restart);
+  restart();
+  return () => {
+    clearInterval(timer);
+    gallery.removeEventListener("focusout", resumeOnBlur);
+    reduced.removeEventListener("change", restart);
+  };
+}
 function renderSheet(url: string, search = lastView(url)) {
   const params = new URLSearchParams(search);
   const sheet = document.createElement("section");
@@ -372,6 +431,7 @@ function go(
   search = push ? lastView(url) : location.search,
 ) {
   resetTurn();
+  stopGallery?.();
   const start = Math.max(0, chapter(path));
   const old = book.querySelector<HTMLElement>(".sheet");
   if (push) {
@@ -385,6 +445,7 @@ function go(
   const p = pages[path];
   const sheet = prepared || renderSheet(path, search);
   if (!prepared) book.replaceChildren(sheet);
+  stopGallery = bindGallery(sheet);
   fitCopy(sheet);
   controls();
   if (push) history.pushState({ source }, "", path + search);
@@ -434,25 +495,7 @@ prev.onclick = () => step(-1);
 next.onclick = () => step(1);
 document.addEventListener("click", (e) => {
   const target = e.target as Element;
-  const photo = target.closest<HTMLButtonElement>("[data-photo]");
-  if (photo) {
-    const visual = photo.closest(".visual")!;
-    const image = visual.querySelector<HTMLImageElement>(".picture img")!;
-    image.src = photo.querySelector("img")!.src;
-    image.alt = pages[path].title + " · " + photo.getAttribute("aria-label");
-    image.classList.toggle("photograph", photo.dataset.photo !== "0");
-    visual
-      .querySelectorAll("button")
-      .forEach((b) => b.setAttribute("aria-pressed", String(b === photo)));
-    if (!reduced.matches)
-      image.animate([{ opacity: 0.35 }, { opacity: 1 }], { duration: 220 });
-    return;
-  }
   if (target.closest(".read")) {
-    if (pages[path].post) {
-      readPost(path);
-      return;
-    }
     const p = pages[path];
     notes.querySelector("article")!.innerHTML =
       `<h2>${escape(p.title)}</h2>${prose(p.text || "")}${links(p)}`;
@@ -475,7 +518,8 @@ document.addEventListener("click", (e) => {
     e.shiftKey ||
     e.altKey ||
     a.origin !== location.origin ||
-    !pages[a.pathname]
+    !pages[a.pathname] ||
+    pages[a.pathname].post
   )
     return;
   e.preventDefault();
@@ -556,7 +600,7 @@ book.addEventListener("pointerdown", (e) => {
     e.button !== 0 ||
     active ||
     notes.open ||
-    (e.target as Element).closest("input,select,button,.library")
+    (e.target as Element).closest("input,select,button,.library,.achievementList")
   )
     return;
   drag = {

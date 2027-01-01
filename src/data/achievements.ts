@@ -1,95 +1,56 @@
 export interface Achievement {
-  id: string;
   title: string;
-  academicYear: string;
-  date: string;
-  competition: string;
-  recipientOrTeam: string;
-  award: string;
-  category: 'Competition' | 'Open Source' | 'Hackathon' | 'Research';
-  description: string;
-  impactMetrics?: string;
-  link?: string;
-  tags: string[];
+  recipient?: string;
+  year?: string;
+  detail?: string;
+  art: string;
+  artAlt: string;
 }
 
 export const achievements: Achievement[] = [
   {
-    id: "sih-2023-finalists",
-    title: "Smart India Hackathon 2023 Finalists",
-    academicYear: "2023-2024",
-    date: "December 2023",
-    competition: "Smart India Hackathon (Ministry of Education, Govt of India)",
-    recipientOrTeam: "Team SyntaX Algorunners (VNIT)",
-    award: "Grand National Finalists",
-    category: "Hackathon",
-    description: "Built an automated AI telemetry analysis platform for rural water monitoring sensors, delivering real-time anomaly detection under intermittent connectivity.",
-    impactMetrics: "Top 5 nationally in Problem Statement #SIH1340",
-    tags: ["SIH", "National Hackathon", "IoT", "AI"],
+    title: "FOSSEE Project Contributions",
+    recipient: "Aritra Sarkar",
+    year: "2026",
+    // FOSSEE is based at IIT Bombay. Campus photo by Arne Hückelheim, CC BY-SA 3.0: https://commons.wikimedia.org/wiki/File:IITBMainBuildingCROP.jpg
+    art: "/print/achievements/fossee-2026.webp",
+    artAlt: "Main building at IIT Bombay, home of the FOSSEE project",
   },
   {
-    id: "icpc-amritapuri-2023",
-    title: "ICPC Regional Qualifiers (Amritapuri & Kanpur Sites)",
-    academicYear: "2023-2024",
-    date: "November 2023",
-    competition: "International Collegiate Programming Contest (ICPC)",
-    recipientOrTeam: "Team SyntaX_nullptr",
-    award: "Regional Qualifiers",
-    category: "Competition",
-    description: "Two SyntaX VNIT algorithmic teams ranked among top 50 in India preliminary rounds, advancing to the on-site regional showdowns.",
-    impactMetrics: "Top 3% among 4,000+ participating collegiate teams",
-    tags: ["ICPC", "Competitive Programming", "Algorithms", "C++"],
+    title: "ICPC Regionals",
+    recipient: "Swanand Dhere",
+    year: "2025",
+    // Event gallery: https://amritaicpc.in/gallery
+    art: "/print/achievements/icpc-2025.webp",
+    artAlt: "Opening ceremony screens at the ICPC Amritapuri regional",
   },
   {
-    id: "gsoc-2023-selection",
-    title: "Google Summer of Code 2023 Contributor Selection",
-    academicYear: "2022-2023",
-    date: "May 2023",
-    competition: "Google Summer of Code (GSoC)",
-    recipientOrTeam: "Siddharth Rao (SyntaX Mentor)",
-    award: "GSoC Fellow (Linux Foundation)",
-    category: "Open Source",
-    description: "Mentored through SyntaX open-source study groups, selected to contribute core kernel tracing and eBPF tooling to the Linux Foundation.",
-    impactMetrics: "Global Open Source Fellowship",
-    tags: ["GSoC", "Open Source", "Linux", "eBPF"],
+    title: "Flipkart GRiD 7.0 Semifinalist",
+    recipient: "Omkar More",
+    // Event photo: https://www.linkedin.com/posts/flipkart_leapintothegrid-flipkartgrid7-earlycareers-activity-7358811721118994432-EXq1
+    art: "/print/achievements/flipkart-grid-7.webp",
+    artAlt: "Trophies on display at the Flipkart GRiD 7.0 grand finale",
   },
   {
-    id: "central-india-hackathon-2024",
-    title: "1st Place – Central India Mobile Dev Challenge",
-    academicYear: "2023-2024",
-    date: "February 2024",
-    competition: "Regional Innovation Summit 2024",
-    recipientOrTeam: "Team FlutterSyntaX",
-    award: "1st Prize Winner (₹25,000)",
-    category: "Hackathon",
-    description: "Developed an offline-first mesh communications app enabling emergency medical dispatch teams to coordinate without cellular towers.",
-    impactMetrics: "1st out of 60 regional collegiate entries",
-    tags: ["Mobile", "Flutter", "Mesh", "1st Prize"],
+    title: "Hacker House Goa Finalist",
+    recipient: "Shresth Verma",
+    year: "2024",
+    // 2024 event venue photo: https://www.gtdchotels.com/hotel/hotel/gt-goveia-suites-hotels
+    art: "/print/achievements/hacker-house-goa-2024.webp",
+    artAlt: "GT Goveia Suites in Candolim, the venue for Hacker House Goa 2024",
   },
   {
-    id: "codeforces-candidate-masters",
-    title: "3 Club Members Achieved Candidate Master Rank",
-    academicYear: "2023-2024",
-    date: "Ongoing",
-    competition: "Codeforces Global Competitions",
-    recipientOrTeam: "SyntaX CP Track Members",
-    award: "1900+ Rating (Candidate Master)",
-    category: "Competition",
-    description: "Continuous algorithmic rigor, bi-weekly campus contests, and weekly problem reviews pushed three SyntaX leads into the top tier of competitive programmers worldwide.",
-    impactMetrics: "Top 4% worldwide on Codeforces",
-    tags: ["Codeforces", "Rating Milestone", "Algorithms"],
+    title: "Google Summer of Code Selection",
+    recipient: "Aryann Dwivedi",
+    year: "2024",
+    // 2024 Mentor Summit photo: https://www.linkedin.com/posts/mbcse_gsoc2024-opensource-google-activity-7258234519789436928-kT5G
+    art: "/print/achievements/gsoc-2024.webp",
+    artAlt: "Google Summer of Code anniversary signs at the 2024 Mentor Summit",
   },
   {
-    id: "hacktoberfest-vnit-super-chapter",
-    title: "Hacktoberfest VNIT Chapter – 200+ Merged PRs",
-    academicYear: "2023-2024",
-    date: "October 2023",
-    competition: "Hacktoberfest Global Open Source",
-    recipientOrTeam: "SyntaX Student Community",
-    award: "Recognized Community Chapter",
-    category: "Open Source",
-    description: "SyntaX hosted campus sprint clinics guiding 140+ students through their inaugural open-source contributions to real-world repositories.",
-    impactMetrics: "214 validated pull requests merged into public open-source repos",
-    tags: ["Hacktoberfest", "Open Source", "Community"],
+    title: "Infrastructure Projects for VNIT",
+    detail: "IG App, CRC Manager, VNIT Telephone Directory, IEEE Conference Website, and more",
+    art: "ink0",
+    artAlt: "VNIT Nagpur campus building at night",
   },
 ];

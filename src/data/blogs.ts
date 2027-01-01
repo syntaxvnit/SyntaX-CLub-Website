@@ -5,6 +5,16 @@ const files = import.meta.glob<MarkdownInstance<Record<string, unknown>>>(
   { eager: true },
 );
 const covers = import.meta.glob("/public/print/*.webp", { query: "?url" });
+
+function coverArt(file: unknown) {
+  if (
+    typeof file === "string" &&
+    /^[\w-]+\.webp$/.test(file) &&
+    "/public/print/" + file in covers
+  )
+    return file.slice(0, -5);
+}
+
 export const manuscripts = Object.fromEntries(
   Object.entries(files).map(([file, post]) => {
     const slug = file.split("/").pop()!.slice(0, -3);
@@ -26,6 +36,11 @@ export const journal = Object.entries(manuscripts)
       featured = false,
       summary,
       cover,
+      cardCover,
+      coverAlt,
+      coverCredit,
+      coverSource,
+      coverLicense,
     } = post.frontmatter;
     const content = post.rawContent().trim();
     if (
@@ -53,12 +68,18 @@ export const journal = Object.entries(manuscripts)
       summary: String(
         summary || content.replace(/[#*`]/g, "").slice(0, 150) + "…",
       ),
-      art:
-        typeof cover === "string" &&
-        /^[\w-]+\.webp$/.test(cover) &&
-        "/public/print/" + cover in covers
-          ? cover.slice(0, -5)
-          : "art1",
+      art: coverArt(cover),
+      cardArt: coverArt(cardCover),
+      coverAlt: typeof coverAlt === "string" ? coverAlt : undefined,
+      coverCredit: typeof coverCredit === "string" ? coverCredit : undefined,
+      coverSource:
+        typeof coverSource === "string" && coverSource.startsWith("https://")
+          ? coverSource
+          : undefined,
+      coverLicense:
+        typeof coverLicense === "string" && coverLicense.startsWith("https://")
+          ? coverLicense
+          : undefined,
     };
   })
   .sort((a, b) => Date.parse(b.published) - Date.parse(a.published));

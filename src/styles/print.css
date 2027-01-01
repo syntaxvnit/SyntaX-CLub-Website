@@ -584,6 +584,65 @@ footer button {
   grid-auto-rows: minmax(0, 1fr);
   grid-template-columns: repeat(4, minmax(0, 1fr));
 }
+.inner:has(> .achievementList) {
+  padding-block: 1.5dvh;
+  gap: 1.2dvh;
+}
+.inner:has(> .achievementList) .heading h1 {
+  font-size: clamp(26px, min(8vw, 7dvh), 76px);
+}
+.achievementList {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr) auto);
+  gap: clamp(4px, 0.9dvh, 12px) var(--gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.achievementList li {
+  min-width: 0;
+  min-height: 0;
+  display: grid;
+  grid-row: span 2;
+  grid-template-rows: subgrid;
+  padding-bottom: 0.35em;
+  border-bottom: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+.achievementList .picture {
+  background: #eae4d9;
+}
+.achievementList .picture img {
+  object-position: center 38%;
+}
+.achievementCaption {
+  display: grid;
+  align-content: start;
+  gap: clamp(1px, 0.4dvh, 4px);
+}
+.achievementList h2 {
+  font-size: clamp(13px, min(2.4vw, 3.2dvh), 34px);
+  line-height: 1.05;
+}
+.achievementList p {
+  font-size: clamp(10px, min(1.2vw, 1.8dvh), 16px);
+  line-height: 1.2;
+}
+@media (max-aspect-ratio: 9/10) {
+  .achievementList {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(3, minmax(0, 1fr) auto);
+  }
+  .achievementList h2 {
+    font-size: clamp(13px, min(4vw, 2.55dvh), 27px);
+  }
+  .achievementList p {
+    font-size: clamp(11px, min(3vw, 1.85dvh), 15px);
+  }
+}
 .tiles a,
 .subjects a,
 .visual {
@@ -646,12 +705,10 @@ article h2 {
 .events a:first-child small {
   color: #c6311d;
 }
-.events a:not(:first-child) h2,
-.achievements h2 {
+.events a:not(:first-child) h2 {
   font-size: clamp(20px, min(2.2vw, 3.6vh), 42px);
 }
-.blogs,
-.achievements {
+.blogs {
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 .blogs a {
@@ -677,33 +734,6 @@ article h2 {
   text-transform: uppercase;
   margin-bottom: 12px;
   color: #ac291b;
-}
-.achievements a {
-  background: #ffe3a7;
-  grid-template-columns: 49% 1fr;
-  grid-template-rows: 100%;
-  align-items: center;
-  gap: 0;
-}
-.achievements .picture {
-  height: 100%;
-}
-.achievements .caption {
-  padding: 1.5vw;
-}
-.achievements a:nth-child(2),
-.achievements a:nth-child(6) {
-  background: #f7c6d7;
-}
-.achievements a:nth-child(3),
-.achievements a:nth-child(4) {
-  background: #b9dfcd;
-}
-.achievements a:nth-child(n + 4) .picture {
-  order: 1;
-}
-.achievements a:nth-child(n + 4) {
-  grid-template-columns: 1fr 49%;
 }
 .council {
   grid-template-columns: repeat(6, minmax(0, 1fr));
@@ -1010,7 +1040,6 @@ article .links {
   }
   .tiles h2,
   .events a:not(:first-child) h2,
-  .achievements h2,
   .alumni h2 {
     font-size: clamp(17px, 4.8vw, 32px);
   }
@@ -1091,17 +1120,6 @@ article .links {
   .blogs h2 {
     font-size: min(6.3vw, 3.9vh);
     min-height: 0;
-  }
-  .achievements a:nth-child(n) {
-    grid-template-columns: 1fr;
-    grid-template-rows: minmax(0, 1fr) auto;
-    gap: 0;
-  }
-  .achievements a:nth-child(n) .picture {
-    order: 0;
-  }
-  .achievements .caption {
-    padding: 2vw;
   }
   .alumni a {
     padding: 2vw 2vw 3vh;
@@ -1185,8 +1203,7 @@ article .links {
     font-size: 8vh;
   }
   .tiles h2,
-  .events a:not(:first-child) h2,
-  .achievements h2 {
+  .events a:not(:first-child) h2 {
     font-size: 17px;
   }
   .tiles small {
@@ -1392,9 +1409,11 @@ footer button span {
 .news .visual .picture {
   background: #e7e1d4;
 }
-.news .photograph {
-  object-fit: contain;
+.eventsDetail .visual .picture {
   background: #211e1b;
+}
+.eventsDetail .visual .picture img {
+  object-fit: contain;
 }
 .strip {
   height: min(12vh, 9vw);
@@ -1514,9 +1533,6 @@ footer button span {
 .news.layout4 {
   --tint: #ffb69b;
 }
-.achievementsDetail .facts > div {
-  font: 550 1.38em/1.15 var(--serif);
-}
 @media (min-width: 741px) and (aspect-ratio > 9/10) {
   .layout1 {
     grid-template:
@@ -1573,27 +1589,6 @@ footer button span {
   .blogs a:first-child h2 {
     font-size: min(4.1vw, 6.9vh);
   }
-  .achievements {
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-  }
-  .achievements a {
-    grid-column: span 4;
-  }
-  .achievements a:first-child,
-  .achievements a:nth-child(5) {
-    grid-column: span 5;
-  }
-  .achievements a:nth-child(2),
-  .achievements a:last-child {
-    grid-column: span 3;
-  }
-  .achievements a:nth-child(2),
-  .achievements a:last-child {
-    grid-template-columns: 40% 60%;
-  }
-  .achievements a:last-child {
-    grid-template-columns: 60% 40%;
-  }
   .alumni a {
     height: 91%;
   }
@@ -1644,6 +1639,14 @@ footer button span {
     height: 100%;
     width: 16vw;
   }
+  .eventsDetail .visual {
+    grid-template: minmax(0, 1fr) auto / 100%;
+  }
+  .eventsDetail .strip {
+    flex-direction: row;
+    height: 7dvh;
+    width: 100%;
+  }
   .strip button {
     min-height: 0;
   }
@@ -1667,23 +1670,6 @@ footer button span {
     gap: 1.5vh 2vw;
   }
 }
-.achievements .caption {
-  min-width: 0;
-  padding: 1.1vw;
-}
-.achievements .caption h2 {
-  overflow-wrap: anywhere;
-}
-.facts:has(.picture) {
-  grid-template-columns: 1.65fr 1fr;
-  column-gap: 0;
-}
-.facts > .picture {
-  padding: 0;
-}
-.facts:has(.picture) > div:first-child {
-  font-size: 1.14em;
-}
 .brief > p {
   display: -webkit-box;
   -webkit-box-orient: vertical;
@@ -1703,16 +1689,8 @@ footer button span {
   margin-bottom: 0.4em;
 }
 @media (max-width: 740px), (max-aspect-ratio: 9/10), (max-height: 550px) {
-  .facts > .picture,
   .excerpt {
     display: none;
-  }
-  .facts:has(.picture) {
-    grid-template-columns: 1fr;
-  }
-  .facts:has(.picture) > div:first-child {
-    font-size: 1em;
-    padding: 1vh 2vw;
   }
 }
 @media (max-width: 360px) {
@@ -1925,13 +1903,6 @@ footer button span {
 .skills span {
   font-size: 0.84em;
 }
-.record:has(.picture) {
-  grid-template-columns: 1.25fr 1fr;
-  column-gap: 0;
-}
-.record .picture {
-  border-top: 2px solid;
-}
 .portraitPage.compact {
   --body: min(1.68vw, 2.8dvh);
   --small: clamp(14px, min(1.12vw, 1.85vh), 22px);
@@ -2065,9 +2036,6 @@ footer button span {
   }
   .fine .record {
     line-height: 1.17;
-  }
-  .record:has(.picture) {
-    grid-template-columns: 1.65fr 1fr;
   }
 }
 @media (min-aspect-ratio: 1/1) and (min-width: 900px) {
@@ -2529,7 +2497,7 @@ footer button span {
   font-size: min(6.1vw, 9.5vh);
 }
 
-/* SynHack uses the festival artwork and a separate cover panel. */
+/* SynHack has a separate cover panel. */
 .front {
   grid-template-rows: 46fr 54fr;
   grid-template-columns: 51% 49%;
@@ -2550,20 +2518,18 @@ footer button span {
   color: #fff;
   container-type: size;
 }
-.hackCover img {
-  position: absolute;
-  right: 0;
-  top: 0;
-  width: 46%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 34%;
-  z-index: -1;
-  mask-image: linear-gradient(to right, transparent, #000 26%);
-  transition: transform 0.5s;
-}
 .hackType {
   padding-left: 5cqw;
+}
+.hackCover .picture {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 46%;
+  z-index: -1;
+  mask-image: linear-gradient(to right, transparent, #000 26%);
+}
+.hackCover .picture img {
+  object-position: center 34%;
 }
 .hackType small {
   display: flex;
@@ -2582,7 +2548,7 @@ footer button span {
   box-shadow: 0 0 0.7em #eaff4899;
 }
 .hackType h2 {
-  font: min(10cqw, 26cqh)/1 Heavy;
+  font: min(14cqw, 34cqh)/1 Heavy;
   letter-spacing: -0.09em;
   margin: 4.5cqh 0 7cqh;
 }
@@ -2949,4 +2915,75 @@ footer button span {
   .member.fine.longForm .degree {
     font-size: 11px;
   }
+}
+
+.front .features a:not(:has(.picture)),
+.council a:not(:has(.picture)) {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: 100%;
+}
+.contents {
+  grid-template-rows: repeat(2, minmax(0, 1fr)) auto auto;
+}
+.contents a:not(:has(.picture)) {
+  grid-template-rows: minmax(0, 1fr);
+  place-items: center;
+  border-top: 1px solid;
+  padding: clamp(16px, 3dvh, 32px) 0.5em;
+  text-align: center;
+}
+.contents a:not(:has(.picture)) h2 {
+  font-size: clamp(20px, min(2.6vw, 5dvh), 42px);
+}
+.contents .special:not(:has(.picture)) {
+  grid-column: span 2;
+  border: 0;
+  background: #ce2c18;
+}
+.contents .special:not(:has(.picture)) h2 {
+  padding: 0;
+}
+@media (min-width: 741px) and (aspect-ratio > 9/10) {
+  .contents {
+    grid-template-rows: minmax(0, 1fr) auto;
+  }
+  .contents .special:not(:has(.picture)) {
+    grid-column: span 6;
+  }
+}
+.about .subjects {
+  height: auto;
+}
+.about .subjects a {
+  display: block;
+}
+.news:not(:has(.visual)) {
+  grid-template: "line" auto "title" auto "copy" minmax(0, 1fr) / minmax(0, 1fr);
+}
+.news:not(:has(.visual)) :is(.leadCopy, .brief p) {
+  max-width: 62ch;
+}
+.news:not(:has(.visual)) .facts {
+  flex-grow: 0;
+}
+.news:not(:has(.visual)) .facts > div {
+  justify-content: start;
+  padding: clamp(12px, 1.5vw, 24px);
+}
+@media (max-width: 740px) and (orientation: portrait),
+  (max-aspect-ratio: 9/10) {
+  .news:not(:has(.visual)) .facts {
+    grid-template-columns: 1fr;
+  }
+}
+.portraitGrid:not(:has(.printPortrait)) {
+  grid-template: auto / minmax(0, 1fr);
+}
+.portraitGrid:not(:has(.printPortrait)) .life {
+  display: flex;
+}
+.featureStory:not(:has(.featureArt)) {
+  grid-template:
+    "identity" auto "quote" auto "prose" 1fr "skills" auto "sign" auto
+    / minmax(0, 1fr);
 }

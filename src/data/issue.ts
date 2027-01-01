@@ -1,6 +1,5 @@
 import { events } from "./events";
 import type { journal } from "./blogs";
-import { achievements } from "./achievements";
 import { alumniStories } from "./alumni";
 import { people } from "./people";
 import { councilYears, getEnrichedCouncil } from "./council";
@@ -18,11 +17,13 @@ export const chapters = [
   ["/blogs", "Journal"],
   ["/achievements", "Achievements"],
 ];
-export type Entry = { title: string; meta: string; path: string; art: string };
+export type Entry = { title: string; meta: string; path: string; art?: string };
 export type Page = {
   title: string;
   section: string;
-  art: string;
+  art?: string;
+  artAlt?: string;
+  redirect?: string;
   intro?: string;
   summary?: string;
   meta?: string;
@@ -46,6 +47,10 @@ export type Page = {
     headline?: string;
   };
 };
+export function artUrl(art?: string) {
+  if (!art) return;
+  return art.startsWith("/") ? art : "/print/" + art + ".webp";
+}
 const join = (...parts: (string | undefined)[]) =>
   parts.filter(Boolean).join("\n\n");
 const list = (name: string, items?: string[]) =>
@@ -59,11 +64,17 @@ const contacts: [string, string][] = [
   ["LinkedIn", siteConfig.socials.linkedin!],
 ];
 export const pages: Record<string, Page> = {
-  "/": { title: "Cover", section: "/", art: "cover" },
+  "/": {
+    title: "Cover",
+    section: "/",
+    art: "/print/home-cover.jpeg",
+    artAlt: "Sketch collage of VNIT Nagpur and students coding and learning together.",
+  },
   "/about": {
     title: "The coding club of VNIT Nagpur",
     section: "/about",
-    art: "ink0",
+    art: "09",
+    artAlt: "Students working at computers in a VNIT lab.",
     meta: `About SyntaX · Est. ${siteConfig.establishedYear}`,
     text: join(
       "SyntaX brings together students from every department at VNIT Nagpur. We meet to write software for campus, practise for programming contests and explore artificial intelligence.",
@@ -81,14 +92,13 @@ export const pages: Record<string, Page> = {
   "/events": {
     title: "Events",
     section: "/events",
-    art: "art0",
+    art: "03",
     intro: "Coding contests, hands-on workshops and long nights at SynHack.",
     entries: [],
   },
   "/blogs": {
     title: "Journal",
     section: "/blogs",
-    art: "art1",
     intro:
       "Students explain the ideas behind their code, from segment trees to campus websites.",
     entries: [],
@@ -96,15 +106,13 @@ export const pages: Record<string, Page> = {
   "/achievements": {
     title: "Achievements",
     section: "/achievements",
-    art: "art3",
     intro:
-      "Competition results, hackathon projects and open-source contributions.",
+      "Competitions, open-source contributions, and projects built for VNIT.",
     entries: [],
   },
   "/alumni": {
     title: "Alumni",
     section: "/alumni",
-    art: "07",
     intro:
       "Former members on the work they do today and the people they met at SyntaX.",
     entries: [],
@@ -121,44 +129,46 @@ function story(
   path: string,
   title: string,
   meta: string,
-  art: string,
+  art: string | undefined,
   text: string,
   links?: [string, string][],
+  cardArt = art,
 ) {
-  pages[section].entries!.push({ title, meta, art, path });
+  pages[section].entries!.push({ title, meta, art: cardArt, path });
   pages[path] = { title, section, meta, art, text, links };
 }
-const artwork: Record<string, string> = {
-  "synhack-2027": "03",
-  "code-clash-2026": "art0",
-  "gemini-ai-session-2026": "art1",
-  "web-development-workshop-2026": "ink2",
-  "synhack-2025": "03",
-  "competitive-programming-workshop-2025": "ink7",
-  "sih-2023-finalists": "art3",
-  "icpc-amritapuri-2023": "ink7",
-  "gsoc-2023-selection": "ink1",
-  "central-india-hackathon-2024": "pal11",
-  "codeforces-candidate-masters": "pal4",
-  "hacktoberfest-vnit-super-chapter": "ink8",
-  "siddharth-rao": "ink6",
-  "varun-gupta": "varun-gupta",
-  "megha-bose": "ink1",
-  "arjun-shukla": "ink8",
+const eventImageAlt: Partial<Record<string, string>> = {
+  "synhack-2027": "X-ray moth with violet and magenta scan windows.",
+  "gemini-ai-session-2026": "Students watching a presentation in a VNIT lecture hall.",
+  "web-development-workshop-2026": "A presenter speaking to students in a VNIT classroom.",
+  "synhack-2025": "A group portrait from SynHack 2025.",
+  "competitive-programming-workshop-2025": "Students seated in a VNIT lecture hall.",
 };
-const photos = Object.keys(
-  import.meta.glob("/public/images/events/*/photo-*.{jpg,png,webp}", {
-    query: "?url",
-  }),
-);
+const eventPhotos: Partial<Record<string, string[]>> = {
+  "gemini-ai-session-2026": ["photo-4.jpg", "photo-2.jpg", "photo-3.png"],
+  "web-development-workshop-2026": ["photo-4.jpg", "photo-1.jpg", "photo-2.jpg"],
+  "synhack-2025": ["photo-2.jpg", "photo-1.jpg", "photo-3.jpg"],
+  "competitive-programming-workshop-2025": ["photo-2.jpg", "photo-3.jpg", "photo-4.jpg"],
+};
+const eventCardArt: Partial<Record<string, string>> = {
+  "code-clash-2026": "events/code-clash-2026-card",
+  "gemini-ai-session-2026": "events/gemini-ai-session-2026-card",
+  "web-development-workshop-2026": "events/web-development-workshop-2026-card",
+  "synhack-2025": "events/synhack-2025-card",
+  "competitive-programming-workshop-2025": "events/competitive-programming-workshop-2025-card",
+};
 events.forEach((e) => {
   const path = "/events/" + e.slug;
+  const flagship = e.slug === "synhack-2027";
+  const [coverPhoto, ...gallery] = (eventPhotos[e.slug] ?? []).map(
+    (file) => `/images/events/${e.slug}/${file}`,
+  );
   story(
     "/events",
     path,
     e.title,
     e.category + " · " + e.date,
-    artwork[e.slug] || "art0",
+    flagship ? "events/synhack-2027" : coverPhoto,
     join(
       e.venue,
       e.description,
@@ -167,11 +177,13 @@ events.forEach((e) => {
       list("Prerequisites", e.prerequisites),
     ),
     e.instagramUrl ? [["Instagram", e.instagramUrl]] : [],
+    eventCardArt[e.slug],
   );
-  pages[path].summary = e.summary;
   const page = pages[path];
+  page.summary = e.summary;
+  page.artAlt = eventImageAlt[e.slug];
   page.event = e;
-  if (e.slug === "synhack-2027") page.links = [["Explore SynHack ↗", "/synhack"]];
+  if (flagship) page.redirect = "/synhack";
   page.stamp = {
     upcoming: "Upcoming",
     open: "Registration open",
@@ -186,9 +198,6 @@ events.forEach((e) => {
   page.date =
     Date.parse(e.startsAt || e.date.split(" · ")[0].split("–").pop()!) ||
     Date.UTC(e.year, 0);
-  const gallery = photos
-    .filter((f) => f.startsWith("/public/images/events/" + e.slug + "/"))
-    .map((f) => f.slice(7));
   if (gallery.length) page.gallery = gallery;
   if (e.status === "open" && e.registrationUrl)
     (page.links ??= []).unshift(["Register", e.registrationUrl]);
@@ -200,10 +209,11 @@ for (const post of blogPosts) {
     path,
     post.title,
     post.author + " · " + post.minutes + " min read",
-    post.art,
+    post.cardArt ?? post.art,
     join(post.published, post.summary),
   );
   const page = pages[path];
+  page.artAlt = post.cardArt ? undefined : post.coverAlt;
   page.summary = post.summary;
   page.post = post;
   page.date = Date.parse(post.published);
@@ -214,41 +224,17 @@ for (const post of blogPosts) {
     Tag: post.tags,
   };
 }
-for (const a of achievements) {
-  const path = "/achievements/" + a.id;
-  story(
-    "/achievements",
-    path,
-    a.title,
-    a.category + " · " + a.date,
-    artwork[a.id] || "art3",
-    join(a.recipientOrTeam, a.description, a.impactMetrics, a.tags.join(" · ")),
-    a.link ? [["Read more", a.link]] : [],
-  );
-  const page = pages[path];
-  page.summary = a.award;
-  page.date = Date.parse(a.date) || 0;
-  page.facets = {
-    Category: [a.category],
-    Year: [a.date.match(/\d{4}/)?.[0] || a.date],
-    Recipient: [a.recipientOrTeam],
-    Competition: [a.competition],
-  };
-}
 alumniStories.forEach((a, i) => {
   const path = "/alumni/" + a.id;
   const meta = a.currentRole + " · " + a.currentOrg;
-  const art = artwork[a.id] || "ink6";
   pages["/alumni"].entries!.push({
     title: a.name,
     meta: "Class of " + a.graduationYear + " · " + a.currentRole,
     path,
-    art,
   });
   pages[path] = {
     title: a.name,
     section: "/alumni",
-    art,
     meta,
     date: Date.UTC(Number(a.graduationYear), 0),
     summary: a.currentRole + " · " + a.currentOrg,
@@ -283,19 +269,7 @@ const headlines: Record<string, string> = {
   "bhanu-prakash": "Building for the web and teaching others how",
   "Swanand-Dhere": "From ICPC to two million Android users",
   Srikar: "Thinking several moves ahead",
-  "Pratk-Nawale": "A closer look at artificial intelligence",
-  "Shresth-Verma": "Setting a course for student code reviews",
-  "Pratik-Jha": "How a team learns to review code",
-  "Deepak-Jalan": "Balancing the books and the backend",
-  "Bhupendra-Tiwari": "The architecture behind a shared codebase",
-  "Yash-Goyal": "Bringing the coding community together",
-  "Aryan-Dwivedi": "From shared repositories to distributed systems",
-  "Smit-Gharat": "Keeping a student coding club running",
-  "Om-Kharat": "Where code meets campus life",
-  "Ansh-Dalal": "Behind the pages we browse",
   Vaidehi: "Learning to lead by making room for others",
-  Harshada: "The backend in your pocket",
-  Sakshi: "The work behind the scenes",
   "Shivam-Raj": "How the pieces of a full stack fit together",
   "Dinkar-kumar": "Where software meets the circuit board",
   "Akash-Chincholkar": "The budget behind a campus hackathon",
@@ -366,7 +340,7 @@ pages["/contents"] = {
     path,
     title,
     meta: `Section [${i}]`,
-    art: pages[path].art,
+    art: path === "/" ? "ink0" : pages[path].art,
   })),
   links: contacts,
 };

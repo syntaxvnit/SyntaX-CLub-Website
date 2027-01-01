@@ -1,4 +1,4 @@
-import { pages, type Page, type Entry } from "../data/issue";
+import { artUrl, pages, type Page, type Entry } from "../data/issue";
 import { reveal } from "./lettering";
 import "../styles/library.css";
 
@@ -8,18 +8,7 @@ export const escape = (s: string) =>
     .replaceAll("<", "&lt;")
     .replaceAll(">", "&gt;")
     .replaceAll('"', "&quot;");
-const memory = new Map<string, string>();
-export function stored(key: string, value?: string) {
-  if (value !== undefined) memory.set(key, value);
-  try {
-    if (value !== undefined) localStorage.setItem("syntax:" + key, value);
-    return localStorage.getItem("syntax:" + key) || "";
-  } catch {
-    return memory.get(key) || "";
-  }
-}
-export const saved = (path: string) => stored("save:" + path) === "yes";
-export const collections = ["/blogs", "/achievements", "/events", "/alumni"];
+export const collections = ["/blogs", "/events", "/alumni"];
 const last = new Map<string, string>();
 export const lastView = (path: string) => last.get(path) || "";
 const positions = new Map<string, number>();
@@ -41,7 +30,7 @@ const stamp = (p: Page) => {
         ? "Editor’s pick"
         : p.post.category;
   }
-  return p.profile ? "Class of " + p.profile.year : p.facets!.Category[0];
+  return "Class of " + p.profile!.year;
 };
 
 function card(e: Entry, archive: boolean) {
@@ -50,16 +39,17 @@ function card(e: Entry, archive: boolean) {
     ? e.meta + " · " + p.post.published
     : p.event
       ? p.event.date
-      : p.profile
-        ? p.meta!
-        : e.meta.split(" · ").pop()! + " · " + p.facets!.Recipient[0];
-  const synhack = p.event?.slug === "synhack-2027";
-  const image = synhack ? "/synhack/hero.webp" : "/print/" + e.art + ".webp";
-  return `<a class="story" href="${synhack ? "/synhack" : e.path}" title="${escape(e.title)}">
-    <div class="picture"><img ${archive ? 'loading="lazy"' : ""} draggable="false" src="${image}" alt=""></div>
-    <div class="legend"><small class="${stamp(p) === "New" ? "fresh" : ""}">${escape(stamp(p))}${p.post && saved(e.path) ? " · Saved" : ""}</small>
+      : p.meta!;
+  const image = e.art ? artUrl(e.art) : "";
+  const imageAlt = e.art === p.art ? p.artAlt ?? "" : "";
+  const posterSources = e.art === "events/synhack-2027"
+    ? ` srcset="/print/${e.art}-card.webp 768w, ${image} 1536w" sizes="${archive ? "140px" : "(max-height: 509px) 50vw, 35vw"}"`
+    : "";
+  return `<a class="story${image ? "" : " textStory"}" href="${p.redirect ?? e.path}" title="${escape(e.title)}">
+    ${image ? `<div class="picture"><img ${archive ? 'loading="lazy"' : ""} draggable="false" src="${escape(image)}"${posterSources} alt="${escape(imageAlt)}"></div>` : ""}
+    <div class="legend"><small class="${stamp(p) === "New" ? "fresh" : ""}">${escape(stamp(p))}</small>
     <h2>${escape(e.title)}</h2><p>${escape(byline)}</p>
-    ${!archive && !p.post && p.summary && !p.profile ? `<div class="deck">${escape(p.summary)}</div>` : ""}</div></a>`;
+    ${!archive && (!image || !p.post) && p.summary && !p.profile ? `<div class="deck">${escape(p.summary)}</div>` : ""}</div></a>`;
 }
 
 export function library(p: Page, extra: string) {
@@ -69,11 +59,10 @@ export function library(p: Page, extra: string) {
     ? "The developer’s gazette"
     : section === "/events"
       ? "Campus noticeboard"
-      : section === "/alumni"
-        ? "Where are they now?"
-        : "Hall of fame";
+      : "Where are they now?";
   return `<section class="library" data-section="${section}">
     <div class="mast"><div><small>${strap}</small><h1>${p.title}</h1></div>${extra}
+      ${section === "/events" ? '<a class="coverCredits" href="/print/events/credits.html">Image credits</a>' : ""}
       <button class="mode" type="button"></button></div>
     <div class="shelf"></div>
     <div class="pagination"><div class="track"></div>
